@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+    // SESSION 1: INFORMATION SYSTEMS AND SOCIETY
+
+    [
+        "A company introduces a digital platform that allows employees to create, store, process, and share information with other departments. Which concept best describes the combination of systems, people, and processes used to manage this information?",
+        ["Information Systems", "Computer Hardware", "Operating Systems", "Computer Networks"],
+        0,
+        "Information systems are systems, people, and processes designed to create, store, manipulate, distribute, and disseminate information."
+    ],
+    [
+        "A business uses computer systems, telecommunications networks, and databases to support its daily activities. Which statement best explains the role of these technologies in modern society?",
+        ["They are used only for entertainment", "They support decision-making, communication, and operations management", "They eliminate the need for all human activities", "They are only useful for storing financial records"],
+        1,
+        "Information systems support various activities in modern society, including decision-making, communication, and operations management."
+    ],
+    [
+        "A school introduces an information system that allows teachers and students to share learning materials and communicate without necessarily meeting physically. Which positive impact of information systems is being demonstrated?",
+        ["Reduced knowledge sharing", "Improved communication and knowledge sharing", "Increased unemployment", "Reduced access to information"],
+        1,
+        "Information systems improve communication and make it easier for people to share knowledge and information."
+    ],
+    [
+        "An organization uses information systems to process customer orders, monitor business activities, and provide managers with useful reports. What is the main benefit of using these systems?",
+        ["They make business operations less organized", "They improve productivity and support decision-making", "They prevent employees from accessing information", "They eliminate the need for organizational planning"],
+        1,
+        "Information systems improve productivity and provide information that helps organizations make better decisions."
+    ],
+    [
+        "A technology company collects personal information from customers through its online platform. Some customers become concerned about how their information is stored and shared. Which concern does this situation demonstrate?",
+        ["Privacy and security concerns", "Improved economic growth", "Increased knowledge sharing", "Better communication"],
+        0,
+        "The widespread use of information systems raises concerns about how personal information is collected, stored, and protected."
+    ],
+    [
+        "A student believes that information systems and information technology mean exactly the same thing because both involve computers. Which statement correctly explains their relationship?",
+        ["Information technology is a subset of information systems", "Information systems and information technology are completely unrelated", "Information systems are a subset of information technology", "Information systems only involve computer hardware"],
+        2,
+        "Information systems are a subset of information technology. IS focuses on specific systems used to manage and process information, while IT covers broader technologies and infrastructure."
+    ],
+    [
+        "A company purchases computers, networking equipment, and storage devices to build the technological infrastructure needed to manage information. Which concept refers to this broader range of technologies and infrastructure?",
+        ["Information Systems", "Information Technology", "Social Media Management", "Database Administration"],
+        1,
+        "Information technology encompasses the broader technologies and infrastructure used to create, store, and manage information."
+    ],
+    [
+        "A small business owner records customer names, addresses, and purchases using only a pencil and notebook. Why can this arrangement still be considered an information system?",
+        ["Information systems must always use computers", "A combination of tools and processes can form a system for managing information", "Only large organizations can have information systems", "Information systems are only found on the Internet"],
+        1,
+        "An information system does not have to be computer-based. A pencil, paper, and an organized recording process can work together as an information system."
+    ],
+    [
+        "Before computers became common, organizations used paper files and manual processes to record and communicate information. What does this demonstrate about information systems?",
+        ["Information systems started only after the invention of the Internet", "Information systems have always required electronic devices", "Information systems existed before computers and can be non-technological", "Information systems cannot function without databases"],
+        2,
+        "Information systems existed before computers and can include non-technological systems, even though modern systems mainly rely on technology."
+    ],
+    [
+        "A community uses the Internet to access educational materials, communicate with others, and express opinions. Which idea about information systems and society does this situation support?",
+        ["The Web should only be accessible to businesses", "Access to the Web supports participation in modern society and freedom of expression", "Internet access prevents knowledge sharing", "The Internet should be limited to government organizations"],
+        1,
+        "Access to the Web supports participation in modern society, interactivity, knowledge sharing, and freedom of expression."
+    ],
+    [
+        "A rural community has limited access to the Internet, while people in major cities enjoy fast and affordable connectivity. What social problem can result from this difference?",
+        ["Improved digital equality", "Digital divide", "Increased economic collaboration", "Improved information security"],
+        1,
+        "The digital divide is the gap between people or groups who have access to information technology and those who do not."
+    ],
+    [
+        "A company introduces software that allows employees to complete repetitive tasks automatically and gives them more independence in their work. Which impact of information technology is being demonstrated?",
+        ["Increased workplace efficiency and employee autonomy", "Increased electronic surveillance", "Reduced productivity", "Complete elimination of communication"],
+        0,
+        "Information technology can reduce time-consuming tasks and give employees greater autonomy."
+    ],
+    [
+        "An organization introduces electronic monitoring systems to monitor every activity performed by its employees. Which potential negative impact of information systems does this illustrate?",
+        ["Greater access to information", "Improved knowledge sharing", "Electronic surveillance of workers", "Increased economic growth"],
+        2,
+        "Information technology can be carelessly used to subject employees to widespread electronic surveillance."
+    ],
+    [
+        "A customer uses an online shopping platform but later discovers that their credit card details have been stolen. Which risk associated with information systems is illustrated?",
+        ["Improved customer communication", "Credit card data theft", "Increased productivity", "Better access to information"],
+        1,
+        "Online customers may face risks such as credit card data theft, spam, and virus attacks."
+    ],
+    [
+        "A business develops rules that guide employees on how to handle customer information responsibly. Why are ethics important in information systems?",
+        ["They allow organizations to misuse information", "They help organizations maintain trust, sustainability, and consumer acceptance", "They eliminate the need for security systems", "They prevent businesses from communicating with customers"],
+        1,
+        "Ethical practices help organizations sustain themselves, prosper, and gain consumer acceptance."
+    ],
+    [
+        "A country experiences rapid growth in online businesses, digital communication, and information sharing. What does this suggest about the relationship between information systems and society?",
+        ["Society and information systems have no relationship", "Information systems only affect businesses", "Information systems shape society, while society also influences their development and use", "Society must completely avoid information technology"],
+        2,
+        "The relationship is complex because information systems shape society and are also shaped by society."
+    ],
+    [
+        "A company introduces an online service that allows customers to communicate, shop, and access entertainment. However, it must also protect users against spam, viruses, and fraud. Which statement best describes this situation?",
+        ["Information systems provide benefits but can also create social and security risks", "Information systems only produce negative effects", "Information systems eliminate all security concerns", "Information systems are unrelated to customer activities"],
+        0,
+        "Information systems provide benefits such as communication and online services, but they also introduce risks involving privacy, security, and cyber threats."
+    ],
+
+    // SESSION 2: FACTORS THAT RAISE ETHICAL STANDARDS AND MANAGING ETHICS
+
+    [
+        "An organization establishes principles that guide employees when collecting, storing, and using customer information. What are these principles generally called?",
+        ["Technical specifications", "Ethical standards", "Marketing strategies", "Financial regulations"],
+        1,
+        "Ethical standards are principles and values that guide behaviour and decision-making in a particular context."
+    ],
+    [
+        "A company collects personal information from customers and ensures that it is only used for approved purposes. Which ethical standard is the company applying?",
+        ["Privacy", "Profitability", "Automation", "Competition"],
+        0,
+        "Privacy requires organizations to collect, store, and use personal information in ways that respect individuals' privacy rights."
+    ],
+    [
+        "A financial institution installs access controls to prevent unauthorized individuals from viewing customer account records. Which ethical standard is being protected?",
+        ["Transparency", "Fairness", "Security", "Beneficence"],
+        2,
+        "Security ensures that information systems and the information they contain are protected against unauthorized access, use, or disclosure."
+    ],
+    [
+        "A hospital discovers that some patient records contain outdated medical information. It introduces a process to verify and update the records regularly. Which ethical standard is being promoted?",
+        ["Accuracy", "Autonomy", "Non-maleficence", "Transparency"],
+        0,
+        "Accuracy requires information to be correct, complete, and up-to-date."
+    ],
+    [
+        "A recruitment company uses an automated system to select job applicants. It reviews the system to ensure that qualified applicants are not unfairly rejected because of their background. Which ethical standard is involved?",
+        ["Security", "Fairness", "Profitability", "Data storage"],
+        1,
+        "Fairness requires information systems to be used in ways that do not discriminate against certain individuals or groups."
+    ],
+    [
+        "An online platform clearly explains to customers what personal information it collects, why it collects it, and how the information will be used. Which ethical standard is being demonstrated?",
+        ["Responsibility", "Non-maleficence", "Transparency", "Accuracy"],
+        2,
+        "Transparency ensures that individuals are informed about how their personal information is collected, stored, and used."
+    ],
+    [
+        "A software developer discovers that a system they designed has exposed customer information. The developer and organization take responsibility for investigating and correcting the problem. Which ethical standard does this represent?",
+        ["Responsibility", "Autonomy", "Fairness", "Beneficence"],
+        0,
+        "Responsibility requires those who design, develop, use, and manage information systems to be accountable for their actions."
+    ],
+    [
+        "A social media platform allows users to decide whether their personal information can be shared with third-party organizations. Which ethical standard is being respected?",
+        ["Accuracy", "Respect for autonomy", "Non-maleficence", "Security"],
+        1,
+        "Respect for autonomy means individuals should have control over their personal information and make informed choices about its use."
+    ],
+    [
+        "A company refuses to develop a system that could deliberately expose users to harmful information or damage their privacy. Which ethical principle does this decision demonstrate?",
+        ["Beneficence", "Transparency", "Non-maleficence", "Profit leverage"],
+        2,
+        "Non-maleficence means ensuring that information systems are not used to harm individuals or society."
+    ],
+    [
+        "A technology company develops an information system that improves access to healthcare and educational services for disadvantaged communities. Which ethical principle is being applied?",
+        ["Non-maleficence", "Beneficence", "Surveillance", "Data manipulation"],
+        1,
+        "Beneficence requires information systems to be used in ways that benefit individuals and society."
+    ],
+    [
+        "A company discovers that the public is becoming more aware of unethical data collection practices. Customers begin demanding better protection of their personal information. Which factor can encourage the company to improve its ethical standards?",
+        ["Reduced public awareness", "Increased concern from an informed public", "Reduced employee education", "Lack of organizational policies"],
+        1,
+        "An informed public can pressure organizations to adopt ethical practices and handle information responsibly."
+    ],
+    [
+        "A company publicly reveals how it collects and uses customer data. Other organizations begin improving their own data-handling practices to maintain public trust. Which factor that raises ethical standards is demonstrated?",
+        ["Public disclosure", "Reduced accountability", "Employee surveillance", "Reduced transparency"],
+        0,
+        "Public disclosure encourages organizations to behave ethically because their actions become visible to the public."
+    ],
+    [
+        "A government introduces laws requiring organizations to protect personal information and respect intellectual property rights. How can these laws improve ethical standards in information systems?",
+        ["They encourage organizations to ignore ethical responsibilities", "They provide legal requirements that organizations must follow", "They eliminate the need for company policies", "They allow organizations to misuse personal information"],
+        1,
+        "Legal and regulatory compliance helps ensure that organizations uphold ethical standards when using information systems."
+    ],
+    [
+        "A company develops a workplace environment where honesty, integrity, trust, and loyalty are encouraged. Which factor that raises ethical standards is being applied?",
+        ["Corporate culture and policies", "Reduced employee participation", "Lack of accountability", "Increased electronic surveillance"],
+        0,
+        "Corporate culture and policies can promote ethical behaviour by establishing values and expectations within an organization."
+    ],
+    [
+        "A company organizes regular workshops to teach employees about data privacy, information security, and responsible use of information systems. Which factor is being used to raise ethical standards?",
+        ["Third-party oversight", "Education and training", "Public disclosure", "Market competition"],
+        1,
+        "Education and training help employees understand ethical issues and their responsibilities when using information systems."
+    ],
+    [
+        "An organization hires an independent external auditing firm to examine its information systems and verify that ethical requirements are being followed. Which factor is demonstrated?",
+        ["Corporate advertising", "Third-party oversight", "Employee promotion", "Customer autonomy"],
+        1,
+        "Third-party oversight uses external audits and certifications to help raise ethical standards."
+    ],
+    [
+        "A software development company includes privacy and security features during the development of a new application and checks that its algorithms do not discriminate against users. Which factor is being applied?",
+        ["Technology design and implementation", "Public disclosure", "Reduced monitoring", "Financial forecasting"],
+        0,
+        "Ethical considerations should be included in the design and implementation of information systems."
+    ],
+    [
+        "A company introduces regular inspections of its information systems to identify possible violations of ethical policies. Which factor is being used to raise ethical standards?",
+        ["Regular monitoring and audits", "Reduced transparency", "Increased employee autonomy only", "Reduced regulatory compliance"],
+        0,
+        "Regular monitoring and audits help organizations detect and address potential ethical violations."
+    ],
+    [
+        "An organization rewards employees who report security problems and make responsible decisions when handling customer information. Which approach is being used?",
+        ["Encouraging and rewarding ethical behaviour", "Reducing organizational accountability", "Ignoring employee concerns", "Eliminating ethical policies"],
+        0,
+        "Encouraging and rewarding ethical behaviour helps create a culture where employees understand the importance of ethical conduct."
+    ],
+    [
+        "A company's senior management consistently follows ethical policies and encourages all departments to do the same. Which factor is most responsible for setting this example?",
+        ["Strong leadership", "Third-party advertising", "Reduced public disclosure", "Employee competition"],
+        0,
+        "Strong leadership helps ensure ethical standards are upheld throughout an organization."
+    ],
+    [
+        "A business introduces clear policies explaining acceptable employee behaviour when using company information systems. What is the main purpose of these policies?",
+        ["To encourage employees to ignore ethical responsibilities", "To ensure employees understand and follow ethical standards", "To prevent customers from accessing information", "To eliminate all forms of communication"],
+        1,
+        "Clear policies and guidelines explain acceptable behaviour and help employees adhere to ethical standards."
+    ],
+    [
+        "An organization wants to manage ethical issues related to its information systems. It creates a formal document outlining expected behaviour and ethical responsibilities for employees and stakeholders. What should the organization develop?",
+        ["A marketing report", "A code of conduct", "A production schedule", "A financial forecast"],
+        1,
+        "A code of conduct establishes ethical standards and expectations for employees and other stakeholders."
+    ],
+    [
+        "A company establishes a group of individuals responsible for reviewing ethical problems, advising employees, and overseeing ethical issues involving information systems. What has the company established?",
+        ["An inventory department", "An ethics committee", "A marketing department", "A procurement team"],
+        1,
+        "An ethics committee oversees ethical issues related to information systems and provides guidance and support."
+    ],
+    [
+        "A financial institution regularly evaluates its information systems to identify possible data breaches and privacy violations before they occur. Which method of managing ethics is being applied?",
+        ["Regular risk assessments", "Reduced data protection", "Public advertising", "Employee recruitment"],
+        0,
+        "Regular risk assessments help identify and reduce ethical risks associated with information systems."
+    ],
+    [
+        "An organization uses encryption and access controls to protect customer information from unauthorized access. Which ethical management approach is being demonstrated?",
+        ["Implementing security and privacy measures", "Reducing employee training", "Ignoring data protection laws", "Removing accountability"],
+        0,
+        "Encryption and access controls are security and privacy measures used to protect information."
+    ],
+    [
+        "An employee discovers that a manager is secretly sharing confidential customer information with unauthorized people. The company provides a safe reporting channel for the employee. Which ethical management approach is this?",
+        ["Whistle-blowing", "Data manipulation", "Electronic surveillance", "Demand forecasting"],
+        0,
+        "Whistle-blowing allows employees to report ethical violations or concerns through established policies and procedures."
+    ],
+    [
+        "A company is deciding whether to introduce a new information system. Management evaluates the possible outcomes and chooses the option expected to benefit the greatest number of people. Which ethical theory is being applied?",
+        ["Theory of justice", "Theory based on rights", "Utilitarian theory", "Theory of autonomy"],
+        2,
+        "Utilitarian theory evaluates actions and plans based on their results or outcomes, particularly the benefits to the greatest number of people."
+    ],
+    [
+        "A company introduces a monitoring system that violates employees' fundamental rights. Management is advised to reconsider the decision and respect the rights of everyone affected. Which ethical theory supports this advice?",
+        ["Utilitarian theory", "Theory based on rights", "Theory of justice only", "Theory of automation"],
+        1,
+        "The theory based on rights emphasizes that individuals have fundamental rights that organizations should respect."
+    ],
+    [
+        "A business wants to ensure that its decisions and activities are guided by fairness and truth. Which ethical theory is directly associated with evaluating justice and fair treatment?",
+        ["Theory of justice", "Utilitarian theory", "Theory of automation", "Theory of data processing"],
+        0,
+        "The theory of justice focuses on fairness and justice when making decisions and carrying out organizational activities."
+    ],
+    [
+        "A company regularly reviews system logs, checks employee activities, and audits its security procedures to identify possible ethical violations. Which approach to managing ethics is being used?",
+        ["Conducting regular monitoring and audits", "Reducing organizational transparency", "Ignoring ethical concerns", "Increasing unnecessary data collection"],
+        0,
+        "Monitoring and auditing information systems help organizations detect and address ethical violations."
+    ],
+
+    // SESSION 3: TECHNOLOGICAL ASPECTS OF ETHICS
+
+    [
+        "A technology company is developing a new artificial intelligence application. Before releasing it, the company evaluates whether the application could harm users or violate their rights. Which concept describes this evaluation?",
+        ["Technology ethics", "Financial management", "Database administration", "Marketing management"],
+        0,
+        "Technology ethics is the application of ethical principles to real-world technological issues, including the design, development, use, and management of technology."
+    ],
+    [
+        "A medical organization uses advanced technology to maintain a patient's breathing and circulation even when the patient's brain has stopped functioning. This creates difficult questions about how death should be determined. What does this situation demonstrate?",
+        ["Technology can create new ethical dilemmas that did not previously exist", "Technology eliminates the need for ethical decisions", "Medical technology has no effect on society", "Ethical questions only occur in business organizations"],
+        0,
+        "Advances in medical technology have created new ethical questions, including issues surrounding brain death and artificial life support."
+    ],
+    [
+        "A social media platform allows malicious users to spread false stories to thousands of people within a short time. Which technological ethics issue does this situation illustrate?",
+        ["Improved data accuracy", "The spread of fake news and misinformation", "Increased privacy protection", "Improved employee autonomy"],
+        1,
+        "Technology can make it easier for malicious actors to spread fake news and misinformation to large audiences."
+    ],
+    [
+        "Before nuclear weapons were invented, people did not face the same possibility of a nuclear war destroying civilization. After their invention, preventing such a disaster became an important concern. What does this example explain about technology ethics?",
+        ["New technologies can create ethical questions and responsibilities that did not previously exist", "Technology always produces positive outcomes", "Ethics is only necessary when technology fails", "Technology removes the need for human judgment"],
+        0,
+        "Technological advancements create new powers and possibilities, which require society to consider new ethical responsibilities."
+    ],
+    [
+        "A business uses technology in almost every department, including finance, communication, recruitment, and customer service. Why is it increasingly important to consider technological ethics?",
+        ["Technology is becoming less relevant in everyday life", "Technology is increasingly pervasive in personal and professional activities", "Technology is only used by computer professionals", "Technology has no effect on human decisions"],
+        1,
+        "Technology is increasingly present in personal and professional life, making its ethical implications important to consider."
+    ],
+    [
+        "A government introduces a digital system that improves access to public services but also creates concerns about the misuse of citizens' information. What should the government do when considering the impact of this technology?",
+        ["Ignore all negative consequences", "Consider its positive and negative effects and take steps to reduce harm", "Stop evaluating the system after installation", "Allow unrestricted access to all personal information"],
+        1,
+        "Technology can affect society positively and negatively, so its ethical implications should be considered and harmful consequences reduced."
+    ],
+    [
+        "A company introduces a new technology that collects large amounts of personal information from users. Why should the company examine its ethical implications before using the technology?",
+        ["New technologies do not require ethical evaluation", "Rapid technological advancement can introduce new privacy and security concerns", "Technology automatically protects all personal information", "Ethical standards apply only to older technologies"],
+        1,
+        "As technology advances, organizations must ensure that new systems respect privacy, security, and other ethical standards."
+    ],
+    [
+        "A financial institution uses an automated algorithm to determine who qualifies for loans. The system unfairly rejects applicants from a particular social group. Which reason makes technological ethics important in this situation?",
+        ["Technology can perpetuate discrimination, bias, and inequality", "Technology always produces fair decisions", "Technology eliminates social problems", "Technology does not influence financial decisions"],
+        0,
+        "Technology can perpetuate societal problems such as discrimination, bias, and inequality if it is not designed and used responsibly."
+    ],
+    [
+        "A hospital uses an automated system to recommend treatment options for patients. Medical professionals must ensure that the recommendations are fair and do not disadvantage certain patients. Why is technological ethics important here?",
+        ["Technology is increasingly used to make important decisions", "Technology should replace all medical professionals", "Technology cannot influence human welfare", "Ethical considerations only apply to entertainment systems"],
+        0,
+        "Technology is increasingly used in important areas such as healthcare, finance, and criminal justice, so its decisions must be fair and unbiased."
+    ],
+    [
+        "An online platform stores users' names, addresses, payment details, and personal preferences. The organization introduces stronger protection to prevent unauthorized access. Which ethical concern is it addressing?",
+        ["Privacy and security", "Economic growth", "Employee promotion", "Production scheduling"],
+        0,
+        "The collection and storage of personal information create privacy and security concerns that organizations must address."
+    ],
+    [
+        "A digital advertising company uses misleading messages and manipulated information to influence customers into purchasing products they do not need. Which ethical concern does this illustrate?",
+        ["Technology can be used to manipulate or deceive individuals", "Technology always improves decision-making", "Technology increases transparency", "Technology eliminates consumer risks"],
+        0,
+        "Technology can be used to manipulate or deceive people, making it important to establish ethical safeguards."
+    ],
+    [
+        "A government introduces an online education platform that gives students in remote communities access to learning materials. Which positive use of technology supports the need to consider technological ethics?",
+        ["Technology can improve society through access to information and education", "Technology should only benefit wealthy communities", "Technology must replace all traditional education", "Technology increases the digital divide in every situation"],
+        0,
+        "Technology can benefit society by improving access to information, education, social justice, and efficiency."
+    ],
+    [
+        "An organization collects personal information from users and shares it with other companies without permission. Which ethical consideration should guide the organization in preventing this practice?",
+        ["Privacy", "Automation", "Profitability", "Competition"],
+        0,
+        "Privacy requires organizations to collect, use, and share personal data in ways that respect individuals' rights and applicable laws."
+    ],
+    [
+        "A technology company discovers that hackers have gained access to its customer database. It introduces stronger protection to prevent future unauthorized access and data breaches. Which ethical consideration is being addressed?",
+        ["Fairness", "Security", "Beneficence", "Autonomy"],
+        1,
+        "Security involves protecting information systems and personal data from unauthorized access, use, and disclosure."
+    ],
+    [
+        "A company uses an automated recruitment system but refuses to explain how the system selects successful applicants. Candidates become concerned because they cannot understand the decisions. Which ethical consideration is lacking?",
+        ["Transparency", "Beneficence", "Non-maleficence", "Productivity"],
+        0,
+        "Transparency requires organizations to provide information about how systems and algorithms operate and how decisions are made."
+    ],
+    [
+        "A company uses artificial intelligence to make decisions that negatively affect customers. However, no one within the organization accepts responsibility for the outcomes. Which ethical consideration is being neglected?",
+        ["Accuracy", "Responsibility", "Privacy", "Beneficence"],
+        1,
+        "Responsibility requires accountability for decisions and actions involving the design, development, and use of technology."
+    ],
+    [
+        "A social media application monitors users' activities and makes decisions about what they can see without giving them meaningful control. Which ethical consideration is most directly affected?",
+        ["Respect for autonomy", "Increased productivity", "Economic growth", "Data storage"],
+        0,
+        "Respect for autonomy means individuals should have control over decisions affecting them and should not be improperly controlled or manipulated by technology."
+    ],
+    [
+        "A group of individuals uses an online platform to spread harmful misinformation and cyberbully other users. Which ethical principle should guide the prevention of these harmful activities?",
+        ["Beneficence", "Non-maleficence", "Transparency", "Economic growth"],
+        1,
+        "Non-maleficence requires technology to be used in ways that do not harm individuals or society."
+    ],
+    [
+        "A technology company develops an application that helps people access healthcare information and educational resources. Which ethical principle supports the development of such beneficial technology?",
+        ["Non-maleficence", "Responsibility", "Beneficence", "Surveillance"],
+        2,
+        "Beneficence ensures that technology is used to benefit individuals and society."
+    ],
+    [
+        "A company wants to develop a new information system that respects users' privacy, protects their data, and avoids unfair decisions. When should ethical considerations be included?",
+        ["Only after the system has caused problems", "During the design and development of the system", "Only when customers complain", "After the system has been discontinued"],
+        1,
+        "Incorporating ethics into design and development helps ensure that systems respect privacy, security, and other ethical standards from the beginning."
+    ],
+    [
+        "An organization wants to improve ethical behaviour among employees and reduce the misuse of technology. Which combination of actions best supports this objective?",
+        ["Ignore ethical concerns and increase data collection", "Develop ethical policies, provide training, conduct audits, and monitor compliance", "Remove security measures and avoid employee education", "Allow every employee to make decisions without guidelines"],
+        1,
+        "Ethical technology management involves policies, training, monitoring, audits, and incorporating ethical considerations into technological systems."
+    ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

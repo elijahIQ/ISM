@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 4</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+    // SESSION 4: CUSTOMER RELATIONSHIP MANAGEMENT (CRM)
+
+    [
+        "A retail company wants to improve its relationship with customers by collecting information about their purchases, preferences, complaints, and interactions with the business. The company introduces software that organizes and analyzes this information to help employees serve customers better. Which concept is being implemented?",
+        ["Enterprise Resource Planning", "Customer Relationship Management", "Supply Chain Management", "Inventory Management"],
+        1,
+        "Customer Relationship Management (CRM) involves using strategies, practices, and technologies to manage and analyze customer interactions and data throughout the customer lifecycle."
+    ],
+
+    [
+        "A company collects customer information from its website, telephone conversations, live chat, social media pages, and marketing campaigns. Employees can access this information from one centralized system when dealing with customers. What is the main purpose of this approach?",
+        ["To prevent customers from communicating with the business", "To eliminate the need for marketing activities", "To create a centralized view of each customer", "To replace all employees with automated systems"],
+        2,
+        "CRM combines customer information from different contact points into a centralized view, helping employees understand customer needs, preferences, and previous interactions."
+    ],
+
+    [
+        "A sales representative needs to access a customer's name, telephone number, email address, purchase history, and previous communication records before making a follow-up call. Which CRM feature provides this information?",
+        ["Contact management", "Marketing automation", "Sales forecasting", "Customer self-service"],
+        0,
+        "Contact management stores and organizes information about customers and prospects, including contact details, purchase history, and communication history."
+    ],
+
+    [
+        "A company wants to monitor potential customers from the moment they show interest in a product until they eventually purchase it. The system should track leads, manage sales opportunities, and predict future sales. Which CRM feature is most appropriate?",
+        ["Customer service and support", "Social media integration", "Content management", "Sales management"],
+        3,
+        "Sales management supports the sales process from lead generation to closing deals through lead tracking, opportunity management, and forecasting."
+    ],
+
+    [
+        "A business wants to automatically send promotional emails, manage social media advertisements, and monitor the performance of its marketing campaigns. Which CRM feature would best support these activities?",
+        ["Contact management", "Marketing automation", "Customer ticketing", "Sales forecasting"],
+        1,
+        "Marketing automation helps organizations create, manage, and automate marketing activities such as email campaigns, social media promotions, and advertising."
+    ],
+
+    [
+        "An online retailer receives hundreds of customer complaints and inquiries daily. Management introduces a system that records complaints, assigns support tickets, provides answers through a knowledge base, and allows customers to find solutions themselves. Which CRM feature is being used?",
+        ["Sales management", "Analytics and reporting", "Customer service and support", "Marketing automation"],
+        2,
+        "Customer service and support manages customer inquiries, complaints, and issues using tools such as knowledge bases, ticketing systems, and self-service portals."
+    ],
+
+    [
+        "A company introduces a CRM system that automatically records customer calls, emails, and sales activities while helping employees manage everyday sales and customer service tasks. Which type of CRM is the company mainly using?",
+        ["Operational CRM", "Analytical CRM", "Collaborative CRM", "Strategic ERP"],
+        0,
+        "Operational CRM focuses on automating and streamlining daily business processes, particularly sales and customer service activities."
+    ],
+
+    [
+        "A supermarket studies customer purchase records to identify buying patterns, understand customer preferences, and determine which products are likely to become popular. Which type of CRM is most suitable for this activity?",
+        ["Operational CRM", "Collaborative CRM", "Mobile CRM", "Analytical CRM"],
+        3,
+        "Analytical CRM uses customer data and analytics to understand customer behavior and support informed business decisions."
+    ],
+
+    [
+        "A large organization has separate sales, marketing, and customer service departments. Each department needs to share customer information and communicate effectively so that customers receive consistent service. Which type of CRM focuses on this requirement?",
+        ["Analytical CRM", "Collaborative CRM", "Operational CRM", "Financial CRM"],
+        1,
+        "Collaborative CRM focuses on improving communication and cooperation between different departments and teams within an organization."
+    ],
+
+    [
+        "A telecommunications company introduces a CRM system that gives employees access to customer preferences and previous complaints. As a result, employees can provide more personalized services and customers feel better understood. Which CRM benefit is demonstrated?",
+        ["Increased data duplication", "Higher implementation costs", "Improved customer satisfaction and loyalty", "Reduced access to customer information"],
+        2,
+        "CRM helps organizations understand customer needs and preferences, allowing them to provide personalized interactions that improve satisfaction and loyalty."
+    ],
+
+    [
+        "A sales department uses a CRM system to identify customers who are interested in purchasing new products. Sales representatives follow up with these leads and monitor their progress until deals are completed. Which benefit of CRM is being demonstrated?",
+        ["Increased sales and revenue", "Reduced customer information", "Limited business opportunities", "Increased manual data entry"],
+        0,
+        "CRM helps organizations identify sales opportunities, manage leads, improve customer interactions, and monitor sales performance, potentially increasing revenue."
+    ],
+
+    [
+        "Employees in a customer service department previously spent several hours manually recording customer calls, emails, and meetings. After introducing CRM software, these activities are automatically recorded and organized. Which benefit does this illustrate?",
+        ["Reduced customer loyalty", "Limited communication", "Increased administrative workload", "Improved efficiency and productivity"],
+        3,
+        "CRM automates and streamlines customer-related processes, reducing manual work and allowing employees to become more productive."
+    ],
+
+    [
+        "A company uses CRM reports to study customer buying patterns, identify successful marketing campaigns, and determine which products generate the highest sales. Managers use this information when planning future business activities. Which CRM benefit is demonstrated?",
+        ["Increased delivery time", "Enhanced decision-making and strategic planning", "Reduced customer contact", "Elimination of business analytics"],
+        1,
+        "CRM provides customer and sales data that helps organizations identify patterns, make informed decisions, and develop better business strategies."
+    ],
+
+    [
+        "A bank allows employees from its sales, marketing, and customer service departments to access shared customer records. This prevents customers from having to repeat the same information whenever they contact a different department. Which CRM benefit is being achieved?",
+        ["Reduced customer information", "Increased departmental isolation", "Better communication and collaboration", "Reduced sales opportunities"],
+        2,
+        "Collaborative CRM allows departments to share customer information and communicate effectively, improving the overall customer experience."
+    ],
+
+    [
+        "A growing company begins using a basic CRM system to manage customer contacts. As the company expands, it adds more users, reporting features, and marketing tools without replacing the entire system. Which CRM benefit does this demonstrate?",
+        ["Scalability and flexibility", "Limited customer access", "Increased data duplication", "Reduced system functionality"],
+        0,
+        "CRM systems are designed to grow and adapt with an organization, allowing additional features and capabilities to be introduced as business needs change."
+    ],
+
+    [
+        "A sales representative previously had to manually record every customer email, telephone call, and meeting in separate spreadsheets. After the organization introduces CRM software, these interactions are automatically gathered and compiled. Which CRM benefit is illustrated?",
+        ["Reduced customer retention", "Limited data accessibility", "Increased manual reporting", "Automated data entry"],
+        3,
+        "CRM can automatically gather and compile information about emails, calls, meetings, and customer interactions, reducing the need for manual recording."
+    ],
+
+    [
+        "A sales representative wants to know whether a potential customer has visited the company's website, downloaded a product brochure, or previously communicated with another sales employee. The representative searches the CRM system and finds all the information in one place. Which benefit is demonstrated?",
+        ["Reduced customer communication", "Organized contact data", "Increased product delivery time", "Limited sales forecasting"],
+        1,
+        "CRM organizes contact information and interaction records in a searchable system, allowing representatives to understand the customer's journey."
+    ],
+
+    [
+        "A company introduces a CRM system but discovers that employees are still using personal spreadsheets and refusing to update customer records in the new platform. The system therefore contains incomplete information. Which CRM implementation challenge is being experienced?",
+        ["Scalability", "Data security", "User adoption", "Customer extension"],
+        2,
+        "User adoption is a challenge because a CRM system can only be effective when employees understand its value and use it correctly."
+    ],
+
+    [
+        "A business stores customer names, addresses, telephone numbers, purchasing records, and payment-related information in its CRM database. Management becomes concerned that unauthorized individuals could access or steal this information. Which CRM challenge must the business address?",
+        ["Data security", "Customer acquisition", "Marketing automation", "Sales forecasting"],
+        0,
+        "CRM systems contain sensitive customer information, so organizations must protect the data against unauthorized access and security breaches."
+    ],
+
+    [
+        "A company wants its CRM platform to exchange information with its accounting software, online shopping system, and marketing automation tools. However, the different platforms do not communicate properly, resulting in repeated data entry. Which CRM challenge is illustrated?",
+        ["Customer retention", "Sales management", "Customer satisfaction", "Integration with other systems"],
+        3,
+        "CRM integration can be difficult when different business platforms cannot exchange information smoothly, creating data silos and duplicate data entry."
+    ],
+
+    [
+        "A company purchases a highly customizable CRM platform but struggles to determine which settings, fields, and workflows are appropriate for its operations. Management must carefully assess its business requirements before configuring the system. Which CRM challenge does this describe?",
+        ["Customer acquisition", "Customization", "Marketing automation", "Contact management"],
+        1,
+        "Customization can be challenging because organizations must configure CRM systems to match their specific requirements and business processes."
+    ],
+
+    [
+        "A company begins with a small customer database, but as its customer base grows, the CRM system struggles to handle the increasing amount of information and additional users. Which CRM challenge should management consider?",
+        ["Customer extension", "Marketing automation", "Scalability", "Contact management"],
+        2,
+        "Scalability is the ability of a CRM system to handle business growth and changing requirements over time."
+    ],
+
+    [
+        "A business introduces a CRM strategy involving sales, marketing, and customer service departments. Management struggles to determine whether improved sales resulted from marketing activities, better customer service, or other changes. Which CRM challenge is being experienced?",
+        ["Measuring success", "Contact management", "Customer acquisition", "Data entry automation"],
+        0,
+        "Measuring CRM success can be difficult because several departments contribute to the results. Organizations need clear objectives and key metrics to monitor performance."
+    ],
+
+    [
+        "A newly established company collects information about people who visit its website, runs promotional campaigns, and uses sales representatives to convert interested individuals into paying customers. Which phase of CRM is the company implementing?",
+        ["Customer extension", "Customer retention", "Customer support", "Customer acquisition"],
+        3,
+        "Customer acquisition focuses on identifying potential customers and converting them into paying customers through lead generation, marketing, and sales activities."
+    ],
+
+    [
+        "A business notices that many customers purchase products once but never return. It introduces loyalty programs, regular follow-up communication, and improved customer support to encourage existing customers to continue buying. Which CRM phase is being implemented?",
+        ["Customer acquisition", "Customer retention", "Customer extension", "Customer registration"],
+        1,
+        "Customer retention focuses on maintaining relationships with existing customers, reducing customer churn, and encouraging continued business."
+    ],
+
+    [
+        "A mobile phone company already has many loyal customers. It begins recommending additional accessories, upgraded packages, and complementary services to customers who have previously purchased from the company. Which CRM phase does this describe?",
+        ["Customer acquisition", "Customer retention", "Customer extension", "Customer registration"],
+        2,
+        "Customer extension focuses on increasing revenue from existing customers through activities such as cross-selling, upselling, and additional value-added services."
+    ],
+
+    // SESSION 5: ENTERPRISE RESOURCE PLANNING (ERP)
+
+    [
+        "A manufacturing company has separate systems for accounting, inventory, human resources, production, and sales. Management decides to introduce one integrated software platform that connects these departments and allows them to share information. Which system is being implemented?",
+        ["Customer Relationship Management", "Electronic Payment System", "Content Management System", "Enterprise Resource Planning"],
+        3,
+        "Enterprise Resource Planning (ERP) is software used to integrate and automate different organizational business processes, allowing departments to work together efficiently."
+    ],
+
+    [
+        "A company introduces an ERP system that includes accounting, budgeting, financial reporting, and monitoring of organizational expenses. Which ERP module is responsible for these activities?",
+        ["Financial management", "Human resources management", "Manufacturing management", "Customer service management"],
+        0,
+        "The financial management module handles accounting, budgeting, and financial reporting within an ERP system."
+    ],
+
+    [
+        "A supermarket uses an ERP platform to monitor stock levels, purchase goods from suppliers, and coordinate the movement of products from warehouses to its branches. Which ERP module supports these activities?",
+        ["Project management", "Sales and marketing management", "Supply chain management", "Human resources management"],
+        2,
+        "Supply chain management covers inventory management, procurement, and logistics, helping organizations coordinate the movement of goods."
+    ],
+
+    [
+        "An organization introduces software that stores employee information, processes monthly salaries, and manages staff benefits. The software is connected to the organization's wider ERP platform. Which ERP module is being used?",
+        ["Financial management", "Human resources management", "Manufacturing management", "Supply chain management"],
+        1,
+        "The human resources management module handles employee information, payroll, and benefits administration."
+    ],
+
+    [
+        "A factory uses an integrated software system to plan products, manage bills of materials, and prepare schedules for its production activities. Which ERP module is responsible for these functions?",
+        ["Sales and marketing management", "Project management", "Financial management", "Manufacturing and production management"],
+        3,
+        "Manufacturing and production management supports product planning, bill of materials, and production scheduling."
+    ],
+
+    [
+        "A company wants to manage customer relationships, predict future sales, and organize marketing campaigns through its integrated business software. Which ERP module is most relevant?",
+        ["Sales and marketing management", "Human resources management", "Inventory management", "Manufacturing management"],
+        0,
+        "The sales and marketing management module includes customer relationship management, sales forecasting, and marketing campaign activities."
+    ],
+
+    [
+        "A construction company uses an ERP system to plan projects, prepare work schedules, assign employees, and distribute resources among different projects. Which ERP module supports these activities?",
+        ["Financial management", "Supply chain management", "Project management", "Customer service management"],
+        2,
+        "Project management within ERP supports project planning, scheduling, and resource allocation."
+    ],
+
+    [
+        "A company previously maintained separate databases for accounting, sales, and inventory. Employees often received different versions of the same information. After implementing ERP, all departments access information from one centralized database. Which ERP benefit is demonstrated?",
+        ["Increased information silos", "Deeper insights through a single source of truth", "Reduced communication", "Increased manual data duplication"],
+        1,
+        "ERP provides a centralized database that allows departments to share consistent information and gain a more complete view of organizational operations."
+    ],
+
+    [
+        "A business introduces ERP software that automatically handles several repetitive activities, including financial recording, inventory updates, and employee-related processes. Employees can now complete more work without requiring additional resources. Which ERP benefit is demonstrated?",
+        ["Higher productivity", "Increased manual workload", "Reduced operational visibility", "Slower business processes"],
+        0,
+        "ERP streamlines and automates core business processes, helping employees accomplish more with fewer resources."
+    ],
+
+    [
+        "Before implementing ERP, managers waited several days for different departments to prepare financial and operational reports. The new system provides updated reports quickly and allows managers to share results easily. Which ERP benefit is being achieved?",
+        ["Increased data duplication", "Reduced organizational control", "Slower decision-making", "Accelerated reporting"],
+        3,
+        "ERP improves reporting by making business and financial information available more quickly, allowing organizations to act on insights in a timely manner."
+    ],
+
+    [
+        "A company operates in a highly regulated industry and needs to monitor its activities, maintain compliance, and identify possible business problems before they become serious. Its ERP system provides better visibility and control over operations. Which ERP benefit does this demonstrate?",
+        ["Increased implementation complexity", "Lower risk", "Reduced data accuracy", "Limited organizational visibility"],
+        1,
+        "ERP can improve visibility and control, support regulatory compliance, and help organizations predict and prevent potential risks."
+    ],
+
+    [
+        "An organization previously maintained many separate software applications and databases, making its IT environment difficult to manage. After introducing integrated ERP applications that share a database, the IT department finds it easier to maintain business systems. Which ERP benefit is demonstrated?",
+        ["Increased software duplication", "Reduced system integration", "Simpler IT", "Reduced access to information"],
+        2,
+        "Integrated ERP applications share a database, which can simplify IT management and provide employees with a more consistent working environment."
+    ],
+
+    [
+        "A company uses ERP to access real-time operational information. When a new market opportunity appears, managers can quickly identify available resources and adjust business activities to respond. Which ERP benefit is being demonstrated?",
+        ["Improved agility", "Increased business delays", "Reduced operational information", "Limited flexibility"],
+        0,
+        "Improved agility means an organization can identify and respond quickly to new opportunities because it has efficient operations and access to current information."
+    ],
+
+    [
+        "A retail company introduces ERP to centralize customer information so that sales and customer service employees can access order records and respond to customer requests more quickly. Which ERP benefit is illustrated?",
+        ["Reduced customer interaction", "Increased customer complaints", "Limited order accuracy", "Better customer service"],
+        3,
+        "ERP centralizes customer information and allows departments to collaborate, improving response times, delivery accuracy, and the overall customer experience."
+    ],
+
+    [
+        "A business has departments that previously worked independently and rarely shared operational information. After ERP implementation, approved employees can access updated information and understand how their activities affect other departments. Which ERP benefit is demonstrated?",
+        ["Increased departmental isolation", "Improved collaboration", "Reduced employee engagement", "Limited communication"],
+        1,
+        "ERP connects departments and improves communication by allowing employees to access shared operational data and coordinate their work."
+    ],
+
+    [
+        "A growing business wants to implement ERP gradually. It chooses only the financial and inventory applications it currently needs, with the intention of adding human resources and production modules later. Which ERP benefit makes this possible?",
+        ["Increased complexity", "Slow data migration", "Flexibility through modularity", "Mandatory replacement of all systems"],
+        2,
+        "Modern ERP systems often have modular designs, allowing organizations to select individual applications or combine them into a complete suite as their needs change."
+    ],
+
+    [
+        "A company begins implementing ERP without adequately planning the project. Employees struggle to understand the large number of features, and management spends significant time and resources trying to configure and operate the system. Which ERP disadvantage is being experienced?",
+        ["Complexity", "Improved collaboration", "Accelerated reporting", "Better customer service"],
+        0,
+        "ERP systems offer many features and capabilities, making them complex to manage. Poor planning can waste time and financial resources."
+    ],
+
+    [
+        "A company decides to replace its existing business software with a new ERP platform. The implementation requires extensive planning, system configuration, testing, and employee preparation, and the project takes a long time to complete. Which ERP disadvantage does this represent?",
+        ["Improved agility", "Simpler IT", "Higher productivity", "Slow implementation"],
+        3,
+        "ERP implementation can be a difficult and lengthy process that may take considerable time, making proper planning and preparation essential."
+    ],
+
+    [
+        "An organization is moving information from its old accounting and inventory systems into a newly installed ERP platform. Employees must convert the existing data into the required format and check that no records are lost or duplicated. Which ERP challenge is illustrated?",
+        ["Customer retention", "Slow data migration", "Marketing automation", "Improved collaboration"],
+        1,
+        "Data migration involves transferring existing information into the new ERP system. It can take time and requires careful checks to prevent missing or duplicated records."
+    ],
+
+    [
+        "A company plans to install an on-premise ERP system. Management discovers that the project requires significant spending on software, implementation, maintenance, employee training, and additional third-party applications. Which ERP disadvantage is being considered?",
+        ["Improved reporting", "Higher productivity", "Upfront costs", "Better customer service"],
+        2,
+        "ERP implementation can involve substantial initial expenses, including software, installation, maintenance, training, and additional software requirements."
+    ],
+
+    [
+        "An organization purchases an advanced ERP platform but discovers that employees cannot use its features effectively because they have not received adequate instruction. Management decides to develop training sessions, manuals, and learning resources. Which ERP challenge is being addressed?",
+        ["Training", "Customer acquisition", "Digital marketing", "Supply chain management"],
+        0,
+        "Proper training is necessary for employees to use ERP software effectively. Training plans and manuals also help new employees learn the system."
+    ],
+
+    [
+        "A company's management wants to introduce ERP, but several senior employees oppose the change because they do not understand its value. Other employees also refuse to learn the new system after implementation. Which ERP disadvantage does this situation illustrate?",
+        ["Data migration", "Mobile access", "Financial reporting", "Buy-in"],
+        3,
+        "Buy-in refers to gaining approval and support from stakeholders and encouraging employees to accept and use the new ERP system."
+    ],
+
+    [
+        "A business purchases a standard ERP package but discovers that some of its existing business processes are not supported by the default settings. The company must modify the system to suit its specific requirements. Which ERP challenge is being experienced?",
+        ["Accelerated reporting", "Customization", "Higher productivity", "Deeper insights"],
+        1,
+        "ERP customization involves adjusting the system to meet an organization's unique business processes and requirements."
+    ],
+
+    [
+        "A company previously operated its ERP software entirely on computers and servers located within its own premises. It now adopts an ERP solution hosted over the internet to reduce internal IT requirements, simplify deployment, and add users more easily as it grows. Which ERP trend is demonstrated?",
+        ["Two-tier ERP", "Mobile ERP", "Cloud ERP", "Traditional on-premise ERP"],
+        2,
+        "Cloud ERP uses internet-hosted services and can provide simpler deployment, lower costs, flexible resource usage, and easier expansion."
+    ],
+
+    [
+        "A multinational company operates a central ERP system for its headquarters but allows smaller subsidiaries to use separate cloud-based ERP solutions designed for their specific needs. The different systems exchange information between the corporate and subsidiary levels. Which ERP trend is being implemented?",
+        ["Two-tier ERP", "Mobile ERP", "Traditional accounting", "Customer relationship management"],
+        0,
+        "Two-tier ERP allows the corporate organization to maintain its main ERP system while subsidiaries or divisions use separate systems that meet their specialized requirements."
+    ],
+
+    [
+        "An organization introduces digital technologies across its accounting, production, marketing, and customer service processes. The aim is to improve daily operations, increase employee productivity, strengthen communication, and improve competitiveness. Which ERP-related trend does this describe?",
+        ["Slow data migration", "Traditional manufacturing", "Upfront investment", "Digital transformation"],
+        3,
+        "Digital transformation involves integrating digital technology into organizational processes to improve operations, productivity, customer service, communication, and competitiveness."
+    ],
+
+    [
+        "A company wants its ERP platform to support different departments with customized dashboards, specialized features, and simpler configuration. It chooses a modern platform that allows changes without requiring complicated programming for every adjustment. Which ERP trend is being demonstrated?",
+        ["Slow implementation", "Personalization", "Data migration", "Traditional ERP"],
+        1,
+        "Personalization allows ERP systems to be configured to suit the specialized needs of organizations, including customized dashboards and easier low-code configuration."
+    ],
+
+    [
+        "A manufacturing company receives large amounts of operational data from its production systems. Its ERP platform uses artificial intelligence and machine learning to identify patterns, predict future trends, and recommend improvements that managers might not discover through manual analysis. Which ERP trend is being used?",
+        ["Two-tier ERP", "Manual data entry", "AI-powered insights and improvements", "Traditional financial reporting"],
+        2,
+        "AI-powered ERP uses artificial intelligence and machine learning to analyze large amounts of data, identify patterns, predict trends, and improve business processes."
+    ],
+
+    [
+        "A manufacturer uses an ERP system to implement a just-in-time inventory strategy. The system analyzes supply requirements and uses machine learning to optimize delivery schedules and workforce planning so that components arrive when needed. Which ERP trend supports this approach?",
+        ["AI-powered insights and improvements", "Traditional paper-based management", "Customer acquisition", "Manual inventory recording"],
+        0,
+        "AI and machine learning can improve supply delivery and labor schedules, helping businesses reduce inventory costs and increase productivity."
+    ],
+
+    [
+        "An organization has employees working in warehouses, retail outlets, airports, and different geographical locations. Management introduces ERP mobile applications that allow employees to check workflows, record expenses, log calls, and access important business information using smartphones. Which ERP trend is illustrated?",
+        ["Two-tier ERP", "Cloud migration only", "Traditional ERP", "Mobile ERP"],
+        3,
+        "Mobile ERP provides employees with access to important business information and functions through mobile devices, supporting remote work and collaboration."
+    ]
+];
+
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

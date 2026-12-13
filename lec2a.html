@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">🌐 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 2</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+    
+    ["What is organizational hierarchy?", ["The arrangement of computer systems in an organization", "The structure of management levels, roles, and responsibilities", "The arrangement of employees by salary", "The division of an organization into countries"], 1, "Organizational hierarchy refers to the structure of an organization, including management levels, roles, and responsibilities."],
+
+    ["Which of the following is usually found at the top of an organizational hierarchy?", ["Supervisors", "Departmental managers", "Board of Directors or CEO", "Operational workers"], 2, "The Board of Directors or CEO is generally at the top of an organizational hierarchy."],
+
+    ["How many main levels of management are typically found in an organization?", ["Two", "Three", "Four", "Five"], 1, "The three main management levels are top-level, middle-level, and lower-level management."],
+
+    ["Which of the following is a responsibility of top-level management?", ["Supervising daily production", "Preparing individual employee schedules", "Establishing organizational objectives and policies", "Operating office equipment"], 2, "Top-level management establishes the overall business objectives, policies, and direction."],
+
+    ["Who typically makes up middle-level management?", ["Chief Executive Officers only", "Department heads and departmental managers", "Customers and suppliers", "Manual workers"], 1, "Middle-level management consists of department heads and other departmental managers."],
+
+    ["What is the main responsibility of lower-level management?", ["Developing organizational policies", "Setting long-term business strategies", "Supervising operational workers and ensuring tasks are completed", "Managing the board of directors"], 2, "Lower-level managers, such as supervisors and foremen, oversee workers and ensure tasks are completed correctly and on schedule."],
+
+    ["Which information system typically supports top-level management?", ["TPS", "ESS", "OAS", "KWS"], 1, "Executive Support Systems (ESS) provide information to support strategic decisions made by top-level management."],
+
+    ["Which information system is commonly used by middle-level management?", ["MIS", "TPS", "OAS", "CAD"], 0, "Management Information Systems (MIS) provide information that helps middle managers plan, organize, and control operations."],
+
+    ["Which information system generally supplies information for lower-level operational activities?", ["ESS", "DSS", "TPS", "TOGAF"], 2, "Transaction Processing Systems (TPS) support daily business transactions and operational activities."],
+
+    ["Which of the following represents the three main organizational hierarchy levels in information systems?", ["Strategic, tactical, and operational", "Financial, technical, and administrative", "Hardware, software, and people", "Planning, organizing, and controlling"], 0, "The three main levels are strategic, tactical, and operational."],
+
+    ["What is the main purpose of a Transaction Processing System (TPS)?", ["To develop organizational strategies", "To handle and manage business transactions", "To design enterprise architecture", "To monitor competitors"], 1, "TPS handles business transactions such as sales, deposits, withdrawals, billing, and inventory updates."],
+
+    ["Which of the following is an example of a Transaction Processing System?", ["PowerPoint", "Point-of-sale system", "TOGAF", "Zachman Framework"], 1, "Point-of-sale systems are examples of TPS because they process customer purchases and sales transactions."],
+
+    ["What does OLTP stand for?", ["Online Learning Transaction Process", "Online Transaction Processing", "Operational Level Technical Process", "Organizational Learning Transfer Program"], 1, "OLTP stands for Online Transaction Processing, which handles transactions in real time."],
+
+    ["Which type of TPS processes transactions in groups rather than in real time?", ["Online transaction processing", "Batch processing", "Knowledge processing", "Executive processing"], 1, "Batch processing handles transactions in groups instead of processing each transaction immediately."],
+
+    ["Which system is designed to automate and streamline office procedures and tasks?", ["OAS", "ESS", "DSS", "TPS"], 0, "Office Automation Systems (OAS) automate routine office activities and improve communication and productivity."],
+
+    ["Which of the following is an example of an Office Automation System?", ["Electronic mail", "Inventory tracking", "Executive forecasting", "Point-of-sale processing"], 0, "Electronic mail is an OAS tool used to support communication and office activities."],
+
+    ["What is the main goal of an Office Automation System?", ["To replace all managers", "To improve office efficiency, communication, and collaboration", "To control the board of directors", "To manage only financial transactions"], 1, "OAS improves office operations by automating routine tasks and facilitating communication and collaboration."],
+
+    ["What does KWS stand for?", ["Knowledge Web System", "Key Work Software", "Knowledge Work System", "Kernel Working System"], 2, "KWS stands for Knowledge Work System."],
+
+    ["Who are examples of knowledge workers?", ["Only security guards", "Engineers, scientists, and professionals", "Only customers", "Only manual labourers"], 1, "Knowledge workers include engineers, scientists, managers, and other professionals who produce and apply information."],
+
+    ["What is the primary purpose of a Knowledge Work System?", ["To process customer payments", "To support knowledge workers in creating and sharing knowledge", "To control organizational policies", "To record employee attendance only"], 1, "KWS helps knowledge workers generate, process, apply, and share information."],
+
+    ["Which of the following is commonly associated with Knowledge Work Systems?", ["Computer-aided design (CAD)", "Cash register only", "Electronic money transfer only", "Payroll receipt printing only"], 0, "Computer-aided design (CAD) is one of the tools used by engineers and designers in knowledge work."],
+
+    ["What does MIS stand for?", ["Management Information System", "Machine Integration Software", "Management Internet Service", "Main Information Storage"], 0, "MIS stands for Management Information System."],
+
+    ["What is the primary goal of a Management Information System?", ["To provide managers with information for decision-making", "To manufacture computer hardware", "To replace all employees", "To process only online payments"], 0, "MIS collects, processes, stores, and distributes information to support organizational management and decision-making."],
+
+    ["Which management level primarily uses MIS?", ["Top-level management only", "Middle-level management", "Customers", "External competitors"], 1, "MIS primarily serves middle-level management by providing reports and information about organizational performance."],
+
+    ["From which system does MIS commonly gather transactional data?", ["ESS", "TPS", "TOGAF", "OAS"], 1, "MIS gathers transactional data from various Transaction Processing Systems, compiles it, and produces reports."],
+
+    ["Which of the following is a benefit of MIS?", ["It reduces all organizational communication", "It improves efficiency and productivity", "It prevents managers from making decisions", "It eliminates the need for information"], 1, "MIS improves organizational efficiency and productivity by providing useful information for management."],
+
+    ["What does DSS stand for?", ["Data Storage System", "Decision Support System", "Digital Security Software", "Departmental Scheduling System"], 1, "DSS stands for Decision Support System."],
+
+    ["What is the main function of a Decision Support System?", ["To replace human decision-makers", "To assist managers in analysing information and making decisions", "To process only employee salaries", "To automate document printing"], 1, "DSS analyses business data and provides tools and information to help managers make informed decisions."],
+
+    ["Which management level is DSS primarily designed to support?", ["Operational workers", "Middle management", "Customers", "Entry-level employees"], 1, "DSS is a management-level interactive system that primarily supports managers, particularly middle managers."],
+
+    ["Which of the following is a feature of DSS?", ["It only processes transactions", "It uses data visualization, modelling, and analysis", "It only manages office appointments", "It only stores employee names"], 1, "DSS uses tools such as data visualization, data mining, and modelling to support decision-making."],
+
+    ["What does ESS stand for?", ["Enterprise Storage System", "Executive Support System", "Electronic Scheduling Software", "External Security System"], 1, "ESS stands for Executive Support System."],
+
+    ["Which of the following is the primary user of ESS?", ["Lower-level supervisors", "Operational workers", "Top-level executives", "Customers"], 2, "ESS is designed to support senior executives such as CEOs and COOs in strategic decision-making."],
+
+    ["Which of the following is a major function of ESS?", ["Processing daily sales transactions", "Monitoring organizational performance and forecasting future trends", "Creating employee attendance sheets", "Managing routine office printing"], 1, "ESS helps executives monitor performance, track competitors, identify opportunities, and forecast future trends."],
+
+    ["Which system provides executives with summarized internal data from MIS and DSS?", ["TPS", "OAS", "ESS", "KWS"], 2, "ESS uses summarized internal information from systems such as MIS and DSS, together with external information."],
+
+    ["Which of the following systems is especially suitable for situations where the solution procedure is not fully defined in advance?", ["TPS", "DSS", "OAS", "Payroll system"], 1, "DSS supports decision-making in both structured and unstructured situations."],
+
+    ["What is an information system framework?", ["A computer operating system", "A conceptual model describing the components of an information system and their interactions", "A type of database", "A computer programming language"], 1, "An information system framework provides a structural representation of the components of an information system and how they interact."],
+
+    ["How many major components are identified in the information system framework discussed in the notes?", ["Three", "Four", "Five", "Six"], 2, "The five major components are hardware, software, data, people, and process."],
+
+    ["Which of the following is considered a hardware component of an information system?", ["Microsoft Word", "Computer server", "Database record", "Operating procedure"], 1, "Hardware consists of physical components such as computers, servers, and network equipment."],
+
+    ["Which component of an information system includes programs and applications?", ["Hardware", "Software", "People", "Process"], 1, "Software includes the programs and applications that run on hardware and make the information system functional."],
+
+    ["Which component consists of information stored, processed, and transmitted by an information system?", ["People", "Hardware", "Data", "Process"], 2, "Data includes structured and unstructured information stored, processed, and transmitted by an information system."],
+
+    ["Which component of an information system includes users, developers, administrators, and stakeholders?", ["Hardware", "Software", "People", "Data"], 2, "People refers to the individuals and organizations that interact with the information system."],
+
+    ["Which component includes planning, development, implementation, and operation activities?", ["Process", "Hardware", "Data", "Software"], 0, "Process includes the activities and procedures used to manage and maintain an information system."],
+
+    ["Which framework uses a 6x6 matrix to organize enterprise architecture information?", ["TOGAF Framework", "Zachman Framework", "Gartner Framework", "FEAF Framework"], 1, "The Zachman Framework uses a 6x6 matrix to classify and organize information system components from different stakeholder perspectives."],
+
+    ["Which of the following is one of the perspectives represented in the Zachman Framework?", ["Owner", "Customer only", "Supplier only", "Competitor"], 0, "The Zachman Framework includes perspectives such as owner, designer, builder, user, operator, and regulator."],
+
+    ["What does TOGAF stand for?", ["The Open Group Architecture Framework", "Technical Organization and General Application Framework", "Total Operational Governance and Administration Framework", "The Organizational Growth and Analysis Framework"], 0, "TOGAF stands for The Open Group Architecture Framework."],
+
+    ["Which organization develops and maintains the TOGAF Framework?", ["World Bank", "The Open Group", "United Nations", "International Monetary Fund"], 1, "TOGAF is developed and maintained by The Open Group, an international organization promoting open standards and IT best practices."],
+
+    ["What is the main purpose of the TOGAF Architecture Development Method (ADM)?", ["To process financial transactions", "To provide a step-by-step approach for developing and maintaining enterprise architecture", "To automate office communication", "To manage employee salaries"], 1, "The ADM provides a step-by-step approach for developing and maintaining enterprise architecture."],
+
+    ["What does FEAF stand for?", ["Federal Enterprise Architecture Framework", "Financial Enterprise Application Framework", "Functional Electronic Administration Framework", "Federal Engineering Analysis Framework"], 0, "FEAF stands for Federal Enterprise Architecture Framework."],
+
+    ["Which government created the Federal Enterprise Architecture Framework (FEAF)?", ["Ghanaian Government", "United Kingdom Government", "United States Federal Government", "Canadian Government"], 2, "The United States Federal Government created FEAF to guide enterprise architecture across federal government agencies."],
+
+    ["Which of the following is a component of the FEAF Framework?", ["Business Reference Model (BRM)", "Online Transaction Model (OTM)", "Executive Support Model (ESM)", "Office Automation Model (OAM)"], 0, "The Business Reference Model (BRM) is one of the five main FEAF components. Others include DRM, TRM, PRM, and SRM."]
+
+      ];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

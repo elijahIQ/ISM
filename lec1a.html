@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 1</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+    // SESSION 1: COMPUTER SYSTEM CONCEPTS
+
+    [
+        "Which of the following best defines a computer system?",
+        [
+            "A collection of electronic devices that only stores data",
+            "A group of hardware, software, and liveware working together to receive, process, manage, and present information",
+            "A device used only for calculations",
+            "A collection of programs used to access the internet"
+        ],
+        1,
+        "A computer system combines hardware, software, and liveware to process and present information."
+    ],
+    [
+        "Which of the following represents the four fundamental functions of a stand-alone computer?",
+        [
+            "Input, processing, storage, and output",
+            "Input, communication, networking, and printing",
+            "Processing, programming, browsing, and storage",
+            "Output, communication, scanning, and networking"
+        ],
+        0,
+        "The four fundamental functions of a stand-alone computer are input, processing, storage, and output."
+    ],
+    [
+        "Which characteristic of a computer allows it to perform billions of instructions within a short period?",
+        [
+            "Diligence",
+            "Versatility",
+            "Speed",
+            "Reliability"
+        ],
+        2,
+        "Speed refers to the ability of a computer to execute instructions and complete tasks very quickly."
+    ],
+    [
+        "A computer produces correct results when the data entered and instructions provided are accurate. Which characteristic does this describe?",
+        [
+            "Accuracy",
+            "Automation",
+            "Memory",
+            "Diligence"
+        ],
+        0,
+        "Accuracy refers to the ability of a computer to produce correct results, although incorrect input can cause errors."
+    ],
+    [
+        "A computer continues performing calculations for several hours without becoming tired or losing concentration. Which characteristic is demonstrated?",
+        [
+            "Versatility",
+            "Diligence",
+            "Reliability",
+            "Automation"
+        ],
+        1,
+        "Diligence means that a computer can perform countless tasks without experiencing tiredness or loss of focus."
+    ],
+    [
+        "A computer is used to prepare documents, play games, calculate figures, and edit videos. Which characteristic makes this possible?",
+        [
+            "Accuracy",
+            "Memory",
+            "Versatility",
+            "Reliability"
+        ],
+        2,
+        "Versatility is the ability of a computer to perform different types of tasks with accuracy and efficiency."
+    ],
+    [
+        "When a computer produces the same result whenever it receives the same input and instructions, it demonstrates:",
+        [
+            "Automation",
+            "Reliability",
+            "Speed",
+            "Diligence"
+        ],
+        1,
+        "Reliability means that a computer produces consistent results when given the same input."
+    ],
+    [
+        "Which computer characteristic allows tasks to be performed without continuous manual intervention?",
+        [
+            "Memory",
+            "Accuracy",
+            "Automation",
+            "Versatility"
+        ],
+        2,
+        "Automation allows computers to perform tasks automatically after receiving the required instructions."
+    ],
+    [
+        "Which of the following is responsible for receiving processed information and presenting it to users?",
+        [
+            "Input devices",
+            "Output devices",
+            "Storage devices",
+            "Processing devices"
+        ],
+        1,
+        "Output devices such as monitors, printers, and speakers present processed information to users."
+    ],
+    [
+        "A student uses a device to convert printed documents into digital files that can be edited on a computer. Which device is being used?",
+        [
+            "Projector",
+            "Printer",
+            "Scanner",
+            "Speaker"
+        ],
+        2,
+        "A scanner captures hardcopy documents or images and converts them into digital signals."
+    ],
+    [
+        "Which computer component is responsible for processing instructions and manipulating data?",
+        [
+            "Central Processing Unit",
+            "Flash Disk",
+            "Monitor",
+            "Keyboard"
+        ],
+        0,
+        "The CPU processes or manipulates instructions that drive the computer."
+    ],
+    [
+        "A computer user wants to temporarily store the data and programs currently being used by the CPU. Which component is most appropriate?",
+        [
+            "Hard disk",
+            "Main memory (RAM)",
+            "DVD",
+            "Flash disk"
+        ],
+        1,
+        "RAM is the working memory that stores data on which the CPU is currently working."
+    ],
+    [
+        "Which of the following correctly describes a solid-state drive (SSD)?",
+        [
+            "A temporary memory that loses all data when power is removed",
+            "A device used only to display information",
+            "A fixed, non-volatile storage device that is generally faster and more expensive than an HDD",
+            "An input device used to capture images"
+        ],
+        2,
+        "An SSD provides non-volatile storage and is generally faster and more expensive than a traditional hard disk drive."
+    ],
+    [
+        "Which type of software interacts directly with the physical components of a computer and provides a platform for applications?",
+        [
+            "Application software",
+            "System software",
+            "Presentation software",
+            "Database records"
+        ],
+        1,
+        "System software manages computer hardware and provides a platform for application software."
+    ],
+    [
+        "Microsoft Word, Excel, and PowerPoint are examples of:",
+        [
+            "System software",
+            "Hardware resources",
+            "Application software",
+            "Network devices"
+        ],
+        2,
+        "Application software helps users perform specific tasks such as word processing, calculations, and presentations."
+    ],
+    [
+        "In a computer system, the term liveware refers to:",
+        [
+            "The physical parts of a computer",
+            "The programs installed on a computer",
+            "The people who use, operate, or manage the computer system",
+            "The storage devices connected to a computer"
+        ],
+        2,
+        "Liveware refers to the human users and professionals who operate or manage computer systems."
+    ],
+    [
+        "A computer receives raw data, follows program instructions, and produces meaningful results. Which process is being described?",
+        [
+            "Data processing",
+            "Data destruction",
+            "Data encryption",
+            "Data duplication"
+        ],
+        0,
+        "Data processing converts raw facts into meaningful information through computer operations."
+    ],
+
+    // SESSION 2: INFORMATION SYSTEMS, COMPONENTS AND CHARACTERISTICS
+
+    [
+        "Which of the following best defines an Information System (IS)?",
+        [
+            "A computer program used only to store files",
+            "A system that accepts data as input, processes it, and produces information as output",
+            "A physical computer used for calculations",
+            "A network used only for sending emails"
+        ],
+        1,
+        "An information system processes data resources into useful information products."
+    ],
+    [
+        "Which statement best explains why an information system is larger than a computer program?",
+        [
+            "It consists only of software applications",
+            "It combines hardware, software, people, processes, data, and networks",
+            "It is used only by computer programmers",
+            "It does not require human involvement"
+        ],
+        1,
+        "An information system combines several resources, including technology, people, data, and processes."
+    ],
+    [
+        "What is the primary goal of an information system?",
+        [
+            "To manufacture computer hardware",
+            "To collect data, process it, and present useful information to users",
+            "To replace every employee in an organization",
+            "To provide entertainment to computer users"
+        ],
+        1,
+        "The main goal of an information system is to transform data into useful information for users."
+    ],
+    [
+        "A company uses an information system to organize customer records, monitor resources, and improve productivity. This demonstrates the role of IS in:",
+        [
+            "Managing organizational resources",
+            "Manufacturing computer processors",
+            "Replacing communication networks",
+            "Designing physical buildings"
+        ],
+        0,
+        "Information systems help organizations manage resources, organize data, and improve productivity."
+    ],
+    [
+        "Which of the following is an example of a Geographic Information System (GIS) application?",
+        [
+            "Preparing a word processing document",
+            "Tracking sea ice movement and analyzing criminal activity patterns",
+            "Playing music through a computer",
+            "Creating a presentation slide"
+        ],
+        1,
+        "GIS can be used to analyze geographical information, including sea ice movement, agriculture, and crime patterns."
+    ],
+    [
+        "Microsoft Outlook can automatically sort, prioritize, file, and respond to messages. It is an example of:",
+        [
+            "Office automation software",
+            "Computer hardware",
+            "A storage device",
+            "A distributed operating system"
+        ],
+        0,
+        "Email software such as Microsoft Outlook is an office automation system that helps manage messages."
+    ],
+    [
+        "Which information system-related benefit allows employees to retrieve stored documents and communication records more easily?",
+        [
+            "Reduced computer memory",
+            "Improved access and storage of data",
+            "Increased manual paperwork",
+            "Reduced network connectivity"
+        ],
+        1,
+        "Information systems organize and store operational information, documents, and communication records for easier retrieval."
+    ],
+    [
+        "How do information systems improve organizational decision-making?",
+        [
+            "By removing all management responsibilities",
+            "By providing important facts and information needed to make better decisions",
+            "By preventing employees from sharing documents",
+            "By eliminating the need for data collection"
+        ],
+        1,
+        "Information systems provide organized and relevant facts that help managers make informed decisions."
+    ],
+    [
+        "Which of the following is NOT one of the five major components of an information system described in the material?",
+        [
+            "Hardware",
+            "Software",
+            "Human resources",
+            "Company buildings"
+        ],
+        3,
+        "The five major components are hardware, software, databases, networks, and human resources."
+    ],
+    [
+        "Which information system component includes physical equipment such as processors, keyboards, monitors, and storage devices?",
+        [
+            "Software",
+            "Hardware",
+            "Database",
+            "Human resources"
+        ],
+        1,
+        "Hardware consists of the tangible physical equipment used for information processing."
+    ],
+    [
+        "An organization uses operating instructions and procedures to control how its computers process information. These instructions are classified as:",
+        [
+            "Network resources",
+            "Software resources",
+            "Hardware resources",
+            "Human resources"
+        ],
+        1,
+        "Software resources include programs and procedures that direct and control information processing."
+    ],
+    [
+        "Which component of an information system consists of raw facts and figures that can be processed into useful information?",
+        [
+            "Database",
+            "Network",
+            "Hardware",
+            "Human resources"
+        ],
+        0,
+        "Databases and data resources contain raw facts that can be organized and processed into meaningful information."
+    ],
+    [
+        "A company connects computers using routers, cables, communication software, and internet services. Which information system component is being described?",
+        [
+            "Human resources",
+            "Database",
+            "Network",
+            "Application software"
+        ],
+        2,
+        "Network resources connect computers and other devices to support communication and information sharing."
+    ],
+    [
+        "Which of the following best describes human resources in an information system?",
+        [
+            "Only the computers used by employees",
+            "People who develop, operate, manage, and use the information system",
+            "The software used to process information",
+            "The physical network cables in an organization"
+        ],
+        1,
+        "Human resources include end users, programmers, computer operators, analysts, managers, and other IS personnel."
+    ],
+    [
+        "An information system automatically performs repetitive tasks to improve efficiency and accuracy. Which characteristic is demonstrated?",
+        [
+            "Automated",
+            "Future-oriented",
+            "Long-term planning",
+            "Central database"
+        ],
+        0,
+        "An automated information system reduces repetitive manual work by performing tasks automatically."
+    ],
+    [
+        "An organization designs its information system according to the needs of managers at strategic, management, and operational levels. Which characteristic is demonstrated?",
+        [
+            "Need-based",
+            "Networked",
+            "Real-time",
+            "Diligence"
+        ],
+        0,
+        "A need-based information system is designed around the information requirements of managers at different organizational levels."
+    ],
+    [
+        "An information system reports only unusual situations when values exceed maximum, minimum, or expected limits. Which characteristic does this describe?",
+        [
+            "Integrated",
+            "Exception-based",
+            "Adaptable",
+            "Supportive"
+        ],
+        1,
+        "Exception-based reporting highlights abnormal situations that exceed specified tolerance limits."
+    ],
+    [
+        "A company develops an information system that provides projections and expected future trends instead of only historical records. Which characteristic is demonstrated?",
+        [
+            "Future-oriented",
+            "Central database",
+            "Management-oriented",
+            "Communication"
+        ],
+        0,
+        "A future-oriented information system provides projections that help organizations plan and take action."
+    ],
+
+    // SESSION 3: IS ARCHITECTURE, INFRASTRUCTURE AND LIFE CYCLE
+
+    [
+        "What is Information System Architecture (ISA)?",
+        [
+            "A document containing only employee salaries",
+            "A technological framework describing how hardware, software, networks, data, procedures, and policies work together",
+            "A program used only for internet browsing",
+            "A physical building where computers are stored"
+        ],
+        1,
+        "ISA describes the technological framework and structure required for an organization's information system."
+    ],
+    [
+        "Which of the following is an important question addressed by information system architecture?",
+        [
+            "What colour should the office walls be?",
+            "Where should data be stored and how should it be transferred?",
+            "How many employees should receive promotions?",
+            "What food should employees eat?"
+        ],
+        1,
+        "ISA addresses questions about data collection, storage, usage, relationships, and transfer."
+    ],
+    [
+        "In the ISA model, which building block provides functions that support business processes?",
+        [
+            "Information System Block",
+            "Information Entity",
+            "IT Block",
+            "Communication Media"
+        ],
+        0,
+        "The Information System Block provides functions that support business processes."
+    ],
+    [
+        "Which ISA building block represents data that can be created, read, updated, or deleted through business processes?",
+        [
+            "IT Block",
+            "Information Entity",
+            "Business Service",
+            "Network Layer"
+        ],
+        1,
+        "An information entity represents data that business processes create, read, update, or delete."
+    ],
+    [
+        "Which building block helps implement information system functions and manipulate information entity data?",
+        [
+            "Information Entity",
+            "IT Blocks",
+            "Business Service",
+            "End User Block"
+        ],
+        1,
+        "IT blocks provide the technological implementation of IS functions and information entity data manipulation."
+    ],
+    [
+        "Which ISA service includes technological services offered by application platforms?",
+        [
+            "Business Service",
+            "IS Service",
+            "IT Service",
+            "Customer Service"
+        ],
+        2,
+        "IT services include the technological services provided by application platforms."
+    ],
+    [
+        "A set of operations offered by information system blocks to support one or more business processes is known as:",
+        [
+            "IT Service",
+            "Business Service",
+            "Network Service",
+            "Storage Service"
+        ],
+        1,
+        "Business services are operations provided by IS blocks to support business processes."
+    ],
+    [
+        "In a client-server architecture, which component requests services or resources from another computer?",
+        [
+            "Server",
+            "Client",
+            "Router",
+            "Database administrator"
+        ],
+        1,
+        "The client is the service requester, while the server provides the requested resources or services."
+    ],
+    [
+        "A client application sends a database request to a DBMS running on a larger computer. Which architecture is being used?",
+        [
+            "Mainframe architecture",
+            "Client-server architecture",
+            "Grid architecture",
+            "Standalone architecture"
+        ],
+        1,
+        "Client-server architecture allows a client application to communicate with a server or DBMS over a network."
+    ],
+    [
+        "Which of the following is a major responsibility of the server in a client-server architecture?",
+        [
+            "Handling the user interface only",
+            "Processing client queries and returning results",
+            "Converting all data into printed documents",
+            "Entering every request manually"
+        ],
+        1,
+        "The server processes client queries, accesses the required data, and returns results."
+    ],
+    [
+        "Which of the following is a responsibility of the client in client-server architecture?",
+        [
+            "Processing all server databases",
+            "Managing the entire network infrastructure",
+            "Handling the user interface and presenting results to the user",
+            "Replacing the server's operating system"
+        ],
+        2,
+        "The client handles the user interface, sends requests, and presents server responses in a readable format."
+    ],
+    [
+        "In mainframe architecture, what is the primary role of the terminal?",
+        [
+            "To process all database requests independently",
+            "To accept user queries and display the results",
+            "To manage all network security policies",
+            "To replace the central server"
+        ],
+        1,
+        "The terminal accepts user queries and displays results, while the server performs the processing."
+    ],
+    [
+        "A system contains several separate computers connected through a network. They coordinate their activities and share resources while appearing as one integrated computing facility. This is:",
+        [
+            "Mainframe architecture",
+            "Distributed system",
+            "Standalone computing",
+            "Traditional client architecture"
+        ],
+        1,
+        "A distributed system consists of separate networked computers that coordinate and share resources."
+    ],
+    [
+        "In a distributed system, which characteristic hides the physical distribution of processes and resources from users?",
+        [
+            "Openness",
+            "Concurrency",
+            "Transparency",
+            "Scalability"
+        ],
+        2,
+        "Transparency means users do not need to be aware that processes and resources are physically distributed across computers."
+    ],
+    [
+        "A distributed system continues to operate efficiently even when more users and resources are added. Which characteristic does this demonstrate?",
+        [
+            "Scalability",
+            "Transparency",
+            "Openness",
+            "Concurrency"
+        ],
+        0,
+        "Scalability refers to the ability of a system to remain efficient as the number of users and resources increases."
+    ],
+    [
+        "In a web-based architecture, what software do client machines commonly use to access the system?",
+        [
+            "Database management software only",
+            "Web browsers",
+            "Compiler software",
+            "Device drivers"
+        ],
+        1,
+        "Web-based architecture allows clients to access applications through web browsers connected over a network."
+    ],
+    [
+        "Which of the following is a key feature of web-based architecture?",
+        [
+            "It can only be accessed from one physical computer",
+            "It does not support data updates",
+            "It can be accessed globally through browsers, depending on user access rights",
+            "It does not use communication networks"
+        ],
+        2,
+        "Web-based systems can be accessed globally through browsers, subject to access permissions."
+    ],
+    [
+        "Cloud computing architecture consists of which two main sections connected through a network?",
+        [
+            "Input and output",
+            "Front end and back end",
+            "Client and keyboard",
+            "Hardware and printer"
+        ],
+        1,
+        "Cloud architecture has a front end viewed by the client and a back end containing the cloud resources and services."
+    ],
+    [
+        "In grid architecture, which layer connects the resources of the grid?",
+        [
+            "Application layer",
+            "Middleware layer",
+            "Network layer",
+            "Service-ware layer"
+        ],
+        2,
+        "The network layer is the lowest layer and connects the resources within the grid."
+    ],
+    [
+        "Which layer in grid architecture provides the technology that enables different grid components, such as servers, storage, and networks, to participate?",
+        [
+            "Network layer",
+            "Middleware layer",
+            "Application layer",
+            "User interface layer"
+        ],
+        1,
+        "The middleware layer enables the participation and coordination of different grid components."
+    ],
+    [
+        "What is information systems infrastructure?",
+        [
+            "A collection of office furniture used by employees",
+            "A platform of shared technological, human, and organizational capabilities supporting business applications",
+            "A single software application used for accounting",
+            "A network used exclusively for entertainment"
+        ],
+        1,
+        "Information systems infrastructure provides shared capabilities and services that support computer-based business applications."
+    ],
+    [
+        "Which of the following is included in information systems infrastructure?",
+        [
+            "Hardware, software, human resources, services, data, knowledge, facilities, and communication",
+            "Only computers and printers",
+            "Only employees and office buildings",
+            "Only databases and application software"
+        ],
+        0,
+        "IS infrastructure is an integrated environment of technological, human, organizational, and communication resources."
+    ],
+    [
+        "What does the System Development Life Cycle (SDLC) provide?",
+        [
+            "A process for developing and maintaining information systems",
+            "A method for manufacturing computer monitors",
+            "A process for deleting all organizational data",
+            "A technique for designing computer games only"
+        ],
+        0,
+        "SDLC provides stages and activities for developing high-quality information systems that meet user requirements."
+    ],
+    [
+        "Which phase of the information system life cycle identifies the need for a new system and examines its costs and benefits?",
+        [
+            "Deployment",
+            "Planning and analysis",
+            "Retirement",
+            "Maintenance and operation"
+        ],
+        1,
+        "Planning and analysis identifies the system requirement and conducts feasibility studies to evaluate costs and benefits."
+    ],
+    [
+        "During which IS life cycle phase is the detailed structure of the new system, including hardware, software, and data structures, created?",
+        [
+            "System design",
+            "Deployment",
+            "Retirement",
+            "Maintenance"
+        ],
+        0,
+        "The system design phase creates a detailed plan of the system's hardware, software, and data structures."
+    ],
+    [
+        "An organization installs its new hardware and software and checks whether the system satisfies the identified requirements. Which phase is being performed?",
+        [
+            "Planning and analysis",
+            "Implementation and testing",
+            "Retirement",
+            "Information collection"
+        ],
+        1,
+        "Implementation and testing involves installing system components and testing whether they meet requirements."
+    ],
+    [
+        "A company makes its newly developed information system available to employees and trains them to use it. Which phase is this?",
+        [
+            "System design",
+            "Deployment",
+            "Retirement",
+            "Planning"
+        ],
+        1,
+        "Deployment makes the new system available to users and may include user training and data migration."
+    ],
+    [
+        "An organization monitors system performance, resolves technical problems, and introduces updates to improve the system. Which phase does this describe?",
+        [
+            "Maintenance and operation",
+            "System design",
+            "Planning and analysis",
+            "Retirement"
+        ],
+        0,
+        "Maintenance and operation provides ongoing support, troubleshooting, monitoring, and system improvements."
+    ],
+    [
+        "An organization stops using an old information system, archives its data, and disposes of its hardware. Which IS life cycle phase is taking place?",
+        [
+            "Deployment",
+            "Implementation",
+            "Retirement",
+            "System design"
+        ],
+        2,
+        "Retirement involves decommissioning the system, archiving data, disposing of hardware, and updating documentation."
+    ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

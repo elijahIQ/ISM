@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">📱 &nbsp; TOPIC PRACTICE</div>
+    <h1> LECTURE 1</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+    // SESSION 4: TECHNOLOGY STAGES OF IS INFRASTRUCTURE EVOLUTION
+
+    [
+        "What is meant by Information Systems Infrastructure evolution?",
+        [
+            "The process of removing all computer systems from organizations",
+            "The progression and development of the technologies and components used to support information systems",
+            "The replacement of all employees with computers",
+            "The process of converting software into hardware"
+        ],
+        1,
+        "Information systems infrastructure evolution describes how the technologies and components supporting information systems have developed over time."
+    ],
+    [
+        "Which period is associated with the Mainframe Era of information systems infrastructure?",
+        [
+            "1960s–1970s",
+            "1980s–1990s",
+            "1990s–2000s",
+            "2010s–2020s"
+        ],
+        0,
+        "The Mainframe Era took place during the 1960s and 1970s."
+    ],
+    [
+        "Which of the following best describes the mainframe computers used during the early stages of information systems evolution?",
+        [
+            "Small, portable devices connected wirelessly",
+            "Bulky, centralized computers that were expensive to obtain and maintain",
+            "Cloud-based applications accessible through browsers",
+            "Smartphones used for real-time data processing"
+        ],
+        1,
+        "Mainframe computers were large, centralized, expensive machines that were difficult to move."
+    ],
+    [
+        "During the Mainframe Era, where was the entire software component of the system installed?",
+        [
+            "On individual mobile devices",
+            "On the central host computer",
+            "On every user's personal laptop",
+            "On remote cloud platforms"
+        ],
+        1,
+        "During the Mainframe Era, software was installed on the central host computer, which users accessed through terminals."
+    ],
+    [
+        "Why were mainframe systems mainly operated by people with high IT skills?",
+        [
+            "They required users to understand programming and operate systems with little or no graphical user interface",
+            "They were designed exclusively for playing games",
+            "They did not contain processing capabilities",
+            "They were controlled entirely through mobile applications"
+        ],
+        0,
+        "Mainframe systems had limited graphical interfaces, making them difficult for ordinary users to operate."
+    ],
+    [
+        "What was the main technology driver behind the Mainframe Era?",
+        [
+            "The need for global internet communication",
+            "The need for more powerful and efficient computing power to support business operations",
+            "The need for mobile applications",
+            "The need for processing data closer to IoT devices"
+        ],
+        1,
+        "The Mainframe Era was driven by the demand for powerful and efficient computing to support business operations."
+    ],
+    [
+        "Which period is associated with the Client-Server Era?",
+        [
+            "1960s–1970s",
+            "1980s–1990s",
+            "2000s–present",
+            "2010s–2020s"
+        ],
+        1,
+        "The Client-Server Era emerged during the 1980s and 1990s."
+    ],
+    [
+        "What was the main reason organizations adopted client-server architecture?",
+        [
+            "They wanted to eliminate all computer networks",
+            "They wanted IT to play a more active role in the day-to-day activities of the organization",
+            "They wanted to return to manual record keeping",
+            "They wanted all applications to run without servers"
+        ],
+        1,
+        "Organizations wanted information technology to support more areas of their daily operations through distributed computing."
+    ],
+    [
+        "In client-server architecture, what is the primary role of a client device?",
+        [
+            "To provide all services to other computers",
+            "To request data or processing services from a server",
+            "To control the entire internet",
+            "To replace the central database permanently"
+        ],
+        1,
+        "A client is a device that requests data or processing services from a server."
+    ],
+    [
+        "Which statement best describes a thin client?",
+        [
+            "A client with many applications installed that performs most tasks independently",
+            "A client with fewer applications installed that relies more heavily on the server",
+            "A computer that cannot connect to a network",
+            "A server that provides cloud storage"
+        ],
+        1,
+        "Thin clients depend more on servers for processing and transactions and are suitable for robust networks."
+    ],
+    [
+        "An organization has a slow network and wants client devices to perform more tasks independently. Which type of client should it use?",
+        [
+            "Thin client",
+            "Fat client",
+            "Mainframe terminal",
+            "Cloud client"
+        ],
+        1,
+        "Fat clients have more applications installed locally and rely less on the server, making them useful when networks are slow."
+    ],
+    [
+        "What is one major disadvantage of using fat clients compared with thin clients?",
+        [
+            "They cannot run applications",
+            "They are generally more expensive",
+            "They cannot store data",
+            "They require no hardware"
+        ],
+        1,
+        "Fat clients contain more locally installed applications and are generally more expensive."
+    ],
+    [
+        "What was the main technology driver of the Client-Server Era?",
+        [
+            "The need for more distributed and decentralized computing power",
+            "The need for centralized computing only",
+            "The need for satellite communication",
+            "The need for artificial intelligence in every device"
+        ],
+        0,
+        "The Client-Server Era was driven by the demand for computing power distributed across clients and servers."
+    ],
+    [
+        "Which period is associated with the Internet Era?",
+        [
+            "1960s–1970s",
+            "1980s–1990s",
+            "1990s–2000s",
+            "2010s–2020s"
+        ],
+        2,
+        "The Internet Era developed during the 1990s and 2000s."
+    ],
+    [
+        "What major advantage did the Internet Era introduce to information systems infrastructure?",
+        [
+            "It eliminated the need for software",
+            "It removed geographical barriers to global communication and information sharing",
+            "It prevented users from accessing remote applications",
+            "It made all computers operate independently of networks"
+        ],
+        1,
+        "The Internet enabled global communication and information sharing beyond geographical boundaries."
+    ],
+    [
+        "In the Internet Era, what did client computers generally need to access server-based applications?",
+        [
+            "A standard web browser",
+            "A complete mainframe computer",
+            "A separate copy of every server application",
+            "A magnetic tape reader"
+        ],
+        0,
+        "Users could access server-based applications through standard web browsers."
+    ],
+    [
+        "What was the main technology driver of the Internet Era?",
+        [
+            "The need for more powerful centralized mainframes",
+            "The need for more global and interconnected computing power",
+            "The need to eliminate web applications",
+            "The need for larger computer terminals"
+        ],
+        1,
+        "The Internet Era was driven by the need for global connectivity and interconnected computing."
+    ],
+    [
+        "Which period marks the Cloud Era according to the material?",
+        [
+            "1960s–1970s",
+            "1980s–1990s",
+            "2000s–present",
+            "1990s–2000s"
+        ],
+        2,
+        "The Cloud Era began in the 2000s and continues into the present."
+    ],
+    [
+        "Which statement best describes cloud computing?",
+        [
+            "Using only physical computers located inside an organization",
+            "Accessing computing resources and services through the internet using web-based tools and applications",
+            "Processing all data manually without software",
+            "Connecting computers only through local cables"
+        ],
+        1,
+        "Cloud computing provides access to IT resources and services through the internet."
+    ],
+    [
+        "What is meant by on-demand cloud services?",
+        [
+            "Users can access computing resources when needed and are charged according to usage",
+            "Users must purchase every server before accessing a service",
+            "Cloud services are available only during office hours",
+            "Users cannot control when resources are accessed"
+        ],
+        0,
+        "Cloud computing allows users to obtain services when required and pay according to their usage."
+    ],
+    [
+        "What is the main technology driver of the Cloud Era?",
+        [
+            "The need for more flexible and scalable computing power",
+            "The need for bulky centralized computers",
+            "The need for manual data processing",
+            "The need to remove internet connectivity"
+        ],
+        0,
+        "Cloud computing is driven by the demand for flexible and scalable computing resources."
+    ],
+    [
+        "Which period is associated with the Edge and IoT Era?",
+        [
+            "1960s–1970s",
+            "1980s–1990s",
+            "2000s–2010s",
+            "2010s–2020s"
+        ],
+        3,
+        "The Edge and IoT Era emerged during the 2010s and 2020s."
+    ],
+    [
+        "What is the main purpose of edge computing?",
+        [
+            "To move all data processing to distant mainframe computers",
+            "To process and analyze data closer to its source",
+            "To prevent devices from collecting information",
+            "To eliminate the use of networks"
+        ],
+        1,
+        "Edge computing processes data closer to where it is generated instead of relying entirely on centralized data centres."
+    ],
+    [
+        "What does IoT stand for?",
+        [
+            "Internet of Technology",
+            "Information of Things",
+            "Internet of Things",
+            "Integration of Terminals"
+        ],
+        2,
+        "IoT stands for Internet of Things and refers to connected physical devices that collect and exchange data."
+    ],
+    [
+        "What is the main technology driver of the Edge and IoT Era?",
+        [
+            "The need for larger and more expensive mainframes",
+            "The need for efficient real-time processing and the growth of data generated by IoT devices",
+            "The need to reduce the number of connected devices",
+            "The need to return to centralized data entry"
+        ],
+        1,
+        "The Edge and IoT Era is driven by the demand for efficient real-time processing and the increasing volume of IoT-generated data."
+    ],
+
+    // SESSION 5: FUNDAMENTAL RESOURCES AND POTENTIAL RISKS FOR IS
+
+    [
+        "Which of the following is NOT one of the five fundamental resources of an information system?",
+        [
+            "Hardware",
+            "Software",
+            "Data",
+            "Weather"
+        ],
+        3,
+        "The five fundamental resources are hardware, software, data, people, and networks."
+    ],
+    [
+        "Which fundamental information system resource consists of physical components such as computers, servers, printers, and storage devices?",
+        [
+            "Software",
+            "Hardware",
+            "People",
+            "Data"
+        ],
+        1,
+        "Hardware refers to the physical equipment required to process and store information."
+    ],
+    [
+        "Which of the following is an example of a computer peripheral?",
+        [
+            "Operating system",
+            "Keyboard",
+            "Payroll application",
+            "Database procedure"
+        ],
+        1,
+        "A keyboard is a peripheral device used to enter data and commands into a computer."
+    ],
+    [
+        "Which software resource controls and supports the operations of a computer system?",
+        [
+            "Application software",
+            "System software",
+            "Presentation software",
+            "Database records"
+        ],
+        1,
+        "System software, such as an operating system, manages and supports computer operations."
+    ],
+    [
+        "A company uses a payroll program to calculate employee salaries. This program is an example of:",
+        [
+            "System software",
+            "Application software",
+            "Network hardware",
+            "Communication media"
+        ],
+        1,
+        "Application software directs computer processing for a particular user purpose, such as payroll management."
+    ],
+    [
+        "In information systems, what are procedures?",
+        [
+            "Physical components used to store data",
+            "Established steps, methods, and processes followed to use and maintain an information system",
+            "Raw facts entered into a database",
+            "People who purchase computer equipment"
+        ],
+        1,
+        "Procedures provide instructions and established processes for operating and maintaining information systems."
+    ],
+    [
+        "Which of the following is an example of an information system procedure?",
+        [
+            "A computer monitor",
+            "A disaster recovery plan",
+            "A network cable",
+            "A central processing unit"
+        ],
+        1,
+        "Disaster recovery procedures describe the steps to follow when recovering systems after a disruption."
+    ],
+    [
+        "What is data in the context of information systems?",
+        [
+            "Fully interpreted management decisions",
+            "Raw facts and figures that are input, processed, and stored",
+            "Only printed documents",
+            "Only information displayed on a monitor"
+        ],
+        1,
+        "Data consists of raw facts and figures that an information system processes into useful information."
+    ],
+    [
+        "Which of the following best describes a knowledge base?",
+        [
+            "A collection of physical computer devices",
+            "A collection of knowledge such as facts, rules, and examples of successful business practices",
+            "A temporary storage area for deleted files",
+            "A collection of network cables"
+        ],
+        1,
+        "Knowledge bases store knowledge in forms such as facts, rules, and case examples."
+    ],
+    [
+        "Who are end users in an information system?",
+        [
+            "Only the people who manufacture computers",
+            "People who use an information system or the information it generates",
+            "Only network administrators",
+            "People who design computer processors"
+        ],
+        1,
+        "End users are people such as managers, customers, clerks, and salespeople who use information systems."
+    ],
+    [
+        "Which of the following is classified as an Information Systems specialist?",
+        [
+            "Customer",
+            "Salesperson",
+            "Systems analyst",
+            "Visitor"
+        ],
+        2,
+        "Systems analysts are IS specialists who design information systems based on end-user information needs."
+    ],
+    [
+        "What is the role of a programmer in an information system?",
+        [
+            "To create computer programs based on system specifications",
+            "To manufacture network cables",
+            "To provide electricity to servers",
+            "To enter every customer transaction manually"
+        ],
+        0,
+        "Programmers develop computer programs according to specifications provided during system analysis and design."
+    ],
+    [
+        "Which of the following is an example of communication media used in network resources?",
+        [
+            "Payroll software",
+            "Fiber-optic cable",
+            "Database table",
+            "Operating system"
+        ],
+        1,
+        "Fiber-optic cable is a communication medium used to transmit data across networks."
+    ],
+    [
+        "What do network support resources include?",
+        [
+            "Only communication cables",
+            "People, hardware, software, and data resources that support network operation and use",
+            "Only computers used by managers",
+            "Only application programs"
+        ],
+        1,
+        "Network support includes all resources that directly support the operation and use of communication networks."
+    ],
+    [
+        "An attacker gains unauthorized access to an organization's computer system and modifies stored information. Which risk is being demonstrated?",
+        [
+            "Privacy risk",
+            "Security risk",
+            "Natural disaster risk",
+            "Third-party risk"
+        ],
+        1,
+        "Security risks involve unauthorized access, use, disclosure, disruption, modification, or destruction of information."
+    ],
+    [
+        "Which information system risk involves unauthorized collection, use, or disclosure of personal information?",
+        [
+            "System failure",
+            "Privacy risk",
+            "Human error",
+            "Natural disaster"
+        ],
+        1,
+        "Privacy risks arise when personal information is collected, used, or disclosed without proper authorization."
+    ],
+    [
+        "A company's server suddenly stops working because of a hardware malfunction, interrupting its operations. What type of risk is this?",
+        [
+            "Privacy risk",
+            "System failure risk",
+            "Legal risk",
+            "Cybercrime risk"
+        ],
+        1,
+        "System failure risks include hardware failures, software bugs, and power outages that disrupt operations."
+    ],
+    [
+        "A flood destroys an organization's servers and damages its stored data. Which potential information system risk does this illustrate?",
+        [
+            "Human error",
+            "Natural disaster risk",
+            "Privacy risk",
+            "Third-party dependence"
+        ],
+        1,
+        "Natural disasters such as floods and earthquakes can damage hardware, software, and data."
+    ],
+    [
+        "An employee accidentally enters incorrect figures into a company's database, causing inaccurate reports. Which risk is demonstrated?",
+        [
+            "Cybercrime",
+            "Human error",
+            "Natural disaster",
+            "Third-party dependence"
+        ],
+        1,
+        "Human error includes mistakes such as incorrect data entry that can cause inaccurate results or system failures."
+    ],
+    [
+        "An organization receives a fine because its information system does not comply with data protection regulations. Which risk is involved?",
+        [
+            "System failure risk",
+            "Legal and compliance risk",
+            "Natural disaster risk",
+            "Hardware risk"
+        ],
+        1,
+        "Legal and compliance risks arise when an organization fails to meet applicable laws, regulations, or industry standards."
+    ],
+    [
+        "A company loses access to its online services because its cloud service provider experiences an outage. Which risk does this represent?",
+        [
+            "Human error",
+            "Dependence on third-party risk",
+            "Privacy risk",
+            "Natural disaster risk"
+        ],
+        1,
+        "Dependence on third-party risks occur when vendor or service provider failures interrupt services or cause data loss."
+    ],
+    [
+        "Which of the following best defines cybercrime?",
+        [
+            "The legal use of computers for business operations",
+            "Criminal activities such as fraud, extortion, and identity theft conducted through information systems",
+            "The process of maintaining computer hardware",
+            "The use of software to prepare reports"
+        ],
+        1,
+        "Cybercrime involves criminal activities carried out using information systems, including fraud and identity theft."
+    ],
+    [
+        "Which of the following measures can help organizations reduce information system security risks?",
+        [
+            "Sharing passwords among all employees",
+            "Using firewalls, encryption, and intrusion detection systems",
+            "Disabling all system updates",
+            "Allowing unrestricted access to databases"
+        ],
+        1,
+        "Firewalls, encryption, and intrusion detection systems help protect information systems against security threats."
+    ],
+
+    // SESSION 6: APPLICATIONS, BENEFITS AND LIMITATIONS OF MANAGING IS INFRASTRUCTURE
+
+    [
+        "Which of the following best describes operations management?",
+        [
+            "The process of designing computer processors",
+            "The administrative function responsible for overseeing and coordinating organizational activities and resources",
+            "The process of selling computer hardware",
+            "The process of developing mobile applications only"
+        ],
+        1,
+        "Operations management oversees organizational activities and helps coordinate resources and business processes."
+    ],
+    [
+        "A manufacturing company uses an information system to monitor stock levels, coordinate deliveries, and manage production activities. Which application of IS is being demonstrated?",
+        [
+            "Human resource management",
+            "Operations management",
+            "Marketing management",
+            "Knowledge management"
+        ],
+        1,
+        "Operations management uses information systems to automate manufacturing, inventory, and logistics processes."
+    ],
+    [
+        "Which application of information systems supports accounting, budgeting, and financial analysis?",
+        [
+            "Financial management",
+            "Human resource management",
+            "Supply chain management",
+            "Knowledge management"
+        ],
+        0,
+        "Financial management systems help organizations manage accounting records, budgets, and financial information."
+    ],
+    [
+        "A business uses a system to maintain customer records, manage online purchases, and monitor sales activities. Which application is this?",
+        [
+            "Marketing and sales",
+            "System maintenance",
+            "Natural disaster management",
+            "Computer hardware management"
+        ],
+        0,
+        "Information systems support marketing and sales through customer relationship management and e-commerce."
+    ],
+    [
+        "Which information system application supports employee recruitment, training, and performance evaluation?",
+        [
+            "Financial management",
+            "Human resource management",
+            "Supply chain management",
+            "Operations management"
+        ],
+        1,
+        "Human resource management systems support employee-related activities such as recruitment, training, and performance evaluation."
+    ],
+    [
+        "A manager uses information systems to collect information from different departments, analyze business data, and choose the best course of action. Which application is being used?",
+        [
+            "Decision making",
+            "Entertainment management",
+            "Hardware maintenance",
+            "Network installation"
+        ],
+        0,
+        "Information systems support decision-making by gathering and analyzing relevant information."
+    ],
+    [
+        "An organization stores its policies, business experiences, rules, and useful documents in a central system so employees can access and share them. Which application is this?",
+        [
+            "Financial management",
+            "Knowledge management",
+            "Operations management",
+            "System retirement"
+        ],
+        1,
+        "Knowledge management involves capturing, storing, and sharing organizational knowledge."
+    ],
+    [
+        "A company uses information systems to monitor inventory, track shipments, and coordinate deliveries between suppliers and customers. Which application is demonstrated?",
+        [
+            "Human resource management",
+            "Supply chain management",
+            "Financial management",
+            "Decision making"
+        ],
+        1,
+        "Supply chain management systems help monitor inventory, track shipments, and coordinate logistics."
+    ],
+    [
+        "Which of the following is a major benefit of effectively managing information system infrastructure?",
+        [
+            "Increased manual paperwork",
+            "Improved efficiency in business operations and processes",
+            "Reduced access to organizational information",
+            "Increased dependence on outdated systems"
+        ],
+        1,
+        "Proper infrastructure management improves the speed and efficiency of data collection, processing, and distribution."
+    ],
+    [
+        "How does effective information system infrastructure management improve decision-making?",
+        [
+            "It prevents managers from accessing business information",
+            "It provides accurate and up-to-date information for managers",
+            "It eliminates the need for organizational planning",
+            "It ensures that all decisions are made manually"
+        ],
+        1,
+        "Accurate and current information helps managers make better-informed decisions."
+    ],
+    [
+        "Why can organizations that effectively manage their information system infrastructure become more competitive?",
+        [
+            "They avoid using modern technology",
+            "They can consistently improve and upgrade their technological capabilities",
+            "They prevent employees from communicating",
+            "They eliminate all business processes"
+        ],
+        1,
+        "Well-managed infrastructure helps organizations keep up with technological developments and compete effectively."
+    ],
+    [
+        "Which benefit of managing information system infrastructure helps employees, business partners, and customers work together more effectively?",
+        [
+            "Increased complexity",
+            "Improved communication and collaboration",
+            "Dependence on technology",
+            "Lack of flexibility"
+        ],
+        1,
+        "Effective infrastructure supports reliable communication and collaboration among employees, partners, and customers."
+    ],
+    [
+        "How can proper management of information system infrastructure lead to cost savings?",
+        [
+            "By avoiding all forms of maintenance",
+            "By improving the management of hardware, software, storage, and networks",
+            "By eliminating the need for security measures",
+            "By allowing systems to operate without upgrades"
+        ],
+        1,
+        "Proper management can reduce costs through effective maintenance and management of IT resources."
+    ],
+    [
+        "Which of the following is a major limitation of managing information system infrastructure, especially for small organizations?",
+        [
+            "High costs",
+            "Unlimited storage",
+            "Automatic decision-making",
+            "Improved collaboration"
+        ],
+        0,
+        "Implementing, maintaining, and upgrading information system infrastructure can require significant financial investment."
+    ],
+    [
+        "An organization struggles to manage its information system because it has many interconnected components and too few IT specialists. Which limitation is demonstrated?",
+        [
+            "Cost savings",
+            "Complexity",
+            "Improved efficiency",
+            "Better decision-making"
+        ],
+        1,
+        "Information system infrastructure can be complex and difficult to manage, especially when an organization has limited IT resources."
+    ],
+    [
+        "Why is security considered a limitation of managing information system infrastructure?",
+        [
+            "Information systems cannot store data",
+            "Infrastructure can be vulnerable to hacking and data breaches, which are costly to prevent and recover from",
+            "Security measures eliminate all business costs",
+            "Information systems do not use networks"
+        ],
+        1,
+        "Security threats such as hacking and data breaches can create significant prevention and recovery costs."
+    ],
+    [
+        "An organization cannot continue its normal activities when its information system becomes unavailable because it relies heavily on technology. Which limitation does this illustrate?",
+        [
+            "Lack of communication",
+            "Dependence on technology",
+            "Cost savings",
+            "Improved efficiency"
+        ],
+        1,
+        "Overdependence on technology can interrupt organizational operations when information systems fail."
+    ],
+    [
+        "Employees who lack adequate training accidentally damage system data and cause operational problems. Which limitation is being demonstrated?",
+        [
+            "Human error",
+            "Improved competitiveness",
+            "Cost savings",
+            "Better decision-making"
+        ],
+        0,
+        "Human error can result from employees failing to properly use or maintain information system infrastructure."
+    ],
+    [
+        "An organization's existing information system cannot easily accommodate new business requirements or technological developments. Which limitation does this represent?",
+        [
+            "Improved efficiency",
+            "Lack of flexibility",
+            "Improved collaboration",
+            "Better communication"
+        ],
+        1,
+        "Lack of flexibility occurs when infrastructure cannot easily adapt to changing business needs and technological advancements."
+    ],
+    [
+        "Why can legal and compliance requirements become a limitation when managing information system infrastructure?",
+        [
+            "They remove the need for system maintenance",
+            "Organizations must spend time and resources ensuring that systems meet laws and regulatory requirements",
+            "They prevent organizations from storing information",
+            "They eliminate all security risks"
+        ],
+        1,
+        "Meeting legal and regulatory requirements can be complex and time-consuming for organizations."
+    ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

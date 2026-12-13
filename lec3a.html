@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 3</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+
+
+    // SESSION 1: THE CONCEPT OF A NETWORK
+
+    [
+        "A company has several computers, printers, and storage devices in different offices. The management wants employees to exchange files, communicate electronically, and use shared resources without having to transfer information manually between devices. Which of the following best describes the concept of a computer network in this situation?",
+        [
+            "A collection of independent computers that operate without communicating with one another",
+            "Two or more computers connected together to share resources, exchange files, and enable electronic communication",
+            "A single computer that stores all information and prevents other devices from accessing it",
+            "A group of computers that can only communicate through physical storage devices"
+        ],
+        1,
+        "A computer network connects two or more computers so they can share resources, exchange files, and communicate electronically."
+    ],
+
+    [
+        "A university is developing a computer network that will connect computers, smartphones, printers, and other digital devices. During the design process, the network engineer explains that every device connected to the network must be represented by a specific term, while the physical or wireless connections carrying messages between them must also be identified. Which pair of terms correctly represents these two concepts?",
+        [
+            "Protocols and services",
+            "Nodes and links",
+            "Servers and applications",
+            "Switches and operating systems"
+        ],
+        1,
+        "Nodes refer to computers or digital devices using the network, while links are the physical wired or wireless connections carrying messages between nodes."
+    ],
+
+    [
+        "An organization wants to reduce the cost of purchasing separate printers and scanners for every employee. Instead, it plans to connect all office computers through a network so that workers can use the same printer and scanner whenever necessary. Which importance of computer networking does this example demonstrate?",
+        [
+            "Remote access",
+            "Network scalability",
+            "Resource sharing",
+            "Network management"
+        ],
+        2,
+        "Resource sharing allows devices connected to a network to use common resources such as printers, scanners, and storage devices, improving efficiency and reducing costs."
+    ],
+
+    [
+        "A company has employees working from different geographical locations. Some employees need to access office files, use remote desktop services, and participate in online meetings without physically visiting the company premises. Which network benefit makes these activities possible?",
+        [
+            "Remote access",
+            "Network security",
+            "Network performance",
+            "Resource installation"
+        ],
+        0,
+        "Remote access allows users to access network resources and information from locations outside the physical office."
+    ],
+
+    [
+        "A network administrator is configuring a company network and needs to ensure that devices can automatically obtain network configuration information, translate domain names into IP addresses, and share internet connections through address translation. Which group of network services is associated with these functions?",
+        [
+            "HTML, CSS, and JavaScript",
+            "DHCP, DNS, and NAT",
+            "FTP, HTTP, and SMTP only",
+            "LAN, MAN, and WAN"
+        ],
+        1,
+        "DHCP, DNS, and NAT are examples of network services that help devices communicate and share resources."
+    ],
+
+    [
+        "A financial institution stores confidential customer information on its computer network. The organization wants to prevent unauthorized users from accessing the information and also protect its systems against malicious attacks. Which of the following measures best supports this objective?",
+        [
+            "Increasing the number of computers connected to the network",
+            "Using firewalls, encryption, and antivirus software",
+            "Reducing the number of network users without implementing protection",
+            "Replacing all network protocols with file-sharing applications"
+        ],
+        1,
+        "Network security involves protecting information and systems from unauthorized access and attacks using measures such as firewalls, encryption, and antivirus software."
+    ],
+
+    [
+        "A growing business initially connects ten computers to its network. After opening additional departments, it needs to connect more computers, printers, and employees without completely replacing its existing network infrastructure. Which network characteristic allows the organization to expand its network to accommodate these new requirements?",
+        [
+            "Reliability",
+            "Scalability",
+            "Latency",
+            "Circuit switching"
+        ],
+        1,
+        "Scalability is the ability of a network to be expanded or modified to accommodate additional devices and users."
+    ],
+
+    [
+        "A multinational organization has offices in different countries and wants employees in each location to communicate, share information, and work together as one organization. The management believes that connecting these offices will help the business enter new markets and coordinate its activities more effectively. Which importance of networking is most directly demonstrated?",
+        [
+            "Business expansion",
+            "Data encryption",
+            "Hardware installation",
+            "Packet congestion"
+        ],
+        0,
+        "Networking supports business expansion by connecting different offices and employees, allowing them to work together and reach new markets."
+    ],
+
+    [
+        "A student uses an online storage platform to upload documents from a personal computer and later accesses those documents from another device through the internet. The files are stored on remote servers rather than only on the student's computer. Which networking-related technology makes this possible?",
+        [
+            "Cloud computing",
+            "Circuit switching",
+            "Network topology",
+            "Local device formatting"
+        ],
+        0,
+        "Cloud computing uses network connectivity to provide access to information and services hosted on remote servers through the internet."
+    ],
+
+    [
+        "A network engineer is evaluating the performance of a company's network. One measurement focuses on how long a message takes to travel from one device to another, while another measures the time between sending a request and receiving a response. Which network performance measurements are being described?",
+        [
+            "Security and reliability",
+            "Transit time and response time",
+            "Throughput and scalability",
+            "Availability and encryption"
+        ],
+        1,
+        "Transit time measures the time required for a message to travel between devices, while response time measures the time between a request and its response."
+    ],
+
+    [
+        "A company increases the amount of data being transmitted across its network to improve the quantity of information delivered within a given period. However, as more traffic enters the network, users begin experiencing longer waiting times because of congestion. Which networking concept best explains this situation?",
+        [
+            "Increasing throughput can also increase delay when network traffic causes congestion",
+            "Increasing throughput always eliminates latency",
+            "Network reliability automatically increases when more data is transmitted",
+            "Security measures prevent all delays caused by network traffic"
+        ],
+        0,
+        "The document explains that higher throughput and lower delay are desirable, but they can conflict because sending more data may increase congestion and delay."
+    ],
+
+    [
+        "A network experiences frequent connection failures. The administrator wants to evaluate how often these failures occur, how quickly connections recover after a failure, and whether the network can continue operating during major disruptions. Which network criterion is being assessed?",
+        [
+            "Performance",
+            "Reliability",
+            "Scalability",
+            "Resource sharing"
+        ],
+        1,
+        "Reliability is assessed through delivery accuracy, frequency of failures, recovery time, and the network's ability to withstand disasters."
+    ],
+
+    [
+        "A hospital wants to protect its patient records against unauthorized access, accidental data loss, and security breaches. Its network administrators are developing rules and procedures for protecting information and recovering data when an incident occurs. Which network criterion is the hospital primarily addressing?",
+        [
+            "Network security",
+            "Network throughput",
+            "Network topology",
+            "Network scalability"
+        ],
+        0,
+        "Network security protects data against illegal access and loss and includes procedures for recovering data after security breaches."
+    ],
+
+    [
+        "A computer technician is installing a network in a new office. Each computer needs a hardware component that allows it to connect to the network and communicate with other connected devices. Which network component performs this function?",
+        [
+            "Network Operating System",
+            "Network Interface Card",
+            "Network protocol",
+            "Network service"
+        ],
+        1,
+        "A Network Interface Card (NIC) is the hardware component that allows a device to connect to a network."
+    ],
+
+    [
+        "An organization uses Windows Server and Linux to manage network resources, provide security, and support network services. The IT manager explains that these software systems help control how devices operate within the network. Which network component is being described?",
+        [
+            "Network Interface Card",
+            "Network Operating System",
+            "Communication media",
+            "Network topology"
+        ],
+        1,
+        "A Network Operating System (NOS) is software that provides network management, security, and other network services. Windows Server and Linux are examples."
+    ],
+
+    [
+        "Two computers are connected through a network. Before they can successfully exchange information, they must follow agreed rules that determine how data is transmitted and received. Technologies such as TCP/IP, HTTP, FTP, DNS, and SMTP provide these communication rules. What are these rules collectively known as?",
+        [
+            "Network protocols",
+            "Network devices",
+            "Network media",
+            "Network interfaces"
+        ],
+        0,
+        "Protocols are the rules and standards that govern communication between devices on a network."
+    ],
+
+    [
+        "A school is installing a network and must choose the technology that will physically or wirelessly connect its computers and other devices. The available options include Ethernet cables, coaxial cables, fiber-optic cables, Wi-Fi, and Bluetooth. Which network component do these technologies represent?",
+        [
+            "Network services",
+            "Network media",
+            "Network operating systems",
+            "Network protocols"
+        ],
+        1,
+        "Network media are the wired or wireless technologies used to connect devices, including Ethernet, coaxial, fiber-optic, Wi-Fi, and Bluetooth."
+    ],
+
+    [
+        "A small business connects computers and printers within one office building. The network is privately owned by the business and is mainly used to share files, printers, and internet access among devices within the same limited geographical area. Which type of network is being described?",
+        [
+            "Wide Area Network",
+            "Metropolitan Area Network",
+            "Local Area Network",
+            "Satellite Network"
+        ],
+        2,
+        "A Local Area Network (LAN) connects devices within a relatively small geographical area, such as a home, office, or building."
+    ],
+
+    [
+        "A company has offices in different cities and wants to connect the networks in those offices so employees can share information across large geographical distances. The organization may use communication companies to provide the necessary connectivity. Which type of network is most suitable?",
+        [
+            "Local Area Network",
+            "Wide Area Network",
+            "Campus Area Network",
+            "Personal Area Network"
+        ],
+        1,
+        "A Wide Area Network (WAN) connects devices and networks across large geographical areas, such as cities, states, countries, or even the world."
+    ],
+
+    [
+        "A government organization wants to connect several Local Area Networks located in different buildings across a large city. The proposed network will use high-speed connections such as fiber-optic cables or microwave links and will cover a metropolitan area. Which network type best matches this description?",
+        [
+            "LAN",
+            "CAN",
+            "MAN",
+            "WAN"
+        ],
+        2,
+        "A Metropolitan Area Network (MAN) connects multiple LANs across a metropolitan or urban area, often using high-speed connections."
+    ],
+
+    [
+        "A university has several academic departments, administrative buildings, libraries, and laboratories located within one campus. It wants to connect the Local Area Networks in these facilities to support communication and resource sharing among students and staff. Which type of network is most appropriate?",
+        [
+            "Campus Area Network",
+            "Wide Area Network",
+            "Satellite Network",
+            "Circuit-Switched Network"
+        ],
+        0,
+        "A Campus Area Network (CAN) connects multiple LANs within a specific campus, university, corporate complex, or similar geographical area."
+    ],
+
+    // SESSION 2: TYPES OF TELECOMMUNICATIONS NETWORKS
+
+    [
+        "A traditional telephone company provides a communication service in which a dedicated connection is established between two telephone users for the entire duration of their conversation. The connection remains reserved until the call ends, even when the users are not speaking continuously. Which telecommunications network is being used?",
+        [
+            "Packet-switched network",
+            "Circuit-switched network",
+            "Hybrid network",
+            "Satellite network"
+        ],
+        1,
+        "A circuit-switched network establishes a dedicated connection between communicating devices for the duration of a call or transmission."
+    ],
+
+    [
+        "A telephone communication system has two offices connected through a high-capacity communication line. When four pairs of users communicate simultaneously, the entire capacity of the line is utilized. However, when only one pair communicates, most of the available capacity remains unused. Which limitation of circuit switching does this example demonstrate?",
+        [
+            "It cannot establish dedicated connections",
+            "It is inefficient when operating below full capacity because reserved capacity may remain unused",
+            "It always stores packets before forwarding them",
+            "It requires every user to connect through a satellite"
+        ],
+        1,
+        "Circuit switching can be inefficient at partial capacity because a dedicated connection remains reserved even when the full capacity is not being used."
+    ],
+
+    [
+        "A telecommunications engineer is explaining how a traditional telephone network operates. The engineer describes a system in which switches establish dedicated communication paths between telephone sets, and the switches primarily perform forwarding tasks without storing the transmitted information. Which network technology is being explained?",
+        [
+            "Packet switching",
+            "Circuit switching",
+            "Cloud networking",
+            "Wireless LAN"
+        ],
+        1,
+        "In the circuit-switched example in the document, switches connect telephone sets and perform forwarding tasks without storing the information."
+    ],
+
+    [
+        "A company sends information between two computers over a network. Instead of maintaining one continuous dedicated connection, the information is divided into smaller blocks, which travel through interconnected devices before reaching their destination. What are these blocks of data called, and which network technology uses them?",
+        [
+            "Frames, used only by circuit-switched networks",
+            "Packets, used by packet-switched networks",
+            "Signals, used only by satellite networks",
+            "Circuits, used by LAN networks"
+        ],
+        1,
+        "Packet-switched networks divide data into smaller blocks called packets, which are transmitted through interconnected devices to their destination."
+    ],
+
+    [
+        "A router receives several data packets from different computers. Because the outgoing communication line is already operating at full capacity, the router temporarily holds the packets and forwards them in the order they arrived when capacity becomes available. Which capability of packet-switched networks is demonstrated?",
+        [
+            "Dedicated circuit reservation",
+            "Storing and forwarding packets",
+            "Satellite orbit management",
+            "Permanent allocation of telephone lines"
+        ],
+        1,
+        "Packet-switched networks allow routers to store packets in queues and forward them when the communication line becomes available."
+    ],
+
+    [
+        "An organization wants a communication technology that uses network capacity efficiently by allowing multiple users to send independent data packets through shared communication links. The IT department understands that this approach may introduce delays when packets must wait in a queue. Which statement best describes the main advantage and disadvantage of this technology?",
+        [
+            "It provides dedicated lines but cannot share communication capacity",
+            "It is generally more efficient than circuit switching, although packets may experience delays",
+            "It completely eliminates network congestion and waiting time",
+            "It only supports traditional voice communication"
+        ],
+        1,
+        "Packet switching makes more efficient use of network capacity than circuit switching, but packets can experience delays when network links are congested."
+    ],
+
+    [
+        "A business uses the internet to send documents, exchange information, and access online applications. Its network transfers information in independent packets that may be stored and forwarded by routers before reaching their destination. Which type of telecommunications network is commonly associated with this form of communication?",
+        [
+            "Circuit-switched network",
+            "Packet-switched network",
+            "Geostationary network",
+            "Analog telephone network"
+        ],
+        1,
+        "The internet and Local Area Networks are examples of packet-switched networks."
+    ],
+
+    [
+        "A mobile telecommunications company wants to provide wireless communication services to customers using mobile phones and tablets. Its network is divided into geographical cells, with each cell controlled by a fixed-location base station that connects mobile devices to the wider network. Which type of network is being described?",
+        [
+            "Cellular network",
+            "Campus Area Network",
+            "Circuit-switched LAN",
+            "Metropolitan Area Network"
+        ],
+        0,
+        "Cellular networks use interconnected geographical cells, each served by a base station, to provide mobile communication and internet access."
+    ],
+
+    [
+        "A mobile phone user moves through different geographical areas while making a call or accessing the internet. The telecommunications system connects the phone to a nearby cell site, and the communication is routed through the network toward its destination. What is the main function of the cell site in this situation?",
+        [
+            "To replace all routers in the communication system",
+            "To provide wireless connectivity for mobile devices within its coverage area",
+            "To store every file created by the mobile phone user",
+            "To establish a permanent wired connection to every mobile device"
+        ],
+        1,
+        "A cell site or base station serves a geographical cell and provides the wireless connection through which mobile devices access the cellular network."
+    ],
+
+    [
+        "A telecommunications provider is operating a second-generation mobile network that relies on circuit-switched technology and provides voice and relatively slow data services. The provider uses technologies such as GSM and CDMA. Which mobile network generation is being described?",
+        [
+            "2G",
+            "3G",
+            "4G",
+            "5G"
+        ],
+        0,
+        "The document identifies 2G as a generation that uses circuit-switched technology and provides voice and slower data services, including GSM and CDMA technologies."
+    ],
+
+    [
+        "A mobile network operator upgrades its infrastructure to support faster internet access and video streaming. The new services use packet-switched technology and include technologies such as CDMA2000, WCDMA, and LTE. Which generations of cellular networks are associated with these developments in the document?",
+        [
+            "1G only",
+            "2G only",
+            "3G and 4G",
+            "Satellite generation"
+        ],
+        2,
+        "The document explains that 3G and 4G use packet-switched technology and support faster data services such as internet access and video streaming."
+    ],
+
+    [
+        "A telecommunications company is deploying a newer mobile network that offers faster data rates and lower latency than previous fourth-generation networks. The company expects the technology to support developments such as the Internet of Things, autonomous vehicles, and edge computing. Which generation of cellular technology is being deployed?",
+        [
+            "2G",
+            "3G",
+            "4G",
+            "5G"
+        ],
+        3,
+        "5G provides faster data rates and lower latency than 4G and supports applications such as IoT, autonomous vehicles, and edge computing."
+    ],
+
+    [
+        "A research organization operates in a remote region where wired broadband and cellular network coverage are unavailable. It needs a communication solution that can transmit voice, data, and video over long distances using equipment located on Earth and satellites orbiting the planet. Which type of telecommunications network would best meet this requirement?",
+        [
+            "Satellite network",
+            "Local Area Network",
+            "Circuit-switched office network",
+            "Campus Area Network"
+        ],
+        0,
+        "Satellite networks use satellites in orbit, ground control stations, and user terminals to provide communication services, particularly in remote areas."
+    ],
+
+    [
+        "A broadcasting company needs a satellite that appears to remain in the same position in the sky because it orbits Earth at the same speed as Earth's rotation. The company intends to use this satellite mainly for television and radio broadcasting and long-distance communication. Which satellite type is most suitable?",
+        [
+            "Low Earth Orbit satellite",
+            "Geostationary satellite",
+            "Cellular base station",
+            "Microwave router"
+        ],
+        1,
+        "Geostationary satellites orbit Earth at the same speed as Earth's rotation, making them appear fixed in the sky. They are commonly used for broadcasting and long-distance communication."
+    ],
+
+    [
+        "An organization wants to provide satellite phone services and internet access to remote locations using satellites that orbit Earth at a much lower altitude than geostationary satellites, usually around 1,200 kilometres according to the course material. Which type of satellite network is being considered?",
+        [
+            "Geostationary satellite network",
+            "Low Earth Orbit satellite network",
+            "Traditional circuit-switched network",
+            "Metropolitan Area Network"
+        ],
+        1,
+        "Low Earth Orbit (LEO) satellites operate at lower altitudes and are used for satellite phone services and internet access in remote areas."
+    ],
+
+    [
+        "A disaster-management agency is planning communication infrastructure for areas that may become disconnected during floods or other emergencies. It wants a technology that can provide connectivity where traditional wired and cellular networks are unavailable and can also serve as a backup communication system. Which network type offers these advantages?",
+        [
+            "Satellite network",
+            "Campus Area Network",
+            "Local Area Network",
+            "Circuit-switched office network"
+        ],
+        0,
+        "Satellite networks can provide connectivity to remote and hard-to-reach areas and can act as backup communication systems during natural disasters and emergencies."
+    ],
+
+    [
+        "A company wants to build a flexible communication infrastructure by connecting a wired Local Area Network, a wireless LAN, a Wide Area Network, and cloud-based services. The organization expects the combined infrastructure to provide greater connectivity and scalability, although it recognizes that managing several technologies may increase complexity and cost. What type of network is this?",
+        [
+            "Circuit-switched network",
+            "Hybrid network",
+            "Geostationary network",
+            "Standalone LAN"
+        ],
+        1,
+        "A hybrid network combines two or more different types of networks into one infrastructure to provide flexibility and scalability, although it may increase management complexity and costs."
+    ],
+
+    // SESSION 3: NETWORKING THE ENTERPRISE
+
+    [
+        "A large organization has computers, servers, applications, printers, and other IT resources distributed across different departments and locations. Management wants to connect these systems so employees can communicate, share files, access business applications, and support organizational activities. Which concept describes this arrangement?",
+        [
+            "Enterprise networking",
+            "Personal computing",
+            "Standalone processing",
+            "Independent device management"
+        ],
+        0,
+        "Enterprise networking connects devices and systems within an organization to support communication, resource sharing, and business operations."
+    ],
+
+    [
+        "A company is designing a business network and wants to ensure that only approved employees, systems, and applications can use its resources. Management also wants the network to provide a safe and effective communication channel for carrying out specific business functions. Which purpose of business networking does this describe?",
+        [
+            "Connecting every public device without restrictions",
+            "Connecting approved users and systems through secure communication channels",
+            "Preventing employees from sharing company information",
+            "Replacing all business applications with personal devices"
+        ],
+        1,
+        "Business networks are designed to connect selected approved people, systems, and applications while providing secure and effective channels for corporate activities."
+    ],
+
+    [
+        "An IT department is installing routers, switches, and cables to create the physical connections that allow computers and servers in an organization to communicate. The network engineer explains that these physical devices and connections form the foundation of the organization's network. Which enterprise networking component is being described?",
+        [
+            "Network topology",
+            "Network infrastructure",
+            "Network protocol",
+            "Network management"
+        ],
+        1,
+        "Network infrastructure refers to the physical devices and connections that make up an enterprise network, including routers, switches, and cables."
+    ],
+
+    [
+        "A network administrator is preparing a diagram that shows how computers, switches, and routers are arranged within an organization. The diagram also illustrates how devices are connected and how information travels between them. Which enterprise networking component does this diagram represent?",
+        [
+            "Network security",
+            "Network topology",
+            "Network service",
+            "Network operating system"
+        ],
+        1,
+        "Network topology describes the layout and organization of a network, including how devices are connected and how data flows."
+    ],
+
+    [
+        "A company is selecting a suitable arrangement for connecting its network devices. During the planning process, the network engineer discusses star, bus, and mesh as possible ways to organize the connections between devices. What are these arrangements known as?",
+        [
+            "Network topologies",
+            "Network security systems",
+            "Communication services",
+            "Data encryption methods"
+        ],
+        0,
+        "Star, bus, and mesh are common examples of network topologies, which describe how network devices are arranged and connected."
+    ],
+
+    [
+        "A company has different computers and network devices that need to exchange information. The network engineer explains that communication will only work correctly if devices follow a common set of rules governing how information is transmitted. TCP/IP and Ethernet are given as examples. Which enterprise networking component is being discussed?",
+        [
+            "Network infrastructure",
+            "Network protocols",
+            "Network topology",
+            "Network monitoring"
+        ],
+        1,
+        "Network protocols are the rules governing data transmission. TCP/IP and Ethernet are examples mentioned in the course material."
+    ],
+
+    [
+        "An organization is strengthening its network against unauthorized access and cyberattacks. The security team plans to install firewalls, intrusion detection systems, and Virtual Private Networks to protect the organization's applications, information, and network resources. Which enterprise networking component is the organization improving?",
+        [
+            "Network topology",
+            "Network security",
+            "Network infrastructure",
+            "Network scalability"
+        ],
+        1,
+        "Network security protects an enterprise network and its resources against unauthorized access and attacks using tools such as firewalls, intrusion detection systems, and VPNs."
+    ],
+
+    [
+        "A company experiences frequent network problems, and its IT department must monitor performance, troubleshoot faults, update software and firmware, and ensure that the network continues operating effectively. Which enterprise networking component is responsible for these activities?",
+        [
+            "Network management",
+            "Network topology",
+            "Network media",
+            "Network addressing"
+        ],
+        0,
+        "Network management involves monitoring and maintaining a network, troubleshooting issues, updating software and firmware, and checking performance."
+    ],
+
+    [
+        "A network administrator configures services that allow devices to obtain IP configuration automatically, resolve domain names, and use other network functions. The organization relies on services such as DNS, DHCP, WINS, and VPN to support its network operations. Which enterprise networking component do these examples represent?",
+        [
+            "Network services",
+            "Network topology",
+            "Network infrastructure",
+            "Network hardware"
+        ],
+        0,
+        "Network services provide functions that allow an enterprise network to operate, with DNS, DHCP, WINS, and VPN listed as examples."
+    ],
+
+    [
+        "A company operates a network inside one office building to connect desktop computers, printers, and servers. The network allows employees within that building to share information and resources. Which type of enterprise network is being used?",
+        [
+            "Wide Area Network",
+            "Local Area Network",
+            "Metropolitan Area Network",
+            "Satellite Network"
+        ],
+        1,
+        "A LAN is typically used within a single building or campus to connect devices such as computers and servers."
+    ],
+
+    [
+        "A business operates several offices across a wide geographical region. It wants to connect the Local Area Networks in those offices so employees can exchange information and use shared organizational resources. Which enterprise network type provides connectivity across such a wide geographical area?",
+        [
+            "LAN",
+            "WAN",
+            "CAN",
+            "Standalone network"
+        ],
+        1,
+        "A Wide Area Network connects LANs and other networks across a large geographical area, such as a city or region."
+    ],
+
+    [
+        "A corporation operates several office buildings within the same city. It wants to connect the Local Area Networks in these buildings through a network that covers a metropolitan or urban area without necessarily extending across an entire country. Which type of network is most appropriate?",
+        [
+            "Local Area Network",
+            "Metropolitan Area Network",
+            "Campus Area Network",
+            "Circuit-Switched Network"
+        ],
+        1,
+        "A MAN connects multiple LANs and other networks within a metropolitan area, such as a city or town."
+    ],
+
+    [
+        "A company decides to use computing and storage resources hosted by an external service provider rather than relying entirely on equipment installed at its own premises. Employees access cloud-based software, email, collaboration tools, and virtual meeting services through the internet. Which enterprise networking option is being used?",
+        [
+            "Cloud network",
+            "Circuit-switched network",
+            "Standalone LAN",
+            "Traditional telephone network"
+        ],
+        0,
+        "Cloud networks use third-party hosted infrastructure and services to provide computing, storage, software, and communication resources over the internet."
+    ],
+
+    [
+        "A growing organization is considering moving some of its computing and storage operations to cloud-based infrastructure. Management expects to adjust resources as business needs change and reduce some of the costs associated with traditional on-premises IT infrastructure. Which advantages of cloud networks are highlighted by this decision?",
+        [
+            "Reduced communication and increased hardware dependence",
+            "Scalability, flexibility, and cost savings",
+            "Permanent dedicated telephone connections",
+            "Elimination of all network security requirements"
+        ],
+        1,
+        "The course material identifies scalability, flexibility, and cost savings as benefits of cloud networks compared with traditional on-premises infrastructure."
+    ],
+
+    [
+        "A company has employees working in offices, factories, and remote locations. It wants workers to collaborate using shared resources and communication systems rather than working in isolation. Management believes that improved connectivity will help employees complete tasks more efficiently. Which benefit of enterprise networking does this illustrate?",
+        [
+            "Improved collaboration and efficiency",
+            "Increased network isolation",
+            "Reduced resource accessibility",
+            "Permanent removal of network services"
+        ],
+        0,
+        "Enterprise networks allow employees to collaborate on shared resources, whether they are working remotely or within an office, factory, or campus."
+    ],
+
+    [
+        "An organization wants to ensure that employees can only access company resources that they are authorized to use. It introduces perimeter and internal firewalls to control access and protect the network from unwanted connections. Which enterprise networking benefit is being demonstrated?",
+        [
+            "Improved resource control and security",
+            "Increased packet delay",
+            "Removal of network infrastructure",
+            "Reduced network scalability"
+        ],
+        0,
+        "Enterprise networking allows access to company resources to be controlled and secured through perimeter and internal firewalls."
+    ],
+
+    [
+        "A software development company introduces collaboration tools, version control systems, cloud-based applications, and improved internal networking infrastructure. Employees are now able to coordinate development work and complete tasks more effectively. Which benefit of enterprise networking is most closely associated with this improvement?",
+        [
+            "Increased output and employee productivity",
+            "Reduced network reliability",
+            "Increased communication isolation",
+            "Removal of enterprise applications"
+        ],
+        0,
+        "Modern enterprise networking can improve employee productivity and increase output through collaboration tools, version control, cloud applications, and improved infrastructure."
+    ],
+
+    [
+        "A business wants to reduce the cost of managing its IT resources. It combines server virtualization and network virtualization to improve the use of resources across its on-premises and cloud infrastructure. Which enterprise networking benefit is the company pursuing?",
+        [
+            "Cost savings through improved resource efficiency",
+            "Increased dependence on dedicated telephone circuits",
+            "Reduced access to cloud infrastructure",
+            "Elimination of all network protocols"
+        ],
+        0,
+        "Server and network virtualization can help businesses maximize resource efficiency across on-premises and cloud infrastructure, leading to cost savings."
+    ],
+
+    [
+        "A company is designing a modern enterprise network in which desktop computers, servers, applications, and services exchange information. High-speed switching and routing devices are used to direct data transfers between these systems. What role do these devices play in enterprise networking?",
+        [
+            "They prevent all communication between network devices",
+            "They mediate and direct data transfers between connected devices and services",
+            "They replace the need for network protocols",
+            "They store every employee's personal information"
+        ],
+        1,
+        "High-speed switching and routing devices mediate data transfers between desktop computers, servers, applications, and services in an enterprise network."
+    ],
+
+    [
+        "A company wants to connect computers, servers, and printers within a local office network while also allowing those devices to communicate with systems outside the office through the internet. In a typical enterprise network, which devices commonly connect the local devices and link the LAN to a WAN?",
+        [
+            "Printers and scanners only",
+            "Network switches and routers",
+            "Antivirus software and word processors",
+            "Monitors and keyboards"
+        ],
+        1,
+        "In a typical enterprise network, switches or routers connect devices within a LAN and also connect the LAN to a WAN such as the internet."
+    ],
+
+    [
+        "A company wants to divide its enterprise network into separate logical sections for different departments. The administrator plans to create individual network segments with their own security and access policies to gain additional control over network traffic. Which technology is the company planning to use?",
+        [
+            "VLANs",
+            "SMTP",
+            "Geostationary satellites",
+            "Circuit switching"
+        ],
+        0,
+        "Virtual LANs (VLANs) allow administrators to segment an enterprise network into different logical groups, such as departments, with separate security and access policies."
+    ],
+
+    [
+        "An organization has deployed firewalls, intrusion detection and prevention systems, and Virtual Private Networks to protect its enterprise network. The management wants to understand the combined purpose of these technologies, particularly how they help protect against unauthorized access and network attacks. Which statement best describes their role?",
+        [
+            "They increase the physical size of the network",
+            "They help secure the network and protect its resources against unauthorized access and attacks",
+            "They replace all computers and servers within the organization",
+            "They are used only to increase the number of printers connected to the network"
+        ],
+        1,
+        "Firewalls, intrusion detection and prevention systems (IDPS), and VPNs are commonly used to secure enterprise networks and protect against unauthorized access."
+    ],
+
+    [
+        "A company wants to operate its network using a common platform that supports switching, routing, load balancing, firewalling, Wi-Fi, and service mesh. Management expects this integrated approach to reduce operational separation between departments and support end-to-end network automation. Which description best matches this approach?",
+        [
+            "A converged enterprise networking approach",
+            "A disconnected circuit-switching approach",
+            "A standalone personal computing approach",
+            "A traditional isolated LAN approach"
+        ],
+        0,
+        "A converged enterprise networking approach brings together networking and security services on a common platform, helping reduce operational silos and support network automation."
+    ],
+
+    [
+        "A network administrator is responsible for maintaining an enterprise network that supports business applications distributed across different locations and cloud environments. The administrator needs dependable connectivity, monitoring, security, and simplified management across wired and wireless infrastructure. Why is enterprise networking important in this situation?",
+        [
+            "It prevents employees from accessing distributed applications",
+            "It provides dependable connectivity and supports communication, collaboration, security, and management across the organization",
+            "It ensures that every device must operate independently",
+            "It removes the need for network administrators and security controls"
+        ],
+        1,
+        "Enterprise networking provides dependable connectivity for users and applications while supporting communication, collaboration, security, and effective network management."
+    ]
+
+
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

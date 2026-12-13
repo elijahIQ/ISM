@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>| MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 4</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+    // SESSION 1: E-BUSINESS AND E-COMMERCE SYSTEMS
+
+    [
+        "A business owner decides to move most of the company's operations online. Customers can purchase products through a website, employees communicate using digital tools, suppliers receive electronic orders, and managers monitor business activities using online systems. Which concept best describes this approach to conducting business?",
+        ["Traditional commerce", "E-business", "Physical retailing", "Manual business management"],
+        1,
+        "E-business involves conducting different business operations electronically, including buying and selling, customer education, supply activities, and internal business processes."
+    ],
+
+    [
+        "A company operates an online platform where customers purchase clothes, but it also uses digital systems to manage suppliers, communicate with employees, monitor inventory, and handle customer support. Which statement best explains the company's operations?",
+        ["The company is only involved in traditional commerce.", "The company is involved in e-business because it performs several business activities electronically.", "The company is only using social media for advertising.", "The company is not involved in electronic business because it does not have a physical store."],
+        1,
+        "E-business covers a broad range of electronic business activities, including e-commerce, supply chain management, communication, and customer service."
+    ],
+
+    [
+        "A small business wants to promote its products using search engines, social media platforms, email campaigns, and mobile applications instead of relying mainly on television and newspaper advertisements. Which component of e-business is the business implementing?",
+        ["Business intelligence", "Content management", "Digital marketing", "Supply chain management"],
+        2,
+        "Digital marketing involves using digital channels such as search engines, social media, email, and mobile applications to promote products and services."
+    ],
+
+    [
+        "A company regularly creates product descriptions, promotional images, instructional videos, and blog posts for its website. It also organizes these materials and publishes them through its mobile application. Which e-business component is responsible for these activities?",
+        ["Content management", "Cloud computing", "Financial management", "Inventory management"],
+        0,
+        "Content management involves creating, managing, and publishing digital content such as text, images, and videos through websites and mobile applications."
+    ],
+
+    [
+        "A manufacturing company wants to coordinate the movement of raw materials from suppliers to its factory and finished products from the factory to customers. It introduces an electronic system for monitoring inventory, logistics, and order fulfilment. Which component is being used?",
+        ["Digital marketing", "Business intelligence", "Mobile technology", "Supply chain management"],
+        3,
+        "Supply chain management coordinates the movement of goods and services from suppliers to customers, including logistics, inventory management, and order fulfilment."
+    ],
+
+    [
+        "A retail company collects information about customer purchases, website visits, and product preferences. Managers analyze the information using charts and reports before deciding which products to stock. Which e-business component supports these decisions?",
+        ["Content management", "Business intelligence", "Mobile technology", "Collaboration tools"],
+        1,
+        "Business intelligence involves collecting and analyzing data to help organizations make better decisions through activities such as data mining, analysis, and visualization."
+    ],
+
+    [
+        "Employees working in different branches of an organization need to discuss projects, exchange documents, and attend meetings without travelling to the company's headquarters. Which e-business component would best support these activities?",
+        ["Supply chain management", "Digital marketing", "Collaboration and communication tools", "Content management"],
+        2,
+        "Collaboration and communication tools such as email, instant messaging, and video conferencing help employees, partners, and customers communicate and work together."
+    ],
+
+    [
+        "A company allows its sales representatives to access customer records, update orders, and communicate with clients using smartphones and tablets while travelling. Which component of e-business makes this possible?",
+        ["Mobile technology", "Business intelligence", "Content management", "Supply chain management"],
+        0,
+        "Mobile technology involves using devices such as smartphones and tablets to access and interact with e-business systems and services."
+    ],
+
+    [
+        "An organization wants to store its business files, manage databases, and process information using remote servers accessed through the internet rather than depending entirely on computers in its office. Which technology is it adopting?",
+        ["Digital marketing", "Electronic Data Interchange", "Mobile commerce", "Cloud computing"],
+        3,
+        "Cloud computing uses remote internet-hosted servers to store, manage, and process data instead of relying only on local servers or personal computers."
+    ],
+
+    [
+        "A young entrepreneur creates a website, connects it to an online payment gateway, and begins selling products without renting a physical shop. Which characteristic of e-business is demonstrated by this situation?",
+        ["Mandatory face-to-face communication", "Easy setup", "Limited operating hours", "Dependence on geographical boundaries"],
+        1,
+        "E-business can be established relatively easily because an entrepreneur may only need a website, internet access, and a suitable digital payment gateway."
+    ],
+
+    [
+        "A customer living in Ghana purchases a product from an online business operating in another country. The customer completes the payment electronically without travelling to the seller's location. Which characteristic of e-business makes this possible?",
+        ["Physical interaction", "Limited product availability", "Lack of geographic barriers", "Fixed business hours"],
+        2,
+        "E-business operates over the internet, allowing customers and sellers in different geographical locations to conduct transactions."
+    ],
+
+    [
+        "A business owner compares the cost of opening a physical shop with the cost of establishing an online store. The online store requires a website and software but does not require renting a large commercial building. Which characteristic is demonstrated?",
+        ["Cost efficiency", "Delivery delay", "Interpersonal communication", "Physical accessibility"],
+        0,
+        "E-business can reduce operating costs because businesses may avoid expenses associated with renting and maintaining physical business locations."
+    ],
+
+    [
+        "A customer visits an online store at midnight, selects a product, pays electronically, and receives an order confirmation without speaking to an employee. Which characteristic of e-business does this situation demonstrate?",
+        ["Limited geographical coverage", "Mandatory personal interaction", "Fixed working schedules", "Flexible timing of business"],
+        3,
+        "E-business platforms can operate continuously, allowing customers to access services and place orders at different times of the day."
+    ],
+
+    [
+        "A business uses social media advertisements, search engine promotions, and email campaigns to reach customers instead of spending large amounts on traditional advertising. Which advantage of e-business is being demonstrated?",
+        ["Increased delivery time", "Cheap marketing", "Higher physical operating costs", "Limited customer access"],
+        1,
+        "Digital marketing can be less expensive than traditional advertising methods and allows businesses to promote their products online."
+    ],
+
+    [
+        "A government encourages entrepreneurs to establish online businesses because electronic payments make financial transactions easier to monitor and improve payment transparency. Which advantage of e-business does this situation describe?",
+        ["Lack of interpersonal communication", "Increased delivery time", "Government subsidies and support", "Dependence on physical shops"],
+        2,
+        "Governments may promote and support e-business because digitization improves payment transparency and makes transactions easier to monitor."
+    ],
+
+    [
+        "A customer wants to inspect the physical quality of a product before purchasing it. However, the online business only provides photographs and written descriptions, making it difficult for the customer to evaluate the product accurately. Which disadvantage of e-business is illustrated?",
+        ["Lack of interpersonal communication", "Flexible business hours", "Low establishment costs", "International market access"],
+        0,
+        "E-business may lack direct interaction between buyers and sellers, making it difficult for customers to physically inspect products or build personal trust."
+    ],
+
+    [
+        "A customer purchases a laptop from an online store and completes the payment immediately. However, the laptop takes four days to arrive because the seller is located far away. Which disadvantage of e-business does this illustrate?",
+        ["Cheap marketing", "Government support", "Easy organization", "Delivery time"],
+        3,
+        "Online purchases may require additional time for packaging, shipping, and delivery, unlike some traditional purchases where customers receive products immediately."
+    ],
+
+    [
+        "A hacker gains unauthorized access to an online shopping platform and steals customers' banking information. Some customers subsequently lose money from their accounts. Which disadvantage of e-business is demonstrated?",
+        ["Flexible timing", "Transaction and security risks", "International sales", "Easy business setup"],
+        1,
+        "E-businesses face security risks because hackers may access sensitive financial information and misuse customers' banking details."
+    ],
+
+    [
+        "A student explains that e-commerce involves buying and selling goods and services through the internet, while e-business includes a wider range of electronic business operations. Which statement correctly describes their relationship?",
+        ["E-commerce and e-business are completely unrelated.", "E-business is a smaller part of e-commerce.", "E-commerce is a subset of e-business.", "E-commerce includes only internal business operations."],
+        2,
+        "E-commerce is a narrower concept focused mainly on online commercial transactions, while e-business includes e-commerce and other electronic business activities."
+    ],
+
+    [
+        "A company uses an online store to sell products to customers and also uses electronic systems for employee communication, supplier coordination, customer education, and inventory management. Which concept includes all these activities?",
+        ["E-business", "E-commerce only", "Traditional retailing", "Physical distribution"],
+        0,
+        "E-business includes both external and internal business processes, such as online selling, procurement, communication, and supply activities."
+    ],
+
+    // SESSION 2: SCOPE OF E-BUSINESS AND E-COMMERCE SYSTEMS
+
+    [
+        "A company is planning to introduce an electronic business system. The management wants the system to support online sales, digital marketing, customer relationship management, supply chain activities, and business reporting. What does the scope of the e-business system describe?",
+        ["The number of employees working for the organization", "The physical size of the company's office", "The amount of money spent on advertisements only", "The range of activities and processes the system is designed to support"],
+        3,
+        "The scope of an e-business system refers to the range of activities and processes it supports based on the organization's needs and goals."
+    ],
+
+    [
+        "A company uses an electronic system to plan production, organize employees, manage marketing campaigns, and monitor financial activities. Which statement best explains these activities within the scope of e-business?",
+        ["E-business only supports online shopping.", "E-business can electronically support different management functions.", "E-business excludes production and human resource management.", "E-business only deals with customer payments."],
+        1,
+        "E-business covers management functions such as planning, organizing, marketing, production, human resource management, accounting, and finance."
+    ],
+
+    [
+        "An online retailer wants to advertise its products through social media, search engines, and email while also allowing customers to place orders directly through its website. Which area of e-business is being demonstrated?",
+        ["Financial management only", "IT infrastructure only", "Online sales and marketing", "Physical stock inspection"],
+        2,
+        "Online sales and marketing involves selling products or services through digital platforms and promoting them through online channels."
+    ],
+
+    [
+        "A distribution company introduces an electronic platform that monitors stock levels, coordinates deliveries, and manages the movement of products from warehouses to customers. Which area of e-business does this platform support?",
+        ["Supply chain management", "Customer education", "Content publishing", "Digital advertising"],
+        0,
+        "Supply chain management includes inventory control, logistics, and distribution of goods from suppliers or warehouses to customers."
+    ],
+
+    [
+        "An online store records customer orders, responds to inquiries, tracks complaints, and provides support when customers experience problems with their purchases. Which area of e-business is responsible for these activities?",
+        ["Financial management", "IT infrastructure", "Product manufacturing", "Customer relationship management"],
+        3,
+        "Customer relationship management focuses on managing customer interactions, tracking orders, handling inquiries, and providing customer support."
+    ],
+
+    [
+        "A business collects sales records and customer behavior information from its online platform. Managers analyze the data to identify popular products and improve business decisions. Which area of e-business is being applied?",
+        ["Shipping and logistics", "Business intelligence and analytics", "Customer account registration", "Content management"],
+        1,
+        "Business intelligence and analytics involve collecting and analyzing business information to understand operations and support informed decisions."
+    ],
+
+    [
+        "An online company wants to manage invoices, receive customer payments, record expenses, and maintain accurate accounting records electronically. Which area of e-business supports these activities?",
+        ["Social commerce", "Supply chain management", "Financial management", "Mobile technology"],
+        2,
+        "Financial management involves handling financial transactions and activities such as invoicing, payments, and accounting."
+    ],
+
+    [
+        "An organization wants its employees, suppliers, customers, and business partners to exchange information and work together using electronic platforms. Which area of e-business is most relevant?",
+        ["Collaboration and communication", "Inventory storage", "Physical distribution", "Product manufacturing"],
+        0,
+        "Collaboration and communication systems enable organizations to exchange information and coordinate activities with employees, partners, suppliers, and customers."
+    ],
+
+    [
+        "A business depends on servers, databases, computer hardware, software, and network connections to operate its online services. Which area of e-business includes these supporting systems?",
+        ["Customer relationship management", "Online marketing", "Product selection", "IT infrastructure"],
+        3,
+        "IT infrastructure includes the hardware and software systems, servers, databases, and network infrastructure that support electronic business operations."
+    ],
+
+    [
+        "A customer places an order online, but the seller denies that the customer ever submitted the order. The customer has evidence of the transaction, but the seller refuses to acknowledge it. Which type of e-business transaction risk is illustrated?",
+        ["Default on delivery", "Default on order taking or giving", "Default on payment", "Data storage failure"],
+        1,
+        "Default on order taking or giving occurs when either the seller or customer denies that an order was placed or received."
+    ],
+
+    [
+        "A customer pays for a mobile phone through an online store. The seller confirms receiving the order, but the product is never delivered to the customer's address. Which transaction risk has occurred?",
+        ["Default on payment", "Threat to intellectual property", "Default on delivery", "Privacy protection"],
+        2,
+        "Default on delivery occurs when goods are not delivered, are sent to the wrong address, or differ from what the customer ordered."
+    ],
+
+    [
+        "A customer purchases goods online and receives a payment confirmation from their bank. However, the seller claims that no payment was received and refuses to release the goods. Which transaction risk does this represent?",
+        ["Default on payment", "Default on order taking", "Default on delivery", "Customer data analysis"],
+        0,
+        "Default on payment occurs when the seller does not receive or recognize payment for goods supplied, even though the customer claims payment was made."
+    ],
+
+    [
+        "An online business requires customers to verify their identities and delivery addresses during registration. It also requests authorization before confirming orders and processing payments. What is the main purpose of these measures?",
+        ["To increase delivery delays", "To eliminate the need for online payments", "To prevent customers from accessing the website", "To reduce transaction risks"],
+        3,
+        "Identity and address verification, together with order and payment authorization, can help reduce transaction risks in e-business."
+    ],
+
+    [
+        "A customer enters personal information into an online shopping website. The website uses cookies to recognize the customer and retain information about previous visits and purchases. According to the session, what is one purpose of using cookies?",
+        ["To manufacture products automatically", "To help identify and recognize information associated with the customer", "To replace the internet connection", "To guarantee that delivery takes place immediately"],
+        1,
+        "The session compares cookies to caller IDs because they can help a website recognize customers and access information associated with their visits."
+    ],
+
+    [
+        "A company stores customer records, financial information, and business documents on its computer systems. An unauthorized individual gains access and changes some of the stored information for personal benefit. Which e-business risk is demonstrated?",
+        ["Flexible timing risk", "Delivery risk", "Data storage and transmission risk", "Marketing risk"],
+        2,
+        "Data storage and transmission risks involve information being stolen, changed, or misused while stored in systems or transmitted electronically."
+    ],
+
+    [
+        "A customer provides an email address while purchasing products online. The company shares the information with other parties, and the customer begins receiving unwanted advertisements and promotional messages. Which type of e-business risk is illustrated?",
+        ["Threat to intellectual property and privacy", "Default on delivery", "Inventory management failure", "Business intelligence risk"],
+        0,
+        "Privacy risks occur when personal information shared online is exposed, copied, or distributed to other parties without appropriate protection."
+    ],
+
+    [
+        "A dishonest individual creates a website that looks like a genuine online store. Customers make advance payments for products, but the website operator never sends the goods. Which risk described in the session does this represent?",
+        ["Flexible timing", "Cloud computing risk", "Content management failure", "Fraud involving a fake website"],
+        3,
+        "A dishonest business may operate a fake website, collect payments from customers in advance, and fail to deliver the ordered products."
+    ],
+
+    [
+        "A company wants to establish an e-commerce system that allows customers to browse products, make purchases, and receive deliveries. Which combination of components would best support the system?",
+        ["A television, newspaper, and physical noticeboard only", "A customer-facing website or app, backend order and inventory systems, payment processing, and shipping integration", "A computer used only for employee attendance", "A social media account without any ordering or payment functionality"],
+        1,
+        "An e-commerce system commonly includes a customer website or app, backend systems, payment processing, and integration with shipping and logistics providers."
+    ],
+
+    [
+        "An online shopping platform allows customers to view products, pay electronically, track deliveries, submit reviews, and request replacements when necessary. What does this situation demonstrate about the scope of e-commerce systems?",
+        ["E-commerce only supports advertising.", "E-commerce does not involve customer information.", "E-commerce systems can include several integrated features that support the shopping experience.", "E-commerce systems cannot process returns or replacements."],
+        2,
+        "The scope of an e-commerce system may include product browsing, payment processing, order tracking, customer reviews, and return or replacement options."
+    ],
+
+    [
+        "An online retailer monitors its stock levels, records available products, and automatically identifies items that need to be reordered when their quantities become low. Which common e-commerce system area is responsible?",
+        ["Inventory management", "Social media integration", "Customer account management", "Payment authorization"],
+        0,
+        "Inventory management involves monitoring stock levels and reordering products when necessary to ensure that items remain available."
+    ],
+
+    // SESSION 3: ESSENTIAL E-COMMERCE PROCESSES AND ELECTRONIC PAYMENT PROCESSES
+
+    [
+        "A customer visits an online electronics store, compares available laptops, selects a suitable model, and decides to purchase it. Before the customer can proceed to checkout, the system must first identify the product the customer wants. Which e-commerce process is taking place?",
+        ["Order fulfilment", "Payment settlement", "Customer service", "Product or service selection"],
+        3,
+        "Product or service selection is the stage where customers browse and choose the goods or services they intend to purchase."
+    ],
+
+    [
+        "After selecting three products from an online supermarket, a customer clicks the add-to-cart button. The selected items are stored together, and the customer is directed to the checkout page. Which stage of the e-commerce process is illustrated?",
+        ["Payment confirmation", "Shopping cart", "Inventory reordering", "Data analysis"],
+        1,
+        "The shopping cart allows customers to collect their selected products or services before proceeding to checkout."
+    ],
+
+    [
+        "A customer reaches the checkout page of an online store and enters credit card details. The platform checks the payment information and requests authorization before completing the transaction. Which e-commerce process is being performed?",
+        ["Marketing and promotion", "Order fulfilment", "Payment processing", "Customer education"],
+        2,
+        "Payment processing involves accepting and processing customer payments, verifying the payment method, and obtaining transaction authorization."
+    ],
+
+    [
+        "A customer completes an online purchase and immediately receives an email stating that the order has been received and is being processed. Which stage of the e-commerce process does this notification represent?",
+        ["Order confirmation", "Product selection", "Inventory management", "Logistics planning"],
+        0,
+        "Order confirmation informs the customer that the online store has received the order and will begin processing it."
+    ],
+
+    [
+        "An online clothing store receives an order and assigns employees to pick the correct clothes, package them, prepare shipping documents, and send the package to the customer. Which e-commerce process is taking place?",
+        ["Business intelligence", "Payment authorization", "Marketing and promotion", "Order fulfilment"],
+        3,
+        "Order fulfilment involves preparing and shipping customer orders through activities such as picking, packing, and arranging delivery."
+    ],
+
+    [
+        "A business regularly checks the quantity of products available in its warehouse, monitors which items are selling quickly, and orders additional stock when necessary. Which e-commerce process supports these activities?",
+        ["Customer service", "Inventory management", "Payment confirmation", "Cybersecurity"],
+        1,
+        "Inventory management involves monitoring stock levels, analyzing sales trends, and reordering products when necessary."
+    ],
+
+    [
+        "A customer purchases a product online but later discovers that the item is damaged. The customer contacts the business, and a support representative investigates the complaint and helps resolve the problem. Which e-commerce process is demonstrated?",
+        ["Product selection", "Data analysis", "Customer service", "Payment settlement"],
+        2,
+        "Customer service involves assisting customers, answering questions, addressing concerns, and resolving problems throughout their shopping experience."
+    ],
+
+    [
+        "An online retailer creates email campaigns, social media advertisements, and special promotional offers to attract potential buyers. It also studies campaign results to determine which advertisements are effective. Which e-commerce process is being performed?",
+        ["Marketing and promotion", "Order fulfilment", "Payment authorization", "Inventory storage"],
+        0,
+        "Marketing and promotion involves advertising products or services, targeting potential customers, and measuring the effectiveness of promotional activities."
+    ],
+
+    [
+        "A manufacturing company coordinates with suppliers, delivery companies, and warehouses to ensure that products move efficiently from the supplier to the final customer. Which e-commerce process is responsible for coordinating these activities?",
+        ["Content management", "Customer account management", "Payment confirmation", "Logistics and supply chain"],
+        3,
+        "Logistics and supply chain management coordinates the movement of goods and services from suppliers to customers through distribution channels."
+    ],
+
+    [
+        "An online store collects information about website visits, customer purchases, popular products, and advertising performance. Managers study these records to improve future business decisions. Which e-commerce process is being used?",
+        ["Order confirmation", "Data analysis", "Product packaging", "Payment settlement"],
+        1,
+        "Data analysis involves collecting and analyzing information such as website traffic, customer behavior, and marketing performance to support business decisions."
+    ],
+
+    [
+        "An e-commerce company introduces encryption, secure servers, and firewalls to protect customers' banking details and prevent unauthorized access to its platform. Which e-commerce process is being implemented?",
+        ["Inventory management", "Marketing and promotion", "Cybersecurity", "Product selection"],
+        2,
+        "Cybersecurity involves protecting sensitive information and the integrity of e-commerce platforms through measures such as encryption, secure servers, and firewalls."
+    ],
+
+    [
+        "A customer wants to purchase a product online without using physical cash or writing a paper cheque. The customer provides payment information through an online platform, and the money is transferred electronically to the seller. What type of payment method is being used?",
+        ["Electronic payment system", "Traditional cash payment", "Manual stock transfer", "Physical product inspection"],
+        0,
+        "An electronic payment system allows financial transactions to take place electronically rather than through physical cash or paper cheques."
+    ],
+
+    [
+        "A customer purchases a product from an online store and pays using a physical credit card or a virtual card stored on a digital platform. Which electronic payment method is being used?",
+        ["Direct debit only", "Cryptocurrency mining", "Inventory transfer", "Credit or debit card payment"],
+        3,
+        "Credit and debit card payments allow customers to pay for goods and services using physical or virtual payment cards."
+    ],
+
+    [
+        "A customer wants to transfer money directly from their bank account to a supplier's bank account using an electronic banking service. No physical cash or paper cheque is exchanged. Which electronic payment process does this describe?",
+        ["Social commerce", "Electronic Funds Transfer (EFT)", "Order fulfilment", "Content management"],
+        1,
+        "Electronic Funds Transfer allows money to move electronically from one bank account to another."
+    ],
+
+    [
+        "A customer subscribes to a service and gives the company permission to automatically collect the required payment from their bank account on an agreed date. Which electronic payment method is being used?",
+        ["Credit card payment", "Cryptocurrency", "Direct debit", "Shopping cart"],
+        2,
+        "Direct debit is an electronic payment process in which a customer authorizes a merchant to collect money directly from their bank account."
+    ],
+
+    [
+        "A company in the United States uses an electronic network to process financial transactions between bank accounts. The system supports electronic payments and transfers through participating financial institutions. Which payment method is being described?",
+        ["Automated Clearing House (ACH) payments", "Physical cash collection", "Manual cheque writing", "Mobile product selection"],
+        0,
+        "ACH is an electronic network used for processing financial transactions in the United States."
+    ],
+
+    [
+        "A business receives payments through electronic documents that function like traditional paper cheques but are processed electronically through a banking network. Which payment method is being used?",
+        ["Digital marketing", "Direct debit authorization", "Shopping cart payment", "Electronic cheque (e-check)"],
+        3,
+        "An e-check is an electronic version of a traditional paper cheque that can be processed through the ACH network."
+    ],
+
+    [
+        "A customer regularly purchases products online but does not want to enter their card details every time. Instead, they use an online service that securely stores their payment information and allows them to pay quickly. Which payment method is being used?",
+        ["Traditional cash payment", "Digital wallet", "Inventory management", "Order confirmation"],
+        1,
+        "A digital wallet stores payment information, such as card or bank account details, and allows customers to make electronic payments without manually entering the information each time."
+    ],
+
+    [
+        "A technology company accepts payments using a digital currency that relies on cryptography for security and operates through a decentralized blockchain system. Which electronic payment method is the company accepting?",
+        ["Direct debit", "Electronic cheque", "Cryptocurrency", "Credit card authorization"],
+        2,
+        "Cryptocurrency is a digital or virtual currency that uses cryptography for security and is commonly associated with decentralized blockchain technology."
+    ],
+
+    [
+        "A customer enters their bank account information on an online payment page and clicks the pay button. Before money can be transferred, the financial institution checks the account details and verifies that sufficient funds are available. Which stage of the electronic payment process is taking place?",
+        ["Payment authorization", "Order fulfilment", "Marketing and promotion", "Product selection"],
+        0,
+        "Payment authorization involves verifying the payer's account information and checking whether sufficient funds are available to complete the transaction."
+    ],
+
+    [
+        "A customer makes an online payment, and the payment service provider verifies the details before sending the transaction through a network of banks and financial institutions to the seller's financial institution. Which stage of the electronic payment process is illustrated?",
+        ["Product selection", "Customer service", "Inventory management", "Payment processing"],
+        3,
+        "Payment processing occurs after authorization and involves sending the payment through the financial network so funds can be transferred between the relevant accounts."
+    ],
+
+    [
+        "After a customer pays for an online purchase, both the customer and the seller receive a message indicating that the payment has been successfully processed. The message may contain a receipt or confirmation number. Which stage is being described?",
+        ["Payment authorization", "Payment confirmation", "Payment settlement", "Order selection"],
+        1,
+        "Payment confirmation is the stage where the payment service provider or financial institution informs the payer and payee that the payment has been processed."
+    ],
+
+    [
+        "An online customer successfully completes a transaction. After the payment is processed and confirmed, the financial institutions involved ensure that the payer's bank account is debited and the seller's bank account receives the money. Which final stage is taking place?",
+        ["Shopping cart preparation", "Payment authorization", "Settlement", "Marketing analysis"],
+        2,
+        "Settlement is the final stage of the electronic payment process, where the financial institutions complete the transfer of funds between the payer's and payee's accounts."
+    ],
+
+    [
+        "A customer initiates an online payment by entering the seller's payment details through a mobile application. The payment provider then verifies the customer's account, processes the transaction, and sends confirmation. What is the correct general order of these electronic payment activities?",
+        ["Payment initiation, authorization, processing, confirmation, settlement", "Settlement, product selection, authorization, marketing, confirmation", "Payment confirmation, shopping cart, processing, order selection, settlement", "Authorization, settlement, payment initiation, product selection, confirmation"],
+        0,
+        "The general electronic payment sequence begins with payment initiation, followed by authorization, processing, confirmation, and final settlement."
+    ],
+
+    [
+        "An online shopping company has a reliable website and attractive products, but customers regularly experience problems because the business cannot track orders, manage inventory, process payments, or arrange deliveries properly. What does this situation demonstrate about e-commerce?",
+        ["Only product advertising is necessary for successful e-commerce.", "Electronic payments eliminate the need for order management.", "Customer service is unnecessary once a website is created.", "Successful e-commerce requires several essential processes to work together."],
+        3,
+        "E-commerce depends on several connected processes, including product selection, payment processing, order fulfilment, inventory management, customer service, logistics, and cybersecurity."
+    ],
+
+    [
+        "A customer orders a product online and receives an order confirmation. The business then checks its stock, packages the product, arranges shipping, and provides the customer with delivery updates. Which statement best explains the relationship between these activities?",
+        ["They are all examples of electronic payment authorization.", "They are connected e-commerce processes that help complete an online transaction.", "They are activities that only occur in traditional cash-based businesses.", "They are unrelated activities that do not affect customer experience."],
+        1,
+        "Order confirmation, inventory management, fulfilment, shipping, and customer updates are connected activities that support the successful completion of an e-commerce transaction."
+    ]
+];
+
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

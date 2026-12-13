@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 5</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+    // SESSION 4: SOCIAL ISSUES IN INFORMATION SYSTEMS
+
+    [
+        "A company introduces a new information system that changes how employees communicate, share information, and perform their duties. Some employees begin to ignore traditional workplace values. Which issue does this situation demonstrate?",
+        ["Social issues in information systems", "Improved financial management", "Database optimization", "Hardware maintenance"],
+        0,
+        "Information systems can create social and cultural changes that affect traditional values, behaviour, and relationships."
+    ],
+    [
+        "A government discovers that only wealthy communities have access to modern information systems and digital education, while poorer communities are left behind. Which social issue is being experienced?",
+        ["Relationship issues", "Cultural issues and unequal access to education", "Copyright infringement", "Workplace safety"],
+        1,
+        "Unequal access to technology and education can widen social class differences and create cultural and social inequalities."
+    ],
+    [
+        "An older employee struggles to use a newly introduced digital workplace system because they are unfamiliar with modern technology, while younger employees use it easily. Which issue does this illustrate?",
+        ["Generation gap", "Cybercrime", "Information accuracy", "Accountability"],
+        0,
+        "Information technology can create a generation gap because older people may be less familiar with modern technologies and information systems."
+    ],
+    [
+        "A software company develops an application for users from different countries. Before releasing it, the developers consider language differences, cultural beliefs, and local customs. Why is this important?",
+        ["To increase cultural stereotypes", "To make the system accessible and appropriate for different cultures", "To prevent users from sharing information", "To eliminate the need for security"],
+        1,
+        "Considering cultural differences helps prevent misunderstandings, language barriers, and cultural bias in information systems."
+    ],
+    [
+        "Employees from different countries work remotely on the same project using an online collaboration platform. However, they experience misunderstandings and difficulties trusting one another. Which social issue is illustrated?",
+        ["Relationship issues", "Copyright issues", "Health and safety issues", "Information accuracy"],
+        0,
+        "Relationship issues can arise when there is a lack of trust or communication among users and stakeholders."
+    ],
+    [
+        "A company collects personal information from customers without clearly explaining how it will be used. Customers become uncomfortable and stop using the company's services. What is the likely consequence of this relationship problem?",
+        ["Increased adoption of the system", "Improved organizational performance", "Reduced trust and decreased system usage", "Improved communication"],
+        2,
+        "A lack of transparency and trust can reduce system adoption and negatively affect productivity and organizational performance."
+    ],
+    [
+        "An employee accesses confidential company records and uses the information to make personal financial gains. Which relationship-related problem does this demonstrate?",
+        ["Responsible information sharing", "Misuse of personal or corporate information", "Improved stakeholder communication", "Cultural awareness"],
+        1,
+        "Relationship issues can involve people using personal or corporate information for personal gain or fraudulent purposes."
+    ],
+    [
+        "A criminal uses stolen identity information to create fake identification documents and access another person's bank account. Which social issue is most directly involved?",
+        ["Cultural identity", "Law and order issues", "Health and safety", "Workplace productivity"],
+        1,
+        "Law and order issues include identity-related crimes, cybercrime, hacking, and fraudulent use of personal information."
+    ],
+    [
+        "A hacker gains unauthorized access to a national identity database containing information about millions of citizens. Which concern does this situation create?",
+        ["Improved cultural identity", "Law and order and database security concerns", "Increased employee autonomy", "Better customer relationships"],
+        1,
+        "Hacking private and national databases creates law-and-order concerns and threatens the security of personal information."
+    ],
+    [
+        "A person increasingly adopts foreign cultural practices through international social media platforms and gradually abandons some traditional customs. Which social issue does this situation illustrate?",
+        ["Information accuracy", "Cultural behaviour and identity issues", "Workplace accountability", "Copyright infringement"],
+        1,
+        "Globalization through information systems can influence interpersonal relationships and cultural behaviour, sometimes weakening traditional customs and cultural identity."
+    ],
+    [
+        "An international company uses online inventory management and information exchange systems to expand its operations into several countries. Which development has made this type of global expansion easier?",
+        ["Globalization through information systems", "Reduced information sharing", "Manual record keeping", "Reduced communication"],
+        0,
+        "Information systems support globalization by allowing organizations to exchange information and coordinate activities internationally."
+    ],
+    [
+        "A website collects information about teenagers and uses it to manipulate them into participating in harmful online activities. Which social issue is being demonstrated?",
+        ["Responsible information usage", "Information usage issues", "Improved customer service", "Cultural awareness"],
+        1,
+        "Information usage issues arise when collected information is used in harmful or inappropriate ways, potentially affecting individuals and society."
+    ],
+    [
+        "A news platform publishes unverified information that causes confusion and panic among members of the public. Which negative impact of information usage is illustrated?",
+        ["Improved data accuracy", "Spread of misinformation", "Better information accessibility", "Increased accountability"],
+        1,
+        "The inappropriate use of information systems can contribute to the spread of misinformation and create serious social consequences."
+    ],
+    [
+        "Employees who spend long hours working at computer stations complain about workplace conditions and possible health problems. What should the organization prioritize?",
+        ["Increasing employee monitoring only", "Workplace occupational health and safety", "Reducing access to information", "Removing all computer systems"],
+        1,
+        "Health and safety issues require reasonable laws, regulations, and clear responsibilities to protect employees working with information systems."
+    ],
+    [
+        "A bank collects confidential information about its customers and must ensure that the information is not exposed to unauthorized individuals. Which social issue is most relevant?",
+        ["Cultural behaviour", "Accountability and control", "Generation gap", "Globalization"],
+        1,
+        "Accountability and control require organizations to manage information responsibly and protect sensitive personal data."
+    ],
+    [
+        "A central bank regularly monitors commercial banks to ensure that they follow regulations and protect customer information. Which social issue does this demonstrate?",
+        ["Accountability and control", "Cultural identity", "Relationship breakdown", "Digital entertainment"],
+        0,
+        "Accountability and control involve monitoring information handling and ensuring compliance with rules and regulations."
+    ],
+    [
+        "A company suffers a data breach but refuses to accept responsibility or explain how the incident occurred. Customers begin losing confidence in its information systems. Which issue is most evident?",
+        ["Lack of accountability", "Improved cultural awareness", "Increased productivity", "Better information accessibility"],
+        0,
+        "A lack of accountability for data breaches can reduce public trust and make individuals reluctant to share personal information."
+    ],
+
+    // SESSION 5: ETHICAL ISSUES OF THE INFORMATION AGE
+
+    [
+        "A society increasingly depends on computers, networks, and digital devices to collect, process, and distribute information. What period best describes this type of society?",
+        ["Industrial Age", "Information Age", "Agricultural Age", "Stone Age"],
+        1,
+        "The Information Age is characterized by widespread use of computers, information-processing devices, and communication networks."
+    ],
+    [
+        "A student is asked to identify the acronym used to summarize four major ethical issues in the Information Age. Which acronym should the student provide?",
+        ["SCM", "PAPA", "HTML", "ERP"],
+        1,
+        "PAPA represents Privacy, Accuracy, Property, and Accessibility, the four major ethical issues discussed in the Information Age."
+    ],
+    [
+        "An online shopping company collects customers' personal information but does not explain how it will be stored or shared. Which PAPA ethical issue is being violated?",
+        ["Property", "Accuracy", "Privacy", "Accessibility"],
+        2,
+        "Privacy concerns an individual's right to control personal information and how it is collected, used, shared, and stored."
+    ],
+    [
+        "A bank collects personal information from customers to verify their identities, protect their money, and prevent money laundering. What should the bank do to address privacy concerns?",
+        ["Share the information publicly", "Inform customers about its intended use and privacy protection measures", "Allow all employees unrestricted access", "Collect information without any explanation"],
+        1,
+        "Organizations should explain why personal information is collected, how it will be used, and what safeguards protect it."
+    ],
+    [
+        "A journalist publishes a report containing incorrect statistics that damage the reputation of an individual. The individual wants to know who is responsible for the false information. Which PAPA issue is involved?",
+        ["Accessibility", "Property", "Accuracy", "Privacy"],
+        2,
+        "Accuracy concerns the authenticity, reliability, and correctness of information and who is accountable when errors cause harm."
+    ],
+    [
+        "A researcher collects information from participants but fails to verify whether the data is correct before publishing the results. Which ethical issue is the researcher neglecting?",
+        ["Information accuracy", "Information accessibility", "Digital property", "Privacy protection"],
+        0,
+        "Accuracy requires information to be reliable and verified. Incorrect data can produce misleading results and conclusions."
+    ],
+    [
+        "A company publishes research findings using data from unreliable sources without checking whether the information is authentic. What should the company do to improve accuracy?",
+        ["Ignore the source of the information", "Verify data and examine the reliability of its sources", "Publish the information immediately", "Remove all references from the report"],
+        1,
+        "Data verification and reliable information sources are important for maintaining accuracy and data integrity."
+    ],
+    [
+        "A student downloads a copyrighted textbook and distributes copies to other students without the owner's permission. Which PAPA issue is involved?",
+        ["Privacy", "Accuracy", "Property", "Accessibility"],
+        2,
+        "Property concerns ownership and control of digital assets, including copyrighted material and intellectual property."
+    ],
+    [
+        "A software company develops a unique application and wants to prevent other organizations from copying or using its work without permission. Which protection can help the company?",
+        ["Copyrights and patents", "Public disclosure of all files", "Unrestricted access", "Anonymous data sharing"],
+        0,
+        "Copyrights and patents are among the methods used to protect intellectual property and prevent unauthorized use."
+    ],
+    [
+        "A person copies a company's software, modifies its logo, and sells the application as their own product without permission. Which ethical issue is being demonstrated?",
+        ["Privacy violation", "Copyright infringement and property violation", "Improved accessibility", "Information accuracy"],
+        1,
+        "Using or distributing another organization's digital assets without permission violates intellectual property rights."
+    ],
+    [
+        "A student in a remote community cannot access online educational materials because there is no reliable Internet connection. Which PAPA issue does this situation demonstrate?",
+        ["Accuracy", "Property", "Privacy", "Accessibility"],
+        3,
+        "Accessibility concerns whether individuals and organizations have appropriate access to digital information and resources."
+    ],
+    [
+        "A university wants to make educational information available to all students through libraries, databases, and the Internet. Which ethical principle should guide this decision?",
+        ["Accessibility", "Privacy", "Property ownership", "Information secrecy"],
+        0,
+        "Accessibility emphasizes making appropriate digital information and resources available to people who have the right to access them."
+    ],
+    [
+        "A school administrator uploads confidential examination papers to a public website where anyone can download them before the examination. Which statement best describes this action?",
+        ["It improves accessibility in every situation", "It violates appropriate access restrictions for sensitive information", "It protects intellectual property automatically", "It improves information accuracy"],
+        1,
+        "Sensitive information such as examination papers should not be publicly shared without valid authorization."
+    ],
+    [
+        "An organization stores confidential employee records in a database but allows only authorized personnel to access them. Which ethical concern is the organization addressing?",
+        ["Privacy and controlled accessibility", "Copyright infringement", "Digital entertainment", "Information duplication"],
+        0,
+        "Privacy protects personal information, while controlled accessibility ensures that sensitive data is only available to authorized users."
+    ],
+    [
+        "A company wants to determine who owns information, who may exchange it, and what fair price should be charged for it. Which PAPA issue is being considered?",
+        ["Privacy", "Accuracy", "Property", "Accessibility"],
+        2,
+        "Property addresses ownership, control, and fair exchange of information and digital assets."
+    ],
+    [
+        "An organization wants to ensure that customers can access general educational information but cannot access confidential medical records belonging to other people. Which approach is most appropriate?",
+        ["Allow unrestricted access to every database", "Provide appropriate access while protecting sensitive information", "Remove all access controls", "Publish all personal records online"],
+        1,
+        "Information systems should make appropriate information available while protecting sensitive information from unauthorized access."
+    ],
+    [
+        "A company shares information through digital networks and wants to ensure that the information is accurate, privately protected, properly owned, and available to authorized users. Which framework covers these four ethical concerns?",
+        ["PAPA", "SCM", "CRM", "HTML"],
+        0,
+        "PAPA provides a framework for considering Privacy, Accuracy, Property, and Accessibility in the Information Age."
+    ],
+
+    // SESSION 6: LEGAL ISSUES IN INFORMATION SYSTEMS
+
+    [
+        "A government organization develops policies to protect its computer systems, databases, and other technology resources from legal problems. What area of information systems is it addressing?",
+        ["Social networking", "Legal issues in information systems", "Customer relationship management", "Production management"],
+        1,
+        "Legal issues in information systems concern laws and policies governing the use and protection of information technology resources."
+    ],
+    [
+        "A business installs software on all its computers without purchasing the required licences. Later, it faces legal problems because the software was not authorized for use. What is the main issue?",
+        ["Using licensed software", "Using pirated or unlicensed software", "Improving data accuracy", "Increasing system accessibility"],
+        1,
+        "Using pirated or unlicensed software can expose individuals and organizations to legal problems."
+    ],
+    [
+        "A person publishes a false statement on a company's online discussion forum, claiming that the company sells dangerous products. The statement damages the company's reputation. Which legal issue is involved?",
+        ["Copyright", "Defamation", "Privacy protection", "Software licensing"],
+        1,
+        "Defamation occurs when false or harmful statements are published and damage the reputation of an individual or organization."
+    ],
+    [
+        "An individual writes and publishes a false article about another person on a website, damaging that person's reputation. Which form of defamation is most directly involved?",
+        ["Slander", "Libel", "Encryption", "Hacking"],
+        1,
+        "Libel is a form of defamation involving written or published statements that harm someone's reputation."
+    ],
+    [
+        "During an online conversation, a person makes a spoken false statement about another individual that damages their reputation. Which form of defamation does this represent?",
+        ["Copyright infringement", "Libel", "Slander", "Identity theft"],
+        2,
+        "Slander is traditionally associated with spoken defamatory statements, while libel is associated with written or published statements."
+    ],
+    [
+        "A person believes that a social media post has damaged their reputation and wants to establish a defamation claim. Which evidence would generally be important?",
+        ["Proof that the statement was false, published to a third party, and caused harm", "Proof that the statement was popular", "Proof that the person owns a computer", "Proof that the website has many users"],
+        0,
+        "A defamation claim typically requires showing that a false statement was published to a third party and caused reputational harm."
+    ],
+    [
+        "A website publishes defamatory information about a business. After the business complains, the publisher removes the statement and issues a public apology. Which possible response to defamation does this represent?",
+        ["A system upgrade", "A retraction or apology", "A software licence", "A data backup"],
+        1,
+        "A person or organization found responsible for defamation may be required to issue a retraction or apology, or pay damages."
+    ],
+    [
+        "A hacker secretly enters a company's computer network without permission and views confidential business records. Which legal issue has occurred?",
+        ["Defamation", "Computer crime", "Copyright protection", "Accessibility"],
+        1,
+        "Computer crime includes unauthorized access to computer systems and information."
+    ],
+    [
+        "An individual gains unauthorized access to a government computer system to obtain confidential national defence information. Which type of computer crime is illustrated?",
+        ["Unauthorized access to obtain protected information", "Copyright infringement", "Slander", "Software licensing"],
+        0,
+        "Computer crime includes unauthorized access to systems to obtain sensitive information such as defence information or financial records."
+    ],
+    [
+        "A criminal accesses a company's database and deliberately deletes important records without permission. Which computer crime has been committed?",
+        ["Unauthorized removal or damage of data", "Defamation", "Privacy protection", "Legal compliance"],
+        0,
+        "Unauthorized access that removes, damages, or prevents access to data is a form of computer crime."
+    ],
+    [
+        "A criminal steals computer passwords and sells them to other individuals who use them to access private accounts. Which computer crime does this describe?",
+        ["Public disclosure", "Trafficking in stolen computer passwords", "Copyright licensing", "Information accuracy"],
+        1,
+        "Computer crime includes trafficking in stolen computer passwords that can be used to gain unauthorized access."
+    ],
+    [
+        "A person creates malicious software and distributes it across a company's computer network, causing several computers to malfunction. Which computer crime is involved?",
+        ["Spreading computer viruses", "Defamation", "Copyright registration", "Data verification"],
+        0,
+        "Spreading computer viruses is one of the computer-related offences identified in the session."
+    ],
+    [
+        "An employee uses company email to communicate with colleagues and assumes that every message is completely private. Why should the employee be cautious?",
+        ["Email messages can never be stored", "System operators or other authorized parties may have access to stored communications", "Email messages are automatically deleted", "All emails are protected from monitoring by default"],
+        1,
+        "Users should understand how electronic mail operates and who may have access to their communications and stored files."
+    ],
+    [
+        "A company collects customer information through its website and stores it in a database. To meet privacy requirements, what should the company do?",
+        ["Share the data with everyone", "Implement appropriate security measures and explain its data collection practices", "Allow unauthorized users to access the database", "Collect information without informing customers"],
+        1,
+        "Privacy laws require organizations to protect personal information and be transparent about how they collect, use, share, and store it."
+    ],
+    [
+        "A software developer creates an application and claims that another company cannot reproduce or distribute the software without permission. Which legal protection is relevant?",
+        ["Defamation law", "Copyright law", "Workplace safety law", "Traffic law"],
+        1,
+        "Copyright law protects the ownership and control of creative digital assets, including software."
+    ],
+    [
+        "A video-sharing platform allows users to upload videos. Some users upload copyrighted films without the owners' permission. What should the platform do to address copyright concerns?",
+        ["Allow all copyrighted content without restriction", "Establish procedures to identify and remove infringing content", "Encourage users to remove copyright notices", "Ignore complaints from copyright owners"],
+        1,
+        "Platforms hosting user-generated content should have procedures to address copyright infringement and take down unauthorized content."
+    ],
+    [
+        "A company wants to prevent unauthorized copying and distribution of its digital products. Which technology can help control access and use of those digital assets?",
+        ["Digital Rights Management (DRM)", "Electronic mail", "Word processing", "Spreadsheet formatting"],
+        0,
+        "Digital Rights Management technology helps control access to digital assets and protect against unauthorized use."
+    ],
+    [
+        "A photographer adds a visible mark to digital images to identify the original owner and discourage unauthorized use. Which protection method is being applied?",
+        ["Watermarking", "Defamation", "Slander", "Unauthorized access"],
+        0,
+        "Watermarking can help identify ownership and protect digital assets against unauthorized use."
+    ],
+    [
+        "An organization operates an online financial service and must follow laws concerning data protection, consumer protection, and electronic commerce. What legal responsibility does the organization have?",
+        ["Avoiding all government regulations", "Regulatory compliance", "Increasing public access to confidential records", "Ignoring consumer rights"],
+        1,
+        "Organizations using information systems must comply with applicable laws and regulations, including those concerning data protection, consumers, and e-commerce."
+    ],
+    [
+        "A healthcare organization uses an information system to store patient records. It must ensure that the system follows the regulations that apply specifically to the healthcare industry. Which legal issue is being addressed?",
+        ["Industry-specific regulatory compliance", "Social media advertising", "Cultural identity", "Online entertainment"],
+        0,
+        "Organizations must comply with laws and regulations relevant to their industries, including healthcare, finance, and telecommunications."
+    ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>| MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 4</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+const questions = [
+    // QUESTIONS 1–10: INTRODUCTION TO SCM
+
+    [
+        "A manufacturing company wants to manage the movement of raw materials from suppliers, through production, and finally to customers. Which concept describes this process?",
+        ["Customer Relationship Management", "Supply Chain Management", "Human Resource Management", "Financial Management"],
+        1,
+        "Supply Chain Management manages the flow of goods, services, and information from their point of origin to their point of consumption."
+    ],
+    [
+        "A company focuses only on improving the performance of its warehouse without considering suppliers, manufacturers, distributors, or customers. Why might this approach be insufficient?",
+        ["Warehouses are not part of the supply chain", "SCM focuses only on transportation", "SCM improves the entire supply chain rather than individual components alone", "Customers are not involved in SCM"],
+        2,
+        "SCM coordinates all activities across the supply chain and focuses on improving the performance of the entire system."
+    ],
+    [
+        "An organization wants to improve how it obtains raw materials, converts them into finished products, and delivers them to customers. Which set of activities is directly associated with SCM?",
+        ["Recruitment, training, and promotion", "Sourcing, procurement, conversion, and logistics", "Advertising, taxation, and auditing", "Budgeting, recruitment, and payroll"],
+        1,
+        "SCM includes sourcing, procurement, conversion, and logistics management activities."
+    ],
+    [
+        "A business purchases raw materials from different suppliers and ensures that they arrive at its factory when needed. Which SCM activity is being performed?",
+        ["Customer advertising", "Sourcing raw materials", "Financial auditing", "Employee recruitment"],
+        1,
+        "Sourcing involves obtaining raw materials and components from suppliers."
+    ],
+    [
+        "A supermarket monitors the quantity of products available in its storage facility to avoid having too much or too little stock. Which SCM activity does this represent?",
+        ["Managing inventory levels", "Developing marketing campaigns", "Managing employee salaries", "Conducting financial audits"],
+        0,
+        "Inventory management involves monitoring and controlling stock levels to meet demand effectively."
+    ],
+    [
+        "A factory prepares a timetable showing when each product should be manufactured and how much should be produced. Which SCM activity is involved?",
+        ["Customer relationship management", "Production planning and scheduling", "Supplier advertising", "Financial reporting"],
+        1,
+        "Production planning and scheduling help organizations determine what to produce and when to produce it."
+    ],
+    [
+        "A company arranges trucks to transport finished products from its factory to different distribution centres. Which SCM activity is this?",
+        ["Logistics and transportation coordination", "Product advertising", "Employee evaluation", "Demand taxation"],
+        0,
+        "SCM coordinates logistics and transportation to ensure goods move efficiently through the supply chain."
+    ],
+    [
+        "A retailer regularly communicates with manufacturers and suppliers to ensure that orders are fulfilled correctly. Which SCM activity does this demonstrate?",
+        ["Managing supplier and customer relationships", "Managing employee attendance", "Preparing financial statements", "Developing computer networks"],
+        0,
+        "SCM involves maintaining relationships with suppliers and customers to improve coordination and performance."
+    ],
+    [
+        "A logistics manager studies delivery times, transportation expenses, and inventory performance to identify areas that need improvement. What activity is being performed?",
+        ["Monitoring and analysing performance metrics", "Recruiting new employees", "Developing advertisements", "Managing customer complaints only"],
+        0,
+        "SCM involves monitoring and analysing performance metrics to evaluate and improve supply chain operations."
+    ],
+    [
+        "A business wants to respond quickly when customers suddenly demand more of a particular product. Which outcome of effective SCM would help the business most?",
+        ["Reduced flexibility", "Increased supply chain flexibility and responsiveness", "Higher inventory shortages", "Reduced communication with suppliers"],
+        1,
+        "Effective SCM improves flexibility and allows organizations to respond more quickly to changes in customer demand."
+    ],
+
+    // QUESTIONS 11–18: ROLES OF SCM
+
+    [
+        "An online store ensures that customers can contact its support team at any time to receive answers and assistance with their purchases. Which role of SCM is being demonstrated?",
+        ["Reducing production costs", "Increasing customer service", "Improving financial position", "Reducing product quality"],
+        1,
+        "Increasing customer service ensures that customers can access products, assistance, and responses to their inquiries."
+    ],
+    [
+        "A factory introduces modern machines to reduce the amount of manual work required to manufacture its products. Which SCM role does this support?",
+        ["Improving customer service", "Reducing production cost", "Developing marketing strategies", "Increasing transportation delays"],
+        1,
+        "Introducing machines can improve production efficiency and help reduce the cost of manufacturing goods."
+    ],
+    [
+        "A manufacturing company begins purchasing raw materials directly from factories instead of using several middlemen. What is the main reason for this decision?",
+        ["To increase the number of suppliers", "To reduce production costs", "To decrease product quality", "To increase rejected products"],
+        1,
+        "Buying raw materials directly from factories or wholesale markets can reduce purchasing expenses."
+    ],
+    [
+        "A company discovers that many of its manufactured products fail quality inspections and must be discarded. Which action would best support its SCM responsibilities?",
+        ["Increase the number of rejected products", "Reduce the number of failed or rejected items", "Stop monitoring production", "Increase unnecessary production activities"],
+        1,
+        "Reducing rejected or failed items helps lower production costs and improves operational efficiency."
+    ],
+    [
+        "A manufacturer wants customers to continue buying its products. It therefore ensures that the raw materials used are reliable and that the production process meets quality standards. Which SCM role is this?",
+        ["Improving the quality of products", "Reducing customer service", "Increasing fixed assets", "Reducing supplier communication"],
+        0,
+        "SCM works to improve product quality by ensuring that raw materials and manufacturing processes meet the required standards."
+    ],
+    [
+        "A business wants to improve its financial position through better supply chain operations. Which combination of outcomes should it aim for?",
+        ["Lower cash flow, higher fixed assets, and lower profit leverage", "Higher cash flow, fewer fixed assets, and increased profit leverage", "Lower cash flow, fewer customers, and higher production waste", "Higher rejected products, lower sales, and increased expenses"],
+        1,
+        "The stated financial objectives of SCM include increasing cash flow, decreasing fixed assets, and increasing profit leverage."
+    ],
+    [
+        "A company uses advertisements across different communication channels to make consumers aware of its products and encourage purchases. Which SCM role does this support?",
+        ["Development of the best marketing strategies", "Reduction of inventory visibility", "Management of production failures", "Reduction of product quality"],
+        0,
+        "SCM teams help develop effective marketing strategies so that products are made available to consumers in the best possible way."
+    ],
+    [
+        "A company notices that customers are dissatisfied because its products are frequently unavailable. Which combination of SCM responsibilities would best address this problem?",
+        ["Improving product availability and customer service", "Reducing supplier communication and product quality", "Increasing production failures and delivery delays", "Reducing inventory monitoring and marketing"],
+        0,
+        "SCM helps ensure that customers can access products when needed through effective coordination, inventory management, and customer service."
+    ],
+
+    // QUESTIONS 19–28: BENEFITS OF SCM
+
+    [
+        "An e-commerce company reviews its purchasing, storage, and distribution processes to identify unnecessary expenses. Which benefit of effective SCM is it trying to achieve?",
+        ["Increased production failures", "Cost savings", "Reduced customer satisfaction", "Increased supply chain disruption"],
+        1,
+        "SCM can reduce costs by streamlining operations, improving inventory management, and negotiating better supplier deals."
+    ],
+    [
+        "A manufacturer receives real-time information that its regular supplier is experiencing a delay. It immediately orders materials from a backup supplier to prevent production from stopping. Which benefit of SCM does this demonstrate?",
+        ["Increased efficiency", "Reduced product quality", "Increased fixed assets", "Reduced data management"],
+        0,
+        "Real-time information allows businesses to respond to delays and use backup plans, improving supply chain efficiency."
+    ],
+    [
+        "An online retailer introduces a system that allows customers to receive their orders faster and track deliveries accurately. Which SCM benefit is being achieved?",
+        ["Improved customer service", "Reduced forecasting accuracy", "Increased production costs", "Reduced supplier relationships"],
+        0,
+        "SCM improves customer service through faster delivery, better product availability, and accurate tracking."
+    ],
+    [
+        "A supermarket studies previous sales patterns and customer demand before deciding how many products to order for the next month. Which benefit of SCM is being used?",
+        ["Better forecasting", "Reduced traceability", "Increased cybersecurity risks", "Lower supplier collaboration"],
+        0,
+        "Better forecasting helps businesses predict demand more accurately, improving inventory management and reducing stockouts."
+    ],
+    [
+        "A fashion retailer quickly adjusts its inventory and orders when customers suddenly develop interest in a new clothing style. Which SCM benefit does this illustrate?",
+        ["Reduced agility", "Increased agility", "Reduced customer demand", "Increased production waste"],
+        1,
+        "Increased agility allows businesses to respond more quickly to changes in customer demand."
+    ],
+    [
+        "A manufacturer regularly shares production schedules and delivery information with its suppliers to improve cooperation. Which benefit of SCM is being demonstrated?",
+        ["Better supplier relationships", "Reduced data management", "Increased supplier conflicts", "Reduced inventory control"],
+        0,
+        "Improved communication and collaboration help businesses develop stronger relationships with suppliers."
+    ],
+    [
+        "A company collects, stores, and analyses information about suppliers, inventory, production, and deliveries to make better business decisions. Which benefit of SCM is this?",
+        ["Better data management", "Reduced customer service", "Increased transportation costs", "Reduced product availability"],
+        0,
+        "Better data management supports effective decision-making and performance monitoring."
+    ],
+    [
+        "A manufacturing company changes its packaging and transportation methods to reduce waste, emissions, and energy consumption. Which SCM benefit is it pursuing?",
+        ["Improved sustainability", "Increased production delays", "Reduced supplier collaboration", "Increased inventory shortages"],
+        0,
+        "Effective SCM can improve sustainability by reducing waste, emissions, and energy consumption throughout the supply chain."
+    ],
+    [
+        "A business frequently experiences stockouts because it cannot predict customer demand accurately. Which SCM benefit would most directly help solve this problem?",
+        ["Better forecasting", "Increased production costs", "Reduced traceability", "Lower cybersecurity"],
+        0,
+        "Accurate demand forecasting helps businesses maintain appropriate inventory levels and reduce stockouts."
+    ],
+    [
+        "An online business automates order processing, improves communication between suppliers and warehouses, and reduces the time needed to deliver products. Which combination of benefits is most evident?",
+        ["Increased efficiency and improved customer service", "Reduced agility and lower sustainability", "Increased production failures and costs", "Reduced forecasting and data management"],
+        0,
+        "Automation and better coordination increase efficiency, while faster and more reliable deliveries improve customer service."
+    ],
+
+    // QUESTIONS 29–38: CHALLENGES AND SOLUTIONS OF SCM
+
+    [
+        "A retailer cannot determine where its products are currently located or identify the stages they have passed through before reaching the warehouse. Which SCM challenge is this?",
+        ["Lack of visibility and traceability", "Improved supplier relationships", "Better forecasting", "Increased sustainability"],
+        0,
+        "Lack of visibility and traceability makes it difficult to monitor products throughout the supply chain."
+    ],
+    [
+        "A manufacturer works with several suppliers, transport companies, and distribution partners but struggles to coordinate their activities. Which SCM challenge is being experienced?",
+        ["Difficulty managing multiple suppliers and partners", "Improved data management", "Increased customer service", "Reduced production cost"],
+        0,
+        "Coordinating multiple suppliers and partners is a major SCM challenge because it requires effective communication and collaboration."
+    ],
+    [
+        "A supermarket consistently orders too many products during periods of low demand and too few during periods of high demand. Which SCM challenge does this represent?",
+        ["Difficulty forecasting and managing demand", "Improved product quality", "Increased supply chain visibility", "Better supplier relationships"],
+        0,
+        "Demand forecasting difficulties can lead to excess inventory or stock shortages."
+    ],
+    [
+        "A company depends on a supplier located in an area affected by political instability, causing raw materials to arrive late. Which SCM challenge is illustrated?",
+        ["Managing supply chain risks and disruptions", "Improving financial performance", "Increasing product availability", "Improving marketing strategies"],
+        0,
+        "Political instability, natural disasters, and other disruptions can create risks that affect the supply chain."
+    ],
+    [
+        "A business wants to deliver products quickly, maintain high quality, and keep prices affordable, but it struggles to achieve all three objectives simultaneously. Which SCM challenge is this?",
+        ["Balancing cost, quality, and delivery time", "Improving data management", "Increasing supply chain agility", "Improving customer service"],
+        0,
+        "Organizations often find it difficult to balance production and operational costs, product quality, and delivery speed."
+    ],
+    [
+        "A manufacturer wants to reduce environmental pollution and ensure that workers and suppliers follow responsible business practices. Which SCM challenge must it address?",
+        ["Incorporating sustainable and socially responsible practices", "Reducing product traceability", "Increasing production failures", "Managing customer advertisements"],
+        0,
+        "SCM faces the challenge of incorporating sustainable and socially responsible practices into supply chain activities."
+    ],
+    [
+        "A company wants to introduce artificial intelligence, the Internet of Things, and blockchain into its supply chain but struggles to connect these systems with existing operations. Which challenge is this?",
+        ["Managing and integrating new technologies", "Improving customer service", "Reducing production costs", "Developing marketing strategies"],
+        0,
+        "Integrating technologies such as IoT, AI, and blockchain into existing supply chain operations can be difficult."
+    ],
+    [
+        "A distribution company discovers that some of its operations do not follow the required industry regulations and legal standards. Which SCM challenge does this represent?",
+        ["Ensuring compliance with laws and regulations", "Improving supplier relationships", "Increasing inventory efficiency", "Improving product forecasting"],
+        0,
+        "Supply chains must comply with applicable laws, regulations, and industry standards."
+    ],
+    [
+        "A business collects supply chain data but does not have an effective method for determining whether its operations are improving. Which SCM challenge is it facing?",
+        ["Difficulty measuring and improving performance", "Improved product availability", "Increased supplier collaboration", "Better demand forecasting"],
+        0,
+        "Measuring and improving supply chain performance can be difficult without suitable monitoring and evaluation methods."
+    ],
+    [
+        "A company operating internationally struggles to adjust its supply chain operations whenever economic conditions and customer needs change. Which SCM challenge is being experienced?",
+        ["Managing changes in the global market and economy", "Improving product quality", "Reducing production costs", "Increasing supplier communication"],
+        0,
+        "Changes in global markets and economic conditions require organizations to continually adapt their supply chain operations."
+    ],
+
+    // QUESTIONS 39–42: OVERCOMING SCM CHALLENGES
+
+    [
+        "A warehouse frequently experiences stock shortages and spends too much time processing inventory records manually. Which recommended approach would best help the company?",
+        ["Stop monitoring inventory", "Automate supply chain processes", "Reduce communication with suppliers", "Increase manual paperwork"],
+        1,
+        "Automation helps balance customer demand, warehousing expenses, and inventory levels while reducing administrative costs and stock shortages."
+    ],
+    [
+        "A company realizes that using separate Excel spreadsheets makes communication between suppliers, manufacturers, financiers, and logistics teams difficult. Which solution is recommended?",
+        ["Avoid working with industry peers", "Partner with industry peers and improve communication using software solutions", "Stop sharing supply chain information", "Increase manual record keeping"],
+        1,
+        "Partnering with industry peers and using software with automated notifications, permissions, dashboards, and real-time updates improves coordination."
+    ],
+    [
+        "A logistics manager wants to monitor every stage of a product's journey, starting from the purchase of raw materials and ending with delivery to customers. Which solution should be implemented?",
+        ["End-to-end supply chain visibility", "Reducing customer service", "Increasing production failures", "Removing supplier records"],
+        0,
+        "End-to-end visibility allows managers to observe the entire supply chain, from raw material procurement to final customer delivery."
+    ],
+    [
+        "A company uses data logging to record and monitor the movement of goods, then analyses the collected information to identify problems. Which SCM improvement method is being applied?",
+        ["End-to-end visibility and data analysis", "Reducing supplier communication", "Increasing manual errors", "Avoiding performance monitoring"],
+        0,
+        "Data logging and analysis help organizations track supply chain activities and make better operational decisions."
+    ],
+
+    // QUESTIONS 43–50: TRENDS IN SCM
+
+    [
+        "A manufacturing company changes its transportation and packaging methods to reduce its carbon footprint and environmental damage. Which emerging SCM trend does this reflect?",
+        ["Increased focus on sustainability", "Reduced supply chain visibility", "Increased manual processing", "Reduced cybersecurity"],
+        0,
+        "Businesses are increasingly focusing on sustainability and minimizing the environmental impact of their supply chains."
+    ],
+    [
+        "A food company introduces a system that allows it to identify where ingredients originated and track the products through each stage of distribution. Which SCM trend is being demonstrated?",
+        ["Greater emphasis on visibility and traceability", "Reduced demand forecasting", "Increased production failures", "Reduced supplier relationships"],
+        0,
+        "Visibility and traceability help organizations identify product origins and monitor their movement, supporting quality, safety, and regulatory compliance."
+    ],
+    [
+        "A clothing company moves away from a fixed production and distribution schedule and adopts a system that quickly adjusts to customer orders and changing market conditions. Which SCM trend does this represent?",
+        ["Traditional inflexible supply chains", "Flexible and on-demand supply chains", "Reduced supply chain agility", "Manual inventory management"],
+        1,
+        "Flexible, on-demand supply chains allow businesses to respond more quickly to changing customer needs and market conditions."
+    ],
+    [
+        "A logistics company uses artificial intelligence to identify possible delivery delays, Internet of Things devices to monitor goods, and cloud platforms to analyse supply chain information. Which SCM trend does this illustrate?",
+        ["AI, IoT, and cloud technology", "Reduced data visibility", "Traditional manual logistics", "Reduced cybersecurity"],
+        0,
+        "AI, IoT, and cloud technology are emerging technologies used to improve supply chain performance, monitoring, and predictive analysis."
+    ],
+    [
+        "A manufacturer uses predictive analytics to anticipate possible supply chain disruptions and automation to handle inventory and logistics activities. Which trend is being demonstrated?",
+        ["Advanced analytics and automation", "Reduced supply chain technology", "Manual demand forecasting", "Reduced data-driven decision-making"],
+        0,
+        "Advanced analytics and automation help businesses minimize disruptions, improve visibility, and automate supply chain functions."
+    ],
+    [
+        "A retailer experiences sudden changes in customer demand and unexpected transportation delays. It redesigns its supply chain so that it can quickly adjust to these events. Which SCM trend is most relevant?",
+        ["Supply chain agility", "Reduced traceability", "Increased fixed assets", "Traditional inflexible supply chains"],
+        0,
+        "Supply chain agility enables organizations to respond quickly to changing demand, delays, and unforeseen events."
+    ],
+    [
+        "An online retailer allows customers to purchase products through its website, mobile application, and physical stores while coordinating deliveries and fulfilment across these channels. Which SCM trend does this demonstrate?",
+        ["Rise of omnichannel fulfilment and e-commerce systems", "Reduced supply chain visibility", "Reduced customer service", "Traditional paper-based procurement"],
+        0,
+        "Omnichannel fulfilment and e-commerce systems coordinate product availability and order fulfilment across multiple sales channels."
+    ],
+    [
+        "A company connects its suppliers, factories, and warehouses through digital systems. It begins investing in employee cybersecurity training, firewalls, and anti-hacking technologies to protect its information. Which SCM trend is being addressed?",
+        ["Amplification of cybersecurity for data protection", "Increased production costs", "Reduced supply chain agility", "Improved demand forecasting"],
+        0,
+        "Cybersecurity protects connected supply chain networks from cyberattacks, fraud, and privacy violations."
+    ]
+];
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

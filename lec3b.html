@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> | MCQ Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><b>Q</b> MCQ Practice</a></header>
+  <main>
+    <a class="back" href="index.html">← All topics</a>
+    <div class="kicker">💻 &nbsp; TOPIC PRACTICE</div>
+    <h1>LECTURE 3</h1>
+    <p class="desc">.</p>
+    <div class="progressline"><span id="progressText">Questions 1–5 of 10</span><span id="percent">0% complete</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="questions"></div>
+    <div class="bottom"><small id="note">Answer and submit each question to continue.</small><button class="next" id="next" disabled>Next 5 questions →</button></div>
+  </main>
+<script>
+
+const questions = [
+    // SESSION 4: BUSINESS VALUE OF TELECOMMUNICATION NETWORKS
+
+    [
+        "A company is experiencing changes in customer expectations because customers now demand faster communication, immediate access to information, and more convenient digital services. The management decides to modernize its communication infrastructure and introduce technologies that support real-time interaction. Which concept best explains the relationship between these developments and modern business operations?",
+        [
+            "Telecommunications and digitization are closely related and can transform established business models",
+            "Telecommunications is only useful for traditional telephone conversations",
+            "Digitization eliminates the need for businesses to communicate with customers",
+            "Business modernization depends entirely on purchasing additional computers"
+        ],
+        0,
+        "Telecommunications and digitization are closely related and can challenge traditional business models. Businesses modernize their infrastructure to meet increasing connectivity demands and changing customer expectations."
+    ],
+
+    [
+        "A telecommunications company wants to improve its customer service operations. It introduces artificial intelligence and machine learning technologies that analyse customer information, identify potential leads, and help the company develop products that better satisfy customer needs. Which role of modern telecommunications technology is demonstrated?",
+        [
+            "Using AI and machine learning to improve customer service and business decision-making",
+            "Using traditional cables to prevent customers from accessing services",
+            "Replacing all communication systems with manual paperwork",
+            "Reducing the amount of information available to employees"
+        ],
+        0,
+        "Artificial intelligence and machine learning help telecommunications businesses analyse customer data, identify leads, improve customer service, and develop better products."
+    ],
+
+    [
+        "A television service provider wants to help customers select television channels that match their interests. Instead of relying entirely on manual recommendations, the provider introduces advanced algorithms that analyse customer preferences and suggest suitable channels. Which technology is the provider using to improve its service?",
+        [
+            "Artificial intelligence algorithms",
+            "Traditional bus topology",
+            "Twisted-pair cable shielding",
+            "Circuit switching"
+        ],
+        0,
+        "The material explains that some telecommunications operators use advanced AI algorithms to assist customers in selecting television channels."
+    ],
+
+    [
+        "A telecommunications operator manages several data centres and wants to monitor their activities remotely. It introduces connected devices that continuously collect information and help identify possible security breaches without requiring staff to physically inspect every location. Which technology makes this type of monitoring possible?",
+        [
+            "Internet of Things infrastructure",
+            "Ring network topology",
+            "Traditional circuit switching",
+            "Unshielded twisted-pair cable"
+        ],
+        0,
+        "Internet of Things (IoT) infrastructure connects devices that collect and share information. The material explains that IoT can be used to monitor data centres remotely and identify security breaches."
+    ],
+
+    [
+        "A company has employees working in different cities and some working from home. The management wants everyone to communicate with customers, exchange information in real time, and collaborate effectively regardless of their physical location. Which business application of telecommunications best supports this requirement?",
+        [
+            "Enabling effective communication and collaboration between remote and local employees",
+            "Restricting communication to employees physically present in the head office",
+            "Preventing employees from accessing company information remotely",
+            "Replacing all digital communication with printed documents"
+        ],
+        0,
+        "Telecommunications allows employees to collaborate and communicate effectively regardless of whether they are working remotely or from a local office."
+    ],
+
+    [
+        "An organization introduces high-speed internet, mobile applications, Voice over Internet Protocol, and other communication tools. Employees use these technologies to contact potential customers, exchange information immediately, and support the company's branding activities. Which advantage of telecommunications is most clearly demonstrated?",
+        [
+            "Improved business communication, customer service, and branding",
+            "Elimination of all customer interaction",
+            "Reduction in the availability of business information",
+            "Dependence on physical meetings for every business activity"
+        ],
+        0,
+        "High-speed internet, mobile apps, VoIP, and other telecommunications tools help employees communicate with potential customers, exchange information in real time, and support customer service and branding."
+    ],
+
+    [
+        "A business wants to allow employees to work efficiently from home, customer locations, and other remote areas. The management introduces mobile communication systems that allow employees to access information and remain connected while away from the office. Which benefit of mobile telecommunications does this represent?",
+        [
+            "Flexible working arrangements",
+            "Restricted office communication",
+            "Permanent physical office attendance",
+            "Reduced access to business resources"
+        ],
+        0,
+        "Mobile telecommunications allows companies to introduce flexible working arrangements by enabling employees to work efficiently from home or remote locations."
+    ],
+
+    [
+        "A product development department regularly communicates with the marketing and customer service departments. The company believes that improved communication between these departments will help it develop better products, manage customer relationships, and improve product quality. How does telecommunications support this objective?",
+        [
+            "It improves collaboration between departments and supports smoother business operations",
+            "It prevents departments from sharing information",
+            "It forces every department to make decisions independently",
+            "It eliminates the need for communication during product development"
+        ],
+        0,
+        "Telecommunications supports collaboration between departments, helping organizations improve product development, customer relationship management, and quality initiatives."
+    ],
+
+    [
+        "A manufacturing company has employees working at remote production sites. Management introduces mobile telecommunications devices that allow workers to access company data, exchange messages, edit documents, and participate in multimedia conferences using the same communication system. Which business value of telecommunications is being demonstrated?",
+        [
+            "Productivity",
+            "Network topology",
+            "Physical security",
+            "Signal reflection"
+        ],
+        0,
+        "Mobile telecommunications improves productivity by allowing employees in different locations to communicate, access data, send messages, work on documents, and participate in multimedia conferences."
+    ],
+
+    [
+        "A company previously required employees to travel long distances to attend meetings with customers and business partners. It introduces video conferencing and online collaboration tools so participants can communicate without physically travelling to the meeting location. Which business value does this change primarily provide?",
+        [
+            "Cost savings through reduced travel expenses and meeting time",
+            "Increased spending on office transportation",
+            "Reduced access to business information",
+            "Increased dependence on physical communication"
+        ],
+        0,
+        "Video conferencing and collaboration tools reduce the need for in-person meetings, helping businesses save travel costs, time, and other expenses."
+    ],
+
+    [
+        "A logistics company coordinates employees who travel between different customer locations. Previously, the company relied on a central office to communicate assignments and dispatch workers. It now uses telecommunications systems to coordinate and dispatch roaming employees directly to required locations. What operational advantage does this provide?",
+        [
+            "It reduces the need for a central-based office and improves employee coordination",
+            "It prevents employees from receiving work assignments",
+            "It increases the need for employees to return to the office after every task",
+            "It eliminates the company's ability to monitor employee activities"
+        ],
+        0,
+        "Telecommunications can coordinate and dispatch roaming employees to different sites, reducing the need for a central-based office."
+    ],
+
+    [
+        "A business has access to large amounts of information, but employees previously struggled to obtain the information needed to make decisions. The organization introduces telecommunications systems that allow more employees to access and use available information quickly. Which benefit is most directly associated with this improvement?",
+        [
+            "Improved access to information and more efficient decision-making",
+            "Increased information isolation between employees",
+            "Reduced availability of organizational data",
+            "Elimination of employee responsibilities"
+        ],
+        0,
+        "Telecommunications allows more employees to access and use business information, helping them make decisions and freeing up time for more productive activities."
+    ],
+
+    [
+        "A company operates in a highly competitive market where customer preferences and market conditions change frequently. The management wants to respond quickly to new opportunities, communicate with suppliers in real time, and obtain useful feedback from business partners. Which business value of telecommunications best describes this advantage?",
+        [
+            "Competitive advantage",
+            "Signal attenuation",
+            "Physical topology",
+            "Media shielding"
+        ],
+        0,
+        "Telecommunications provides a competitive advantage by helping organizations respond quickly to market changes and connect with customers, suppliers, and partners in real time."
+    ],
+
+    [
+        "An online retail company wants to improve the way it communicates with customers. It introduces telephone support, email, and live chat so customers can choose different ways to ask questions, report problems, and receive assistance. The company also analyses customer interactions to identify areas that need improvement. Which business value is being pursued?",
+        [
+            "Improved customer service",
+            "Increased network congestion",
+            "Reduced business continuity",
+            "Dedicated physical cabling"
+        ],
+        0,
+        "Telecommunications improves customer service by providing multiple communication channels, such as phone, email, and chat, and allowing businesses to analyse customer interactions."
+    ],
+
+    [
+        "A seasonal business experiences a significant increase in customer demand during certain months and a reduction in demand during other periods. The management wants a telecommunications system that can be expanded during busy periods and reduced when fewer resources are required. Which business value supports this requirement?",
+        [
+            "Scalability",
+            "Signal interference",
+            "Unidirectional transmission",
+            "Fault isolation"
+        ],
+        0,
+        "Scalability allows telecommunications networks to be increased or reduced according to changing business requirements, including rapid growth and seasonal fluctuations."
+    ],
+
+    [
+        "A financial institution wants to ensure that employees can continue performing important business activities if a natural disaster or unexpected event makes the main office inaccessible. It plans to allow employees to work remotely and access critical systems and information through its telecommunications infrastructure. Which business value is being addressed?",
+        [
+            "Business continuity",
+            "Physical topology",
+            "Signal reflection",
+            "Cable installation"
+        ],
+        0,
+        "Telecommunications networks support business continuity by allowing organizations to maintain operations during disasters or unexpected events through remote access to critical systems and data."
+    ],
+
+    [
+        "A company is concerned about cyber threats that could expose confidential business information during communication between employees and customers. It decides to use secure communication channels and introduce firewalls, encryption, and intrusion detection systems. Which business value of telecommunications is the company improving?",
+        [
+            "Security",
+            "Scalability",
+            "Productivity",
+            "Revenue generation"
+        ],
+        0,
+        "Telecommunications networks can protect businesses from cyber threats through secure communication channels and security measures such as firewalls, encryption, and intrusion detection systems."
+    ],
+
+    [
+        "A traditional business wants to expand its operations by introducing internet-based services and cloud computing products that customers can purchase online. The company believes that its telecommunications infrastructure will allow it to develop additional services and generate income from new markets. Which business value is demonstrated?",
+        [
+            "Creation of new revenue streams",
+            "Reduction of communication channels",
+            "Increased dependence on physical meetings",
+            "Elimination of digital services"
+        ],
+        0,
+        "Telecommunications networks can enable businesses to create new revenue streams by offering additional products and services, including internet-based services and cloud computing."
+
+    ],
+
+    // SESSION 5: TELECOMMUNICATION MEDIA
+
+    [
+        "A telecommunications engineer is designing a communication system that will transfer information from one location to another. During the design process, the engineer must select the physical or wireless channels through which signals will travel. What is the general term used to describe these channels?",
+        [
+            "Telecommunication media",
+            "Network topology",
+            "Network operating system",
+            "Business continuity"
+        ],
+        0,
+        "Telecommunication media refers to the different physical and wireless channels used to transmit information from one location to another."
+    ],
+
+    [
+        "A network designer is studying the different ways signals can travel between communication devices. The designer discovers that some transmission methods use physical cables to guide signals, while another method sends signals through free space without a physical conductor. How are these two main categories of transmission media classified?",
+        [
+            "Guided media and unguided media",
+            "Local media and remote media",
+            "Circuit media and packet media",
+            "Analog media and digital media only"
+        ],
+        0,
+        "The two main categories of telecommunication transmission media are guided media and unguided media."
+    ],
+
+    [
+        "A company connects two office computers using a physical cable that provides a specific path for signals to travel. The signal is contained and directed by the physical structure of the cable rather than being transmitted freely through the air. Which type of transmission medium is being used?",
+        [
+            "Unguided media",
+            "Guided media",
+            "Satellite broadcasting",
+            "Infrared communication"
+        ],
+        1,
+        "Guided media provides a physical path or conduit between devices, directing and containing signals within the transmission medium."
+    ],
+
+    [
+        "A telecommunications company is selecting cables for a wired communication system. The available options include twisted-pair cable, coaxial cable, and fiber-optic cable. All three provide physical paths through which signals travel. Which category do these three technologies belong to?",
+        [
+            "Unguided media",
+            "Guided media",
+            "Satellite media",
+            "Wireless broadcasting"
+        ],
+        1,
+        "Twisted-pair cable, coaxial cable, and fiber-optic cable are examples of guided transmission media."
+    ],
+
+    [
+        "A technician installs a cable containing two copper conductors, each covered with plastic insulation and twisted together. One conductor carries the signal to the receiver, while the other acts as a ground reference. Which type of cable is being installed?",
+        [
+            "Coaxial cable",
+            "Fiber-optic cable",
+            "Twisted-pair cable",
+            "Satellite cable"
+        ],
+        2,
+        "A twisted-pair cable consists of two conductors, normally copper, each with its own plastic insulation and twisted together."
+    ],
+
+    [
+        "A communication engineer explains that unwanted electrical interference can affect the signals carried by two wires. By twisting the wires together, each wire alternates between being closer to and farther from the source of interference. This helps ensure that unwanted signals affect both wires similarly and are mostly cancelled at the receiver. What is the main purpose of twisting the wires?",
+        [
+            "To increase the physical size of the cable",
+            "To reduce the effects of external noise and crosstalk",
+            "To convert electrical signals into satellite signals",
+            "To prevent the receiver from detecting the original signal"
+        ],
+        1,
+        "Twisting helps both conductors experience similar external interference, allowing the receiver to cancel much of the unwanted noise when it calculates the difference between the wires."
+    ],
+
+    [
+        "A company is choosing between two types of twisted-pair cable. The first type has insulated conductors without an additional metallic covering, while the second type has a metal foil or braided mesh surrounding the insulated conductors to reduce interference. Which statement correctly identifies the two cable types?",
+        [
+            "The first is STP and the second is UTP",
+            "The first is UTP and the second is STP",
+            "Both are fiber-optic cables",
+            "Both are coaxial cables"
+        ],
+        1,
+        "Unshielded Twisted-Pair (UTP) does not have the additional metallic shielding, while Shielded Twisted-Pair (STP) has a metal foil or braided mesh covering."
+    ],
+
+    [
+        "A network installation company is working in an environment where protection against external noise and crosstalk is particularly important. It selects twisted-pair cables with an additional metallic covering around the insulated conductors. However, the installation becomes more expensive and the cables are bulkier than ordinary twisted-pair cables. Which type of cable has been selected?",
+        [
+            "Unshielded Twisted-Pair",
+            "Shielded Twisted-Pair",
+            "Fiber-optic cable",
+            "Coaxial cable"
+        ],
+        1,
+        "STP uses a metal foil or braided mesh covering that improves protection against noise and crosstalk, but it is bulkier and more expensive than UTP."
+    ],
+
+    [
+        "A telecommunications engineer examines a cable that has a central copper conductor surrounded by an insulating sheath. Around this sheath is an outer metallic conductor that protects against noise and also serves as the second conductor completing the circuit. What type of transmission cable is being examined?",
+        [
+            "Twisted-pair cable",
+            "Coaxial cable",
+            "Fiber-optic cable",
+            "Infrared cable"
+        ],
+        1,
+        "Coaxial cable contains a central conductor, an insulating sheath, and an outer metallic conductor that provides shielding and completes the circuit."
+    ],
+
+    [
+        "A broadcasting company needs a cable that can carry signals at higher frequency ranges than ordinary twisted-pair cable. Its design includes a central copper conductor, insulating material, an outer metallic shield, and a protective plastic cover. Which cable best matches this description?",
+        [
+            "Coaxial cable",
+            "Unshielded twisted-pair cable",
+            "Fiber-optic cable",
+            "Wireless radio medium"
+        ],
+        0,
+        "Coaxial cable can carry higher-frequency signals than twisted-pair cable and is constructed using a central conductor, insulation, outer metallic conductor, and protective cover."
+    ],
+
+    [
+        "An internet service provider wants to install a communication cable that transmits information in the form of light rather than electrical current. The cable is made from glass or plastic and is expected to provide faster and more reliable communication over longer distances than copper cables. Which transmission medium should the provider select?",
+        [
+            "Twisted-pair cable",
+            "Coaxial cable",
+            "Fiber-optic cable",
+            "Unshielded copper cable"
+        ],
+        2,
+        "Fiber-optic cable uses glass or plastic to transmit signals as light. It is faster and more reliable than copper cables and can transmit signals over longer distances."
+    ],
+
+    [
+        "A network engineer is explaining how light travels through an optical fiber. The fiber contains a central core surrounded by cladding made from a less dense material. When light travels through the core at an angle greater than the critical angle, it reflects rather than escaping into the cladding. Which principle allows the optical fiber to guide light through the cable?",
+        [
+            "Signal amplification",
+            "Reflection of light",
+            "Electrical grounding",
+            "Radio interference"
+        ],
+        1,
+        "Optical fibers use reflection to guide light through the core. The difference in density between the core and cladding allows light to reflect back into the core."
+    ],
+
+    [
+        "A company is comparing fiber-optic communication with traditional copper communication. It discovers that fiber-optic cables provide higher speed, greater reliability, and longer transmission distances. However, the installation costs are higher than those of copper cables. Which statement best summarizes this comparison?",
+        [
+            "Fiber-optic cables are slower but always cheaper to install",
+            "Fiber-optic cables offer performance and distance advantages but cost more to install",
+            "Copper cables transmit signals using light while fiber uses electrical current",
+            "Fiber-optic cables cannot transmit information over long distances"
+        ],
+        1,
+        "Fiber-optic cables transmit signals using light and offer speed, reliability, and distance advantages over copper wires, but they are more expensive to install."
+    ],
+
+    [
+        "A company wants to establish wireless communication between devices without installing cables or other physical conductors. The signals will travel through open space using electromagnetic waves, and devices with suitable receivers will be able to pick them up. Which transmission medium is being used?",
+        [
+            "Guided media",
+            "Unguided media",
+            "Twisted-pair media",
+            "Coaxial media"
+        ],
+        1,
+        "Unguided media does not provide a physical path for signals. Instead, electromagnetic waves travel through free space, which is commonly associated with wireless communication."
+    ],
+
+    [
+        "A radio broadcasting station transmits signals from an antenna in many directions. Receiving antennas do not need to be precisely aligned with the transmitting antenna because the waves spread outward in different directions. Which characteristic of radio waves is being demonstrated?",
+        [
+            "Unidirectional transmission",
+            "Omnidirectional transmission",
+            "Dedicated point-to-point transmission",
+            "Physical signal confinement"
+        ],
+        1,
+        "Radio waves are generally omnidirectional, meaning they spread in all directions from the transmitting antenna and do not require precise alignment of the receiving antenna."
+    ],
+
+    [
+        "Two radio communication systems operate near one another and transmit signals using the same frequency band. Their transmissions begin interfering with one another, affecting the quality of communication. Which disadvantage of radio wave transmission does this situation demonstrate?",
+        [
+            "Radio waves cannot travel through open space",
+            "Radio waves are susceptible to interference from other antennas using the same frequency or band",
+            "Radio waves always require physical cables",
+            "Radio waves cannot be received by indoor devices"
+        ],
+        1,
+        "Because radio waves spread in all directions, transmissions from different antennas using the same frequency or band can interfere with one another."
+    ],
+
+    [
+        "A person listens to an AM radio station while sitting inside a building. The radio is still able to receive the broadcast because certain radio waves, especially low and medium frequencies, can pass through walls. Which characteristic of radio waves makes this possible?",
+        [
+            "Their ability to penetrate walls",
+            "Their ability to travel only through copper cables",
+            "Their requirement for directly aligned antennas",
+            "Their inability to travel over long distances"
+        ],
+        0,
+        "Low- and medium-frequency radio waves can penetrate walls, allowing devices such as AM radios to receive signals inside buildings."
+    ],
+
+    [
+        "A telecommunications engineer needs a wireless technology for communication between two fixed locations. The system uses highly focused electromagnetic waves, so the transmitting and receiving antennas must be carefully aligned. Which unguided transmission medium is being used?",
+        [
+            "Radio waves",
+            "Microwaves",
+            "Twisted-pair cable",
+            "Coaxial cable"
+        ],
+        1,
+        "Microwaves are unidirectional and can be narrowly focused, meaning that transmitting and receiving antennas need to be aligned."
+    ],
+
+    [
+        "A telecommunications company plans to establish a long-distance microwave communication link between two towers. During installation, engineers discover that buildings, other obstacles, and the curvature of the Earth can block the direct path between the antennas. Which characteristic of microwave propagation explains this challenge?",
+        [
+            "Microwave propagation is line-of-sight",
+            "Microwave propagation is always omnidirectional",
+            "Microwaves travel only through metallic conductors",
+            "Microwaves can pass through every wall and obstacle"
+        ],
+        0,
+        "Microwave propagation is line-of-sight, meaning the transmitting and receiving antennas generally need a direct path. Tall towers and repeaters may be necessary for long-distance communication."
+    ],
+
+    [
+        "A wireless network designer chooses microwaves because their relatively wide frequency band allows wider sub-bands to be assigned, making high data rates possible. However, the designer must also consider that very high-frequency microwaves cannot penetrate walls. Which statement best describes these characteristics?",
+        [
+            "Microwaves provide high data-rate potential but may be unsuitable when signals must pass through walls",
+            "Microwaves always travel through walls and therefore cannot be used outdoors",
+            "Microwaves have a very narrow band and always provide low data rates",
+            "Microwaves require no antenna alignment under any circumstances"
+        ],
+        0,
+        "The microwave band is relatively wide, allowing high data rates, but very high-frequency microwaves cannot penetrate walls and require line-of-sight communication."
+    ],
+
+    [
+        "A household uses a wireless remote control to operate a television. The remote sends signals over a short distance using electromagnetic waves that cannot penetrate walls. This limitation helps prevent interference between devices in neighbouring rooms, but makes the technology unsuitable for long-distance communication. Which medium is being used?",
+        [
+            "Radio waves",
+            "Microwaves",
+            "Infrared",
+            "Fiber optics"
+        ],
+        2,
+        "Infrared is commonly used in remote controls and short-range wireless devices. Its inability to penetrate walls helps prevent interference between nearby rooms but limits long-distance use."
+    ],
+
+    [
+        "A company wants to use infrared communication for an outdoor wireless system. During testing, engineers discover that sunlight interferes with the infrared signals, making communication unreliable. Which characteristic of infrared explains why it is unsuitable for this outdoor application?",
+        [
+            "Infrared waves require copper conductors",
+            "Sunlight contains infrared waves that can interfere with communication",
+            "Infrared waves always travel around the Earth",
+            "Infrared waves can penetrate thick walls"
+        ],
+        1,
+        "The material explains that infrared communication is unsuitable outdoors because sunlight contains infrared waves that can interfere with transmitted signals."
+    ],
+
+    [
+        "A television broadcaster wants to transmit programmes to viewers located in remote areas where traditional wired networks may be unavailable. It decides to use objects orbiting the Earth to transmit information wirelessly over long distances. Which transmission medium is being used?",
+        [
+            "Satellite communication",
+            "Twisted-pair communication",
+            "Unshielded copper communication",
+            "Bus topology"
+        ],
+        0,
+        "Satellite communication uses satellites to transmit information wirelessly over long distances and is used for television, radio, internet, and telephone services, including in remote areas."
+    ],
+
+    // SESSION 6: NETWORK TOPOLOGIES AND TRENDS IN TELECOMMUNICATIONS
+
+    [
+        "A network engineer is preparing a diagram showing how computers, printers, switches, and other devices are arranged and connected within an organization's network. The diagram represents the geometric relationship between network devices and the links connecting them. What is this arrangement called?",
+        [
+            "Network topology",
+            "Network protocol",
+            "Network service",
+            "Network security"
+        ],
+        0,
+        "Network topology refers to the layout and organization of devices on a network and how they are connected to one another."
+    ],
+
+    [
+        "An organization wants to understand the physical arrangement of its network cables, devices, and connections. The network administrator prepares a diagram showing how devices are physically linked rather than focusing only on how information moves logically. Which term describes this arrangement?",
+        [
+            "Logical addressing",
+            "Physical topology",
+            "Network protocol",
+            "Business continuity"
+        ],
+        1,
+        "Physical topology refers to the way a network is physically laid out, including the links and devices that make up the network."
+    ],
+
+    [
+        "A company is designing a fully connected network in which every computer must have a dedicated point-to-point connection to every other computer. Each link carries traffic only between the two devices it connects. Which network topology is being considered?",
+        [
+            "Bus topology",
+            "Star topology",
+            "Mesh topology",
+            "Ring topology"
+        ],
+        2,
+        "In mesh topology, every device has a dedicated point-to-point link to every other device in a fully connected arrangement."
+    ],
+
+    [
+        "A network engineer is calculating the number of physical links needed to connect every device in a fully connected mesh network containing eight nodes. The engineer uses the formula n(n-1)/2 because each physical link supports communication in both directions. How many duplex-mode links are required?",
+        [
+            "16 links",
+            "24 links",
+            "28 links",
+            "56 links"
+        ],
+        2,
+        "For a fully connected mesh, the number of duplex-mode links is n(n-1)/2. With eight nodes: 8(8-1)/2 = 8 x 7 / 2 = 28 links."
+    ],
+
+    [
+        "A financial organization uses a mesh network because it wants each connection to carry its own data traffic without sharing the same link with other devices. Management believes this will reduce traffic problems that may occur when several devices compete to use a shared connection. Which advantage of mesh topology is being demonstrated?",
+        [
+            "Dedicated links reduce traffic-sharing problems",
+            "All devices depend on one central hub",
+            "Every device communicates through one shared backbone",
+            "The network uses the smallest possible number of cables"
+        ],
+        0,
+        "Mesh topology uses dedicated point-to-point links, allowing each connection to carry its own data load and reducing traffic problems associated with shared links."
+    ],
+
+    [
+        "A company operates a mesh network connecting several important servers. One of the connections becomes damaged, but the remaining devices continue communicating through their other dedicated links. Which advantage of mesh topology does this situation demonstrate?",
+        [
+            "The failure of one link does not necessarily disable the entire network",
+            "The entire network depends on one central controller",
+            "Every device must stop communicating when one link fails",
+            "The network cannot identify the location of a fault"
+        ],
+        0,
+        "Mesh topology is robust because the failure of one dedicated link does not necessarily incapacitate the entire system."
+    ],
+
+    [
+        "A government organization uses a mesh topology to exchange sensitive information between important offices. Since each message travels along a dedicated communication line between the sender and intended recipient, the organization expects other users to have less opportunity to access the message through shared links. Which mesh topology advantage is being emphasized?",
+        [
+            "Privacy and security",
+            "Reduced installation cost",
+            "Centralized control",
+            "Shared cable efficiency"
+        ],
+        0,
+        "Mesh topology provides privacy and security advantages because messages travel along dedicated links, limiting access to the intended communication path."
+    ],
+
+    [
+        "A network administrator is troubleshooting a fully connected mesh network. Because every device has dedicated links to other devices, the administrator can identify a faulty connection and route traffic through alternative working links. Which advantage of mesh topology is demonstrated?",
+        [
+            "Easy fault identification and isolation",
+            "Dependence on a central hub",
+            "Unidirectional signal transmission",
+            "Automatic elimination of all network cables"
+        ],
+        0,
+        "Point-to-point links make fault identification and isolation easier in mesh topology, and traffic can be routed around links suspected of having problems."
+    ],
+
+    [
+        "A small business considers using a fully connected mesh topology but discovers that every device requires connections to all other devices. The resulting installation requires large amounts of cable and many input/output ports, making the system expensive and difficult to install. Which disadvantage of mesh topology is being described?",
+        [
+            "High cabling and hardware requirements",
+            "Dependence on one central hub",
+            "Inability to establish dedicated links",
+            "Mandatory unidirectional communication"
+        ],
+        0,
+        "Mesh topology requires many physical connections and I/O ports. This can make installation difficult, consume considerable space, and increase hardware costs."
+    ],
+
+    [
+        "A company wants a network in which every computer has a dedicated connection to a central device called a hub. When one computer sends information to another, the information first travels to the central device, which then forwards it to the destination. Which network topology is being used?",
+        [
+            "Ring topology",
+            "Mesh topology",
+            "Star topology",
+            "Bus topology"
+        ],
+        2,
+        "In star topology, each device has a dedicated point-to-point connection to a central controller, usually called a hub, which relays information between devices."
+    ],
+
+    [
+        "A small office wants a network that is easier and less expensive to install than a fully connected mesh network. The organization chooses a design in which each computer requires only one link and one input/output port to connect to a central hub. Which advantage of star topology makes it suitable?",
+        [
+            "It requires fewer connections and is easier to install and reconfigure than mesh topology",
+            "It does not require any central device",
+            "It allows every computer to have dedicated links to all other computers",
+            "It uses one long shared backbone cable"
+        ],
+        0,
+        "Star topology is less expensive than mesh topology because each device needs only one connection and one I/O port. It is also easier to install and reconfigure."
+    ],
+
+    [
+        "A company uses a star topology in its office. One computer becomes disconnected because its individual cable fails, but the other computers continue communicating normally through the central hub. Which advantage of star topology is demonstrated?",
+        [
+            "Failure of one link normally affects only the device connected through that link",
+            "Failure of one link always disables the entire network",
+            "The topology does not require a central controller",
+            "All devices must communicate through a ring"
+        ],
+        0,
+        "In star topology, failure of an individual link normally affects only that connection, while the remaining links continue operating."
+    ],
+
+    [
+        "A university installs a star network to connect computers in its laboratory. After a power problem, the central hub stops working, and all connected computers lose their ability to communicate through the network. Which major disadvantage of star topology does this situation demonstrate?",
+        [
+            "The entire network depends on the central hub",
+            "Every device requires a dedicated connection to every other device",
+            "Signals must travel through a circular path",
+            "The network uses too many shared backbone cables"
+        ],
+        0,
+        "The central hub is a single point of dependency in star topology. If it fails, the entire network can stop operating."
+    ],
+
+    [
+        "A telecommunications company designs a network in which every device is connected directly to the two devices beside it. Signals travel around the network in one direction, passing from device to device until they reach the intended destination. Which network topology is being described?",
+        [
+            "Star topology",
+            "Bus topology",
+            "Ring topology",
+            "Mesh topology"
+        ],
+        2,
+        "In ring topology, each device has a point-to-point connection with its two neighbouring devices, and signals travel around the ring toward their destination."
+    ],
+
+    [
+        "A computer in a ring network receives a signal that is intended for another computer. Rather than discarding the signal immediately, the device regenerates the bits and passes them to the next device along the ring. Which component within each ring device performs this function?",
+        [
+            "Repeater",
+            "Firewall",
+            "Central hub",
+            "Drop line"
+        ],
+        0,
+        "Each device in a ring topology incorporates a repeater that regenerates received bits and forwards them along the ring."
+    ],
+
+    [
+        "A company operates a ring topology and wants to add a new computer to the network. Since each device is connected only to its immediate neighbours, the network administrator needs to modify only two connections to include the new device. Which advantage of ring topology is being demonstrated?",
+        [
+            "Relatively easy installation and reconfiguration",
+            "Complete independence from neighbouring devices",
+            "Elimination of all network connections",
+            "Unlimited communication in every direction"
+        ],
+        0,
+        "Ring topology is relatively easy to install and reconfigure because each device connects only to its immediate neighbours. Adding or removing a device generally requires changing two connections."
+    ],
+
+    [
+        "An organization operates a simple ring network in which a signal travels in one direction around the network. One station becomes disabled, breaking the ring, and communication across the network stops. Which disadvantage of ring topology does this situation demonstrate?",
+        [
+            "A break in a simple ring can disable the entire network",
+            "Every device must be connected to a central hub",
+            "The network requires too many dedicated links",
+            "The backbone cable always becomes weaker with distance"
+        ],
+        0,
+        "A break in a simple ring, such as a disabled station, can interrupt the entire network. A dual ring or a suitable switch can help address this weakness."
+    ],
+
+    [
+        "A network engineer designs a communication system in which all devices connect to one long main cable that acts as a backbone. Individual devices connect to this main cable through drop lines and taps rather than having separate dedicated connections to a central hub. Which network topology is being used?",
+        [
+            "Mesh topology",
+            "Star topology",
+            "Bus topology",
+            "Ring topology"
+        ],
+        2,
+        "Bus topology uses one long backbone cable to connect all network devices. Devices attach to the main cable using drop lines and taps."
+    ],
+
+    [
+        "A company installs a bus network across an office building. As signals travel farther along the main backbone cable, some signal energy is transformed into heat, causing the signal to become weaker over distance. Which limitation of bus topology is being described?",
+        [
+            "Signal weakening along the backbone limits the number and spacing of connected devices",
+            "The central hub stops forwarding signals",
+            "Every device requires a separate dedicated cable",
+            "Signals cannot travel through the backbone cable"
+        ],
+        0,
+        "In bus topology, signal energy is gradually lost as it travels along the backbone. This limits the number of taps and the distance between connected devices."
+    ],
+
+    [
+        "A school wants to install a network that uses less cabling than a star or mesh arrangement. The network engineer proposes laying one main backbone cable along an efficient route and connecting computers to it using shorter drop lines. Which advantage of bus topology makes this design attractive?",
+        [
+            "It uses less cabling because only the backbone runs through the facility",
+            "It provides a dedicated cable between every pair of computers",
+            "It eliminates the need for any physical communication medium",
+            "It allows every computer to communicate through a central hub"
+        ],
+        0,
+        "Bus topology can use less cabling than mesh or star topologies because one backbone cable connects the devices, with shorter drop lines connecting individual nodes."
+    ],
+
+    [
+        "A business uses a bus topology and decides to add several new computers after the network has already been installed. The administrator discovers that adding devices may require changes to the backbone and that signal reflection at connection points can reduce communication quality. Which disadvantage of bus topology is being described?",
+        [
+            "Difficult reconnection and possible signal degradation",
+            "Dependence on a central hub",
+            "Excessive dedicated links between every device",
+            "The need for a separate repeater inside every computer"
+        ],
+        0,
+        "Bus topology can be difficult to reconfigure. Adding devices may require changes to the backbone, while signal reflection at taps can degrade signal quality."
+    ],
+
+    [
+        "An organization operates a bus network and experiences a break in the main backbone cable. As a result, devices are unable to communicate properly, including devices located on the same side of the break. The damaged area also reflects signals and creates noise. Which disadvantage of bus topology explains this problem?",
+        [
+            "A fault or break in the backbone can stop transmission across the network",
+            "A failed central hub disconnects all computers",
+            "A single dedicated link failure disables only one mesh connection",
+            "A disabled ring repeater always creates a new backbone"
+        ],
+        0,
+        "A fault or break in the bus backbone can stop transmission throughout the network, and the damaged area can reflect signals back toward their origin, creating noise."
+    ],
+
+    // TRENDS IN TELECOMMUNICATIONS
+
+    [
+        "A telecommunications company is upgrading its mobile infrastructure to provide significantly faster data speeds, lower latency, and more reliable connections than previous generations of cellular technology. Management expects the upgrade to support innovation in industries such as healthcare and transportation. Which technological trend is being introduced?",
+        [
+            "5G technology",
+            "Twisted-pair shielding",
+            "Bus topology",
+            "Traditional circuit switching"
+        ],
+        0,
+        "5G is the fifth generation of cellular technology and is expected to provide faster speeds, lower latency, and more reliable connections while supporting innovation across many industries."
+    ],
+
+    [
+        "A manufacturing company connects machines, sensors, and other physical devices to the internet. These devices continuously collect information and share data with other systems, allowing the company to develop new applications and services based on the information generated. Which telecommunications trend does this represent?",
+        [
+            "Internet of Things",
+            "Ring topology",
+            "Coaxial transmission",
+            "Circuit switching"
+        ],
+        0,
+        "The Internet of Things (IoT) refers to the growing network of connected devices that collect and share data, supporting new applications and services."
+    ],
+
+    [
+        "A business previously purchased and maintained most of its own computing infrastructure. It now chooses services delivered through remote cloud platforms because these services offer more flexible and cost-effective ways to provide computing and communication resources. Which telecommunications trend is being demonstrated?",
+        [
+            "Cloud-based services",
+            "Physical mesh connections",
+            "Unidirectional radio transmission",
+            "Traditional bus networking"
+        ],
+        0,
+        "Cloud-based services are increasingly popular because they provide more cost-effective and flexible service delivery to businesses and consumers."
+    ],
+
+    [
+        "A telecommunications provider wants to improve network performance by analysing large amounts of operational data, personalize customer experiences, and identify suspicious activities that may indicate fraud. It introduces intelligent technologies that can learn from data and support automated decisions. Which trend best describes this development?",
+        [
+            "Artificial intelligence and machine learning",
+            "Manual circuit switching",
+            "Physical network cabling",
+            "Traditional signal reflection"
+        ],
+        0,
+        "Artificial intelligence and machine learning are used in telecommunications to optimize network performance, personalize customer experiences, and detect and prevent fraud."
+    ],
+
+    [
+        "A telecommunications company experiences an increase in the number of connected devices and online services. Management becomes concerned about protecting customer information and ensuring that communication services remain dependable. The company therefore invests in stronger protection mechanisms and systems that improve network dependability. Which telecommunications trend is being addressed?",
+        [
+            "Security and reliability",
+            "Signal reflection",
+            "Physical topology",
+            "Cable installation"
+        ],
+        0,
+        "The growing number of connected devices and services increases the need for secure and reliable communication, encouraging telecommunications companies to invest in protective measures."
+    ],
+
+    [
+        "A telecommunications company wants to improve the experience of its customers by combining instant messaging, video conferencing, and social media into a more connected communication environment. Rather than providing these services separately, the company wants them to work together as part of its communication offering. Which technological trend is being demonstrated?",
+        [
+            "Integration of communication technologies",
+            "Elimination of digital communication",
+            "Replacement of all services with radio broadcasting",
+            "Conversion of every connection into a dedicated circuit"
+        ],
+        0,
+        "The integration of communication technologies involves combining services such as instant messaging, video conferencing, and social media to provide a better user experience."
+    ],
+
+    [
+        "Following a major shift toward working from home and other remote locations, businesses increasingly require dependable communication tools that allow employees to collaborate without being physically present in the same office. Telecommunications companies respond by developing solutions that support these changing working arrangements. Which trend is being described?",
+        [
+            "Increase in remote working",
+            "Reduction in network connectivity",
+            "Return to physical-only communication",
+            "Replacement of internet services with cables"
+        ],
+        0,
+        "The growth of remote working has increased demand for reliable communication systems and telecommunications solutions that support employees working away from traditional offices."
+    ],
+
+    [
+        "A company operates applications that require information to be processed immediately. Instead of sending all data to a distant central data centre, the company moves computing power and storage closer to the users and devices generating the information. This reduces delays and improves network performance. Which telecommunications trend is being applied?",
+        [
+            "Edge computing",
+            "Circuit switching",
+            "Star topology",
+            "Coaxial transmission"
+        ],
+        0,
+        "Edge computing moves computing power and storage closer to the end user, reducing latency and improving network performance, especially when real-time data processing is required."
+    ]
+];
+
+let page = 0, score = 0, selected = {}, submitted = {};
+const list = document.getElementById('questions');
+const next = document.getElementById('next');
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render() {
+  const start = page * 5, batch = questions.slice(start, start + 5);
+  list.innerHTML = batch.map((q, i) => {
+    const n = start + i, done = submitted[n], choice = selected[n];
+    return `<article class="question">
+      <div class="qno">QUESTION ${n + 1}</div>
+      <p class="prompt">${escapeHTML(q[0])}</p>
+      <div class="options">${q[1].map((opt, j) => {
+        let cls = 'option' + (choice === j ? ' selected' : '');
+        if (done && j === q[2]) cls += ' correct';
+        else if (done && choice === j && choice !== q[2]) cls += ' wrong';
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="choose(${n},${j})"><span class="letter">${'ABCD'[j]}</span>${escapeHTML(opt)}</button>`;
+      }).join('')}</div>
+      <div class="actions"><button class="submit" onclick="submitAnswer(${n})" ${done || choice === undefined ? 'disabled' : ''}>Submit answer</button>
+      <span class="feedback ${done ? (choice === q[2] ? 'good' : 'bad') : ''}">${done ? (choice === q[2] ? 'Correct! Well done.' : 'Incorrect. Correct answer: ' + 'ABCD'[q[2]] + '.') : 'Choose an option, then submit.'}</span></div>
+      ${done ? `<div class="explain"><strong>Explanation:</strong> ${escapeHTML(q[3])}</div>` : ''}
+    </article>`;
+  }).join('');
+  const completed = Object.keys(submitted).length, pct = Math.round(completed / questions.length * 100);
+  document.getElementById('percent').textContent = pct + '% complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Questions ${start + 1}–${Math.min(start + 5, questions.length)} of ${questions.length}`;
+  const pageDone = batch.every((q, i) => submitted[start + i]);
+  next.disabled = !pageDone;
+  next.textContent = start + 5 >= questions.length ? 'Finish topic ✓' : 'Next 5 questions →';
+  document.getElementById('note').textContent = pageDone ? 'All five answers submitted. Continue when ready.' : 'Answer and submit each question to continue.';
+}
+function choose(n, j) { if (submitted[n]) return; selected[n] = j; render(); }
+function submitAnswer(n) { if (selected[n] === undefined || submitted[n]) return; submitted[n] = true; if (selected[n] === questions[n][2]) score++; render(); }
+function finish() {
+  const pct = Math.round(score / questions.length * 100);
+  list.innerHTML = `<article class="question" style="text-align:center;padding:42px 20px"><div style="font-size:42px">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '📚'}</div><h2>Topic completed!</h2><p class="desc">You scored <strong>${score} out of ${questions.length}</strong> (${pct}%).</p><button class="next" onclick="location.reload()">Practise again</button></article>`;
+  next.disabled = true; next.textContent = 'Completed'; document.getElementById('note').textContent = 'You have completed this topic.';
+}
+next.addEventListener('click', () => {
+  if (page * 5 + 5 >= questions.length) { finish(); return; }
+  page++; render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>
